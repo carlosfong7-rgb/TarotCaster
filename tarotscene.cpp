@@ -705,43 +705,44 @@ QVector<TarotScene::CustomSpread> TarotScene::getCustomSpreads() const
         saveSpreads = true;
     } else {
         const QHash<QString, QString> legacySpreadNames = {
-            {"El Mensaje del Día", "Tirada de una carta"},
-            {"El Hilo del Tiempo", "Tirada de tres cartas"},
-            {"Cruz Celta Ancestral", "Cruz celta"},
-            {"Herradura del Camino", "Herradura"},
-            {"La Rueda del Zodiaco", "Rueda zodiacal"}
+            {"el mensaje del día", "Tirada de una carta"},
+            {"el mensaje del dia", "Tirada de una carta"},
+            {"el hilo del tiempo", "Tirada de tres cartas"},
+            {"cruz celta ancestral", "Cruz celta"},
+            {"herradura del camino", "Herradura"},
+            {"la rueda del zodiaco", "Rueda zodiacal"}
         };
         const QHash<QString, QString> legacyPositionNames = {
-            {"El Mensaje", "La carta"},
-            {"El Pasado", "Pasado"},
-            {"El Presente", "Presente"},
-            {"El Futuro", "Futuro"},
-            {"El Desafío", "Desafío"},
-            {"La Base", "Base"},
-            {"La Corona", "Corona"},
-            {"Tú Mismo", "Tú mismo"},
-            {"El Entorno", "Entorno"},
-            {"Esperanzas y Temores", "Esperanzas y temores"},
-            {"El Resultado", "Resultado"},
-            {"Influencias Ocultas", "Influencias ocultas"},
-            {"Influencias Externas", "Influencias externas"}
+            {"el mensaje", "La carta"},
+            {"el pasado", "Pasado"},
+            {"el presente", "Presente"},
+            {"el futuro", "Futuro"},
+            {"el desafío", "Desafío"},
+            {"la base", "Base"},
+            {"la corona", "Corona"},
+            {"tú mismo", "Tú mismo"},
+            {"el entorno", "Entorno"},
+            {"esperanzas y temores", "Esperanzas y temores"},
+            {"el resultado", "Resultado"},
+            {"influencias ocultas", "Influencias ocultas"},
+            {"influencias externas", "Influencias externas"}
         };
 
         for (auto& spread : spreads) {
-            auto spreadIt = legacySpreadNames.constFind(spread.name);
+            auto spreadIt = legacySpreadNames.constFind(spread.name.toLower());
             if (spreadIt == legacySpreadNames.constEnd())
                 continue;
 
             spread.name = spreadIt.value();
-            if (spread.description == "Tirada clásica de una sola carta: respuesta directa, consejo del día o mensaje central.")
-                spread.description = "Tirada clásica de una sola carta: respuesta directa a una pregunta o orientación general.";
+            spread.description.replace("consejo del día o mensaje central", "orientación general");
+            spread.description.replace("consejo del dia o mensaje central", "orientación general");
 
             for (auto& pos : spread.positions) {
-                auto posIt = legacyPositionNames.constFind(pos.name);
+                auto posIt = legacyPositionNames.constFind(pos.name.toLower());
                 if (posIt != legacyPositionNames.constEnd())
                     pos.name = posIt.value();
-                if (pos.significance == "La respuesta directa a tu pregunta o el consejo central del día.")
-                    pos.significance = "La respuesta directa a tu pregunta o la orientación central.";
+                pos.significance.replace("el consejo central del día", "la orientación central");
+                pos.significance.replace("el consejo central del dia", "la orientación central");
             }
             saveSpreads = true;
         }
