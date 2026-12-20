@@ -199,7 +199,7 @@ void TarotScene::loadCardNames(const QString& jsonPath) {
 
 QString TarotScene::generateReadingPrompt() const {
     if (currentCards.isEmpty() || currentSpreadType == NoSpread) {
-        return "Error: No cards are currently displayed.";
+        return "Error: No hay cartas mostradas actualmente.";
     }
 
     QString prompt;
@@ -207,25 +207,25 @@ QString TarotScene::generateReadingPrompt() const {
 
     switch (currentSpreadType) {
     case SingleCard:
-        prompt = "Please provide a tarot reading for a Single Card draw:\n\n";
+        prompt = "Proporciona una lectura de tarot para una tirada de una carta:\n\n";
         {
             //QString cardName = cardNames.value(currentCards[0].number, "Unknown Card");
             QString cardName = getCardName(currentCards[0].number);
 
             QString orientation = currentCards[0].reversed ? "Invertida" : "Derecha";
-            prompt += QString("Card: %1 (%2)\n")
+            prompt += QString("Carta: %1 (%2)\n")
                           .arg(cardName)
                           .arg(orientation);
         }
-        prompt += "\nPlease interpret this card and provide a reading.";
+        prompt += "\nInterpreta esta carta y proporciona una lectura.";
         break;
 
     case ThreeCard:
-        prompt = "Please provide a tarot reading for a Three Card spread with the following cards:\n\n";
+        prompt = "Proporciona una lectura de tarot para una tirada de tres cartas con las siguientes cartas:\n\n";
         positions = {
-            "Past",
-            "Present",
-            "Future"
+            "Pasado",
+            "Presente",
+            "Futuro"
         };
 
         for (int i = 0; i < currentCards.size() && i < 3; i++) {
@@ -234,25 +234,25 @@ QString TarotScene::generateReadingPrompt() const {
 
             QString orientation = currentCards[i].reversed ? "Invertida" : "Derecha";
 
-            prompt += QString("Position %1 (%2): %3 (%4)\n")
+            prompt += QString("Posición %1 (%2): %3 (%4)\n")
                           .arg(i + 1)
                           .arg(positions[i])
                           .arg(cardName)
                           .arg(orientation);
         }
-        prompt += "\nPlease interpret these cards in the context of a Past-Present-Future spread, explaining how they relate to each other and the querent's situation.";
+        prompt += "\nInterpreta estas cartas en el contexto de una tirada de pasado-presente-futuro, explicando cómo se relacionan entre sí y con la situación de la persona consultante.";
         break;
 
     case Horseshoe:
-        prompt = "Please provide a tarot reading for a Horseshoe spread with the following cards:\n\n";
+        prompt = "Proporciona una lectura de tarot para una tirada de herradura con las siguientes cartas:\n\n";
         positions = {
-            "Past",
-            "Present",
-            "Hidden Influences",
-            "Obstacles",
-            "External Influences",
-            "Advice",
-            "Outcome"
+            "Pasado",
+            "Presente",
+            "Influencias ocultas",
+            "Obstáculos",
+            "Influencias externas",
+            "Consejo",
+            "Resultado"
         };
 
         for (int i = 0; i < currentCards.size() && i < 7; i++) {
@@ -261,28 +261,28 @@ QString TarotScene::generateReadingPrompt() const {
 
             QString orientation = currentCards[i].reversed ? "Invertida" : "Derecha";
 
-            prompt += QString("Position %1 (%2): %3 (%4)\n")
+            prompt += QString("Posición %1 (%2): %3 (%4)\n")
                           .arg(i + 1)
                           .arg(positions[i])
                           .arg(cardName)
                           .arg(orientation);
         }
-        prompt += "\nPlease interpret these cards in the context of a Horseshoe spread, explaining the significance of each position and how the cards interact with each other.";
+        prompt += "\nInterpreta estas cartas en el contexto de una tirada de herradura, explicando el significado de cada posición y cómo interactúan las cartas entre sí.";
         break;
 
     case CelticCross:
-        prompt = "Please provide a tarot reading for a Celtic Cross spread with the following cards:\n\n";
+        prompt = "Proporciona una lectura de tarot para una tirada de cruz celta con las siguientes cartas:\n\n";
         positions = {
-            "Present (center of the cross)",
-            "Challenge (crossing the present)",
-            "Foundation (below)",
-            "Past (left)",
-            "Crown (above)",
-            "Future (right)",
-            "Self (bottom of staff)",
-            "Environment (second from bottom)",
-            "Hopes/Fears (third from bottom)",
-            "Outcome (top of staff)"
+            "Presente (centro de la cruz)",
+            "Desafío (cruza el presente)",
+            "Base (debajo)",
+            "Pasado (izquierda)",
+            "Corona (arriba)",
+            "Futuro (derecha)",
+            "Tú mismo (parte inferior del bastón)",
+            "Entorno (segundo desde abajo)",
+            "Esperanzas/miedos (tercero desde abajo)",
+            "Resultado (parte superior del bastón)"
         };
 
         for (int i = 0; i < currentCards.size() && i < 10; i++) {
@@ -290,30 +290,30 @@ QString TarotScene::generateReadingPrompt() const {
             QString cardName = getCardName(currentCards[i].number);
             QString orientation = currentCards[i].reversed ? "Invertida" : "Derecha";
 
-            prompt += QString("Position %1 (%2): %3 (%4)\n")
+            prompt += QString("Posición %1 (%2): %3 (%4)\n")
                           .arg(i + 1)
                           .arg(positions[i])
                           .arg(cardName)
                           .arg(orientation);
         }
-        prompt += "\nPlease interpret these cards in the context of a Celtic Cross spread, explaining the significance of each position and how the cards interact with each other.";
+        prompt += "\nInterpreta estas cartas en el contexto de una tirada de cruz celta, explicando el significado de cada posición y cómo interactúan las cartas entre sí.";
         break;
 
     case ZodiacSpread:
-        prompt = "Please provide a tarot reading for a Zodiac spread with the following cards:\n\n";
+        prompt = "Proporciona una lectura de tarot para una tirada de rueda zodiacal con las siguientes cartas:\n\n";
         positions = {
-            "Aries (1st House): Self, identity, appearance, beginnings",
-            "Taurus (2nd House): Possessions, values, resources, self-worth",
-            "Gemini (3rd House): Communication, siblings, local travel, learning",
-            "Cancer (4th House): Home, family, roots, emotional foundation",
-            "Leo (5th House): Creativity, romance, children, pleasure",
-            "Virgo (6th House): Health, daily routine, service, work",
-            "Libra (7th House): Partnerships, marriage, open enemies, contracts",
-            "Scorpio (8th House): Transformation, shared resources, intimacy, death/rebirth",
-            "Sagittarius (9th House): Higher education, philosophy, travel, expansion",
-            "Capricorn (10th House): Career, public image, authority, achievement",
-            "Aquarius (11th House): Friends, groups, hopes, humanitarian pursuits",
-            "Pisces (12th House): Unconscious, secrets, spirituality, self-undoing"
+            "Aries (casa 1): yo, identidad, apariencia, comienzos",
+            "Tauro (casa 2): posesiones, valores, recursos, autoestima",
+            "Géminis (casa 3): comunicación, hermanos, viajes locales, aprendizaje",
+            "Cáncer (casa 4): hogar, familia, raíces, base emocional",
+            "Leo (casa 5): creatividad, romance, hijos, placer",
+            "Virgo (casa 6): salud, rutina diaria, servicio, trabajo",
+            "Libra (casa 7): asociaciones, matrimonio, enemigos abiertos, contratos",
+            "Escorpio (casa 8): transformación, recursos compartidos, intimidad, muerte/renacimiento",
+            "Sagitario (casa 9): educación superior, filosofía, viajes, expansión",
+            "Capricornio (casa 10): carrera, imagen pública, autoridad, logro",
+            "Acuario (casa 11): amigos, grupos, esperanzas, causas humanitarias",
+            "Piscis (casa 12): inconsciente, secretos, espiritualidad, autosabotaje"
         };
 
         for (int i = 0; i < currentCards.size() && i < 12; i++) {
@@ -327,7 +327,7 @@ QString TarotScene::generateReadingPrompt() const {
                           .arg(orientation);
         }
 
-        prompt += "\nPlease interpret these cards in the context of a Zodiac spread, explaining how each card influences the corresponding house in the querent's life. Consider both the zodiac sign's energy and the house's domain when interpreting each position.";
+        prompt += "\nInterpreta estas cartas en el contexto de una tirada de rueda zodiacal, explicando cómo cada carta influye en la casa correspondiente de la vida de la persona consultante. Considera tanto la energía del signo zodiacal como el dominio de la casa al interpretar cada posición.";
         break;
 
     case Custom:
@@ -348,12 +348,12 @@ QString TarotScene::generateReadingPrompt() const {
         if (selectedSpread && !selectedSpread->positions.isEmpty()) {
             // We found a valid spread
 
-            prompt = QString("Please provide a tarot reading for a '%1' spread with the following cards:\n\n")
+            prompt = QString("Proporciona una lectura de tarot para la tirada '%1' con las siguientes cartas:\n\n")
                          .arg(selectedSpread->name);
 
             // Add description if available
             if (!selectedSpread->description.isEmpty()) {
-                prompt += "Spread Description: " + selectedSpread->description + "\n\n";
+                prompt += "Descripción de la tirada: " + selectedSpread->description + "\n\n";
             }
 
             // Add each card with its position information
@@ -366,7 +366,7 @@ QString TarotScene::generateReadingPrompt() const {
                 // Get position details
                 const CustomSpreadPosition& pos = selectedSpread->positions[i];
 
-                prompt += QString("Position %1 (%2): %3 (%4)\n")
+                prompt += QString("Posición %1 (%2): %3 (%4)\n")
                               .arg(pos.number)
                               .arg(pos.name)
                               .arg(cardName)
@@ -374,17 +374,17 @@ QString TarotScene::generateReadingPrompt() const {
 
                 // Add significance if available
                 if (!pos.significance.isEmpty()) {
-                    prompt += QString("   Significance: %1\n").arg(pos.significance);
+                    prompt += QString("   Significado: %1\n").arg(pos.significance);
                 }
             }
 
-            prompt += "\nPlease interpret these cards in the context of the '" + selectedSpread->name +
-                      "' spread, explaining the significance of each position and how the cards interact with each other.";
+            prompt += "\nInterpreta estas cartas en el contexto de la tirada '" + selectedSpread->name +
+                      "', explicando el significado de cada posición y cómo interactúan las cartas entre sí.";
 
         } else {
 
             // No valid spread found - use a generic prompt
-            prompt = "Please provide a tarot reading for a Custom spread with the following cards:\n\n";
+            prompt = "Proporciona una lectura de tarot para una tirada personalizada con las siguientes cartas:\n\n";
 
             for (int i = 0; i < currentCards.size(); i++) {
                 //QString cardName = cardNames.value(currentCards[i].number, "Unknown Card");
@@ -392,22 +392,22 @@ QString TarotScene::generateReadingPrompt() const {
 
                 QString orientation = currentCards[i].reversed ? "Invertida" : "Derecha";
 
-                prompt += QString("Position %1: %2 (%3)\n")
+                prompt += QString("Posición %1: %2 (%3)\n")
                               .arg(i + 1)
                               .arg(cardName)
                               .arg(orientation);
             }
 
-            prompt += "\nPlease interpret these cards in the context of this custom spread, explaining how they relate to each other and the querent's situation.";
+            prompt += "\nInterpreta estas cartas en el contexto de esta tirada personalizada, explicando cómo se relacionan entre sí y con la situación de la persona consultante.";
         }
     }
     break;
 
     default:
-        return "Error: Unknown spread type.";
+        return "Error: Tipo de tirada desconocido.";
     }
 
-    return prompt;
+    return QString("Responde en español de México.\n\n") + prompt;
 }
 
 bool TarotScene::getReadingRequested() const
@@ -729,7 +729,7 @@ QVector<TarotScene::CustomSpread> TarotScene::getCustomSpreads() const
         };
 
         for (auto& spread : spreads) {
-            auto spreadIt = legacySpreadNames.constFind(spread.name.toLower());
+            auto spreadIt = legacySpreadNames.constFind(spread.name.toLower().simplified());
             if (spreadIt == legacySpreadNames.constEnd())
                 continue;
 
@@ -738,7 +738,7 @@ QVector<TarotScene::CustomSpread> TarotScene::getCustomSpreads() const
             spread.description.replace("consejo del dia o mensaje central", "orientación general");
 
             for (auto& pos : spread.positions) {
-                auto posIt = legacyPositionNames.constFind(pos.name.toLower());
+                auto posIt = legacyPositionNames.constFind(pos.name.toLower().simplified());
                 if (posIt != legacyPositionNames.constEnd())
                     pos.name = posIt.value();
                 pos.significance.replace("el consejo central del día", "la orientación central");

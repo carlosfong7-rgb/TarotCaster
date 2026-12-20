@@ -107,15 +107,17 @@ QJsonDocument MistralAPI::createRequestJson(const QString& prompt)
     QJsonObject systemMessage;
     systemMessage["role"] = "system";
     if(query.isEmpty()) {
-        systemMessage["content"] = "You are a skilled tarot reader with deep knowledge of tarot symbolism and interpretation. "
-                                   "Provide insightful, thoughtful readings that connect the cards to the querent's situation. "
-                                   "Be mystical but practical, offering both spiritual insights and actionable advice.";
+        systemMessage["content"] = "Eres un lector de tarot hábil, con profundo conocimiento del simbolismo del tarot y de su interpretación. "
+                                   "Ofrece lecturas perspicaces y reflexivas que relacionen las cartas con la situación de la persona consultante. "
+                                   "Sé místico pero práctico, ofreciendo tanto ideas espirituales como consejos accionables. "
+                                   "Responde siempre en español de México.";
     }else {
-        systemMessage["content"] = QString("You are a skilled tarot reader with deep knowledge of tarot symbolism and interpretation. "
-                                           "Focus primarily and directly on the querent's specific question:\n"
-                                           "**Question:** '%1'\n"
-                                           "Provide a reading that directly addresses their concerns and offers practical insights. "
-                                           "Structure your response to answer their question clearly while interpreting the cards in that context.").arg(query);
+        systemMessage["content"] = QString("Eres un lector de tarot hábil, con profundo conocimiento del simbolismo del tarot y de su interpretación. "
+                                           "Enfócate principalmente y directamente en la pregunta específica de la persona consultante:\n"
+                                           "**Pregunta:** '%1'\n"
+                                           "Ofrece una lectura que aborde directamente sus inquietudes y proporcione ideas prácticas. "
+                                           "Estructura tu respuesta para responder claramente a su pregunta mientras interpretas las cartas en ese contexto. "
+                                           "Responde siempre en español de México.").arg(query);
     }
     QJsonObject userMessage;
     userMessage["role"] = "user";
