@@ -5,20 +5,32 @@
 
 QRandomGenerator DockControls::randomGen;
 
-DockControls::DockControls(QWidget *parent)
+namespace {
+QString deckDisplayName(const QString& deckName)
+{
+    if (deckName == "OriginalRiderWaite")
+        return "Rider-Waite original";
+    if (deckName == "OriginalRiderWaite (Usuario)")
+        return "Rider-Waite original (Usuario)";
+    return deckName;
+}
+}
+
+DockControls::DockControls(TarotScene* scene, QWidget *parent)
     : QWidget{parent},
       #ifdef GENTOO_BUILD
-      cardLoader("/usr/share/tarotcaster/decks/OriginalRiderWaite") // Initialize here
+      cardLoader("/usr/share/tarotcaster/decks/OriginalRiderWaite"),
       #else
-      cardLoader(QApplication::applicationDirPath() + "/decks/OriginalRiderWaite") // Initialize here
+      cardLoader(QApplication::applicationDirPath() + "/decks/OriginalRiderWaite"),
       #endif
+      tarotScene(scene)
 {
 
     generateSeed();
 
     QVBoxLayout* layout = new QVBoxLayout(this);
     // Create deck selector group
-    QLabel* deckLabel = new QLabel("Deck Selection", this);
+    QLabel* deckLabel = new QLabel("Selección de mazo", this);
 
     deckSelector = new QComboBox(this);
 
@@ -28,7 +40,7 @@ DockControls::DockControls(QWidget *parent)
 
     loadAvailableDecks();
     //
-    int index = deckSelector->findText("OriginalRiderWaite");
+    int index = findDeckIndex("OriginalRiderWaite");
     if (index >= 0) {
         deckSelector->setCurrentIndex(index);
     }
@@ -43,13 +55,8 @@ DockControls::DockControls(QWidget *parent)
     // Create spread selector group
     //QGroupBox* spreadGroup = new QGroupBox("Spread Type", this);
     //QVBoxLayout* spreadLayout = new QVBoxLayout(spreadGroup);
-    QLabel* spreadLabel = new QLabel("Spread Selection", this);
+    QLabel* spreadLabel = new QLabel("Selección de tirada", this);
     spreadSelector = new QComboBox(this);
-    spreadSelector->addItem("Single Card");
-    spreadSelector->addItem("Three Card");
-    spreadSelector->addItem("Celtic Cross");
-    spreadSelector->addItem("Horseshoe");
-    spreadSelector->addItem("ZodiacSpread");
     //add custom spreads
     if (tarotScene) {
         QVector<TarotScene::CustomSpread> customSpreads = tarotScene->getCustomSpreads();
@@ -59,6 +66,12 @@ DockControls::DockControls(QWidget *parent)
     } else {
     }
 
+    if (spreadSelector->count() > 0) {
+        spreadSelector->setCurrentIndex(0);
+        g_currentSpreadName = spreadSelector->currentText();
+        g_isCustomSpread = true;
+        g_currentSpreadType = -1;
+    }
 
     //
     layout->addWidget(spreadLabel);
@@ -68,19 +81,19 @@ DockControls::DockControls(QWidget *parent)
     // Create options group
     //QGroupBox* optionsGroup = new QGroupBox("Options", this);
     //QVBoxLayout* optionsLayout = new QVBoxLayout(optionsGroup);
-    allowReversed = new QCheckBox("Allow Reversed Cards", this);
-    allowReversed->setToolTip("By checking this checkbox you will allow reversed cards displayed");
-    swapEightEleven = new QCheckBox("Swap Eighth with Eleventh", this);
-    swapEightEleven->setToolTip("In some decks like Marseille, these two cards are swapped.\n"
-                                "By checking this checkbox you will get the correct card meanings displayed");
+    allowReversed = new QCheckBox("Permitir cartas invertidas", this);
+    allowReversed->setToolTip("Al marcar esta casilla se mostrarán también las cartas invertidas");
+    swapEightEleven = new QCheckBox("Intercambiar VIII y XI", this);
+    swapEightEleven->setToolTip("En algunos mazos, como el de Marsella, estas dos cartas van intercambiadas.\n"
+                                "Al marcar esta casilla se mostrarán los significados correctos de las cartas");
     //
-    QLabel* zoomLabel = new QLabel("Zoom Level:", this);
+    QLabel* zoomLabel = new QLabel("Nivel de zoom:", this);
     zoomSlider = new QSlider(Qt::Horizontal, this);
     zoomSlider->setRange(50, 200); // 50% to 200%
     zoomSlider->setValue(100);     // Start at 100%
     zoomSlider->setTickInterval(25);
     zoomSlider->setTickPosition(QSlider::TicksBelow);
-    zoomSlider->setToolTip("Adjust view zoom level");
+    zoomSlider->setToolTip("Ajusta el nivel de zoom de la vista");
 
     //
 
@@ -91,18 +104,18 @@ DockControls::DockControls(QWidget *parent)
     layout->addSpacing(4);
 
     // Create action buttons
-    shuffleButton = new QPushButton("Shuffle Deck", this);
-    shuffleButton->setToolTip("Press this button, concentrate on your query and move around the mouse cursor to gather entropy.\n"
-                              "This is the digital equivalent of physically shuffling the cards.\n"
-                              "Optionally you may wish to first 'Display Full Deck' and move around\n"
-                              "the cursor to infuse the cards with entropy. When done, 'Stop Shuffling' and 'Deal Cards'");
-    dealButton = new QPushButton("Deal Cards", this);
+    shuffleButton = new QPushButton("Barajar mazo", this);
+    shuffleButton->setToolTip("Presiona este botón, concéntrate en tu pregunta y mueve el cursor del ratón para reunir el azar.\n"
+                              "Este es el equivalente digital de barajar físicamente las cartas.\n"
+                              "Opcionalmente, puedes primero 'Mostrar mazo completo' y mover el cursor\n"
+                              "para infundir entropía a las cartas. Al terminar, 'Detener barajado' y 'Tirar cartas'");
+    dealButton = new QPushButton("Tirar cartas", this);
 
-    clearButton = new QPushButton("Clear Cards", this);
+    clearButton = new QPushButton("Limpiar cartas", this);
     clearButton->setVisible(false);
 
     //display full deck
-    displayFullDeckButton = new QPushButton("Display Full Deck", this);
+    displayFullDeckButton = new QPushButton("Mostrar mazo completo", this);
     displayFullDeckButton->setVisible(false);
     layout->addWidget(displayFullDeckButton);
     layout->addWidget(clearButton);
@@ -110,7 +123,7 @@ DockControls::DockControls(QWidget *parent)
     layout->addWidget(dealButton);
 
     // Add Get Reading button
-    getReadingButton = new QPushButton("Get Reading", this);
+    getReadingButton = new QPushButton("Obtener lectura", this);
     layout->addWidget(getReadingButton);
 
     // Create the reading display area directly in the main layout
@@ -119,7 +132,7 @@ DockControls::DockControls(QWidget *parent)
     readingDisplay->setReadOnly(true);
     //readingDisplay->setStyleSheet("background-color: #1a1a1a; color: gold; border: none;");
     readingDisplay->setMinimumHeight(200);
-    readingDisplay->setPlaceholderText("Your tarot reading will appear here...");
+    readingDisplay->setPlaceholderText("Tu lectura de tarot aparecerá aquí...");
 
     // Set the text edit to take all available space
     layout->addWidget(readingDisplay, 1); // The stretch factor of 1 makes it take all available space
@@ -148,15 +161,15 @@ DockControls::DockControls(QWidget *parent)
         g_isCustomSpread = (spreadSelector->currentData().toString() == "custom");
 
         if (!g_isCustomSpread) {
-            if (spreadName == "Single Card") {
+            if (spreadName == "Una carta") {
                 g_currentSpreadType = 1;
-            } else if (spreadName == "Three Card") {
+            } else if (spreadName == "Tres cartas") {
                 g_currentSpreadType = 2;
-            } else if (spreadName == "Celtic Cross") {
+            } else if (spreadName == "Cruz celta") {
                 g_currentSpreadType = 4;
-            } else if (spreadName == "Horseshoe") {
+            } else if (spreadName == "Herradura") {
                 g_currentSpreadType = 3;
-            } else if (spreadName == "ZodiacSpread") {
+            } else if (spreadName == "Rueda zodiacal") {
                 g_currentSpreadType = 5;
             }
         } else {
@@ -204,7 +217,7 @@ void DockControls::toggleShuffle() {
         // Start shuffling
         entropyData.clear();
         mouseTimer->start();
-        shuffleButton->setText("Stop Shuffling");
+        shuffleButton->setText("Detener barajado");
         isShuffling = true;
 
         // Change cursor to crosshair (+)
@@ -214,7 +227,7 @@ void DockControls::toggleShuffle() {
         // Stop shuffling
         mouseTimer->stop();
         generateSeed();
-        shuffleButton->setText("Shuffle Deck");
+        shuffleButton->setText("Barajar mazo");
         isShuffling = false;
 
         // Restore default cursor
@@ -300,17 +313,16 @@ void DockControls::loadAvailableDecks() {
 
     // Add system decks to selector
     foreach (const QString &deckName, systemDeckDirs) {
-        deckSelector->addItem(deckName, systemDecksPath + "/" + deckName);
+        deckSelector->addItem(deckDisplayName(deckName), systemDecksPath + "/" + deckName);
     }
 
     // Add user decks to selector
     foreach (const QString &deckName, userDeckDirs) {
         // Check if this deck name already exists in system decks
         if (systemDeckDirs.contains(deckName)) {
-            // Add with a "(User)" suffix to distinguish
-            deckSelector->addItem(deckName + " (User)", getUserDecksDirPath() + "/" + deckName);
+            deckSelector->addItem(deckDisplayName(deckName) + " (Usuario)", getUserDecksDirPath() + "/" + deckName);
         } else {
-            deckSelector->addItem(deckName, getUserDecksDirPath() + "/" + deckName);
+            deckSelector->addItem(deckDisplayName(deckName), getUserDecksDirPath() + "/" + deckName);
         }
     }
 
@@ -326,6 +338,14 @@ QSlider *DockControls::getZoomSlider() const
 
 
 
+
+int DockControls::findDeckIndex(const QString& deckName) const
+{
+    int index = deckSelector->findText(deckName);
+    if (index != -1)
+        return index;
+    return deckSelector->findText(deckDisplayName(deckName));
+}
 
 void DockControls::onDeckSelected(const QString& deckName) {
 

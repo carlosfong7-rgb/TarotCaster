@@ -23,7 +23,7 @@ RssNotificationDialog::RssNotificationDialog(QWidget *parent)
     , m_currentIndex(0)
     , m_feedUrl("https://alamahant.github.io/TarotCaster/tarotcaster-feed.xml")
 {
-    setWindowTitle("Notifications, Hints and Tips");
+    setWindowTitle("Notificaciones, consejos y recomendaciones");
     setMinimumSize(600, 400);
     resize(700, 500);
 
@@ -47,16 +47,16 @@ RssNotificationDialog::RssNotificationDialog(QWidget *parent)
 
     // Navigation buttons
     QHBoxLayout *navLayout = new QHBoxLayout();
-    m_prevButton = new QPushButton("◀ Previous", this);
-    m_nextButton = new QPushButton("Next ▶", this);
+    m_prevButton = new QPushButton("◀ Anterior", this);
+    m_nextButton = new QPushButton("Siguiente ▶", this);
     navLayout->addWidget(m_prevButton);
     navLayout->addWidget(m_nextButton);
     cardLayout->addLayout(navLayout);
 
     // Mark as Read row
     QHBoxLayout *markLayout = new QHBoxLayout();
-    m_markReadCheckBox = new QCheckBox("Mark as read", this);
-    m_markReadButton = new QPushButton("Apply", this);
+    m_markReadCheckBox = new QCheckBox("Marcar como leído", this);
+    m_markReadButton = new QPushButton("Aplicar", this);
     markLayout->addWidget(m_markReadCheckBox);
     markLayout->addWidget(m_markReadButton);
     markLayout->addStretch();
@@ -67,18 +67,18 @@ RssNotificationDialog::RssNotificationDialog(QWidget *parent)
     // ========== Bottom Controls (Existing) ==========
     QHBoxLayout *bottomLayout = new QHBoxLayout();
 
-    m_enableCheckBox = new QCheckBox("Enable RSS feed", this);
+    m_enableCheckBox = new QCheckBox("Activar fuente RSS", this);
     m_enableCheckBox->setChecked(m_enabled);
     connect(m_enableCheckBox, &QCheckBox::toggled, this, &RssNotificationDialog::onEnableToggled);
     bottomLayout->addWidget(m_enableCheckBox);
 
     bottomLayout->addStretch();
 
-    m_refreshButton = new QPushButton("Refresh", this);
+    m_refreshButton = new QPushButton("Actualizar", this);
     connect(m_refreshButton, &QPushButton::clicked, this, &RssNotificationDialog::onRefreshClicked);
     bottomLayout->addWidget(m_refreshButton);
 
-    m_closeButton = new QPushButton("Close", this);
+    m_closeButton = new QPushButton("Cerrar", this);
     connect(m_closeButton, &QPushButton::clicked, this, &QDialog::close);
     bottomLayout->addWidget(m_closeButton);
 
@@ -182,7 +182,7 @@ void RssNotificationDialog::parseFeed(const QByteArray &data)
     }
 
     if (xml.hasError()) {
-        m_textBrowser->setHtml("<p style='color:red;'>Error parsing feed: " +
+        m_textBrowser->setHtml("<p style='color:red;'>Error al analizar la fuente: " +
                                xml.errorString() + "</p>");
         return;
     }
@@ -221,7 +221,7 @@ void RssNotificationDialog::parseFeed(const QByteArray &data)
 void RssNotificationDialog::updateDisplay()
 {
     if (m_items.isEmpty()) {
-        m_textBrowser->setHtml("<p>No teachings or events at this time. Check back later.</p>");
+        m_textBrowser->setHtml("<p>No hay enseñanzas ni eventos por el momento. Vuelve a consultar más tarde.</p>");
         m_progressLabel->setText("");
         m_prevButton->setEnabled(false);
         m_nextButton->setEnabled(false);
@@ -231,7 +231,7 @@ void RssNotificationDialog::updateDisplay()
     }
 
     // Update progress label
-    m_progressLabel->setText(QString("Item %1 of %2")
+    m_progressLabel->setText(QString("Elemento %1 de %2")
                              .arg(m_currentIndex + 1)
                              .arg(m_items.size()));
 
@@ -247,7 +247,7 @@ void RssNotificationDialog::updateDisplay()
     const RssItem &item = m_items[m_currentIndex];
 
     // Build HTML for single item
-    QString isReadMark = m_readIndices.contains(m_currentIndex) ? " ✓ (Read)" : "";
+    QString isReadMark = m_readIndices.contains(m_currentIndex) ? " ✓ (Leído)" : "";
     QString html = "<html><body>";
     html += "<div style='padding: 20px;'>";
     html += "<h2>" + item.title.toHtmlEscaped() + isReadMark + "</h2>";
@@ -258,7 +258,7 @@ void RssNotificationDialog::updateDisplay()
             item.pubDate.toString("ddd, dd MMM yyyy HH:mm") + " GMT</p>";
     if (!item.link.isEmpty()) {
         html += "<p><a href='" + item.link.toHtmlEscaped() +
-                "' style='color: #3a6ea5;'>🔗 Open Link</a></p>";
+                "' style='color: #3a6ea5;'>🔗 Abrir enlace</a></p>";
     }
     html += "</div></body></html>";
 
@@ -268,7 +268,7 @@ void RssNotificationDialog::updateDisplay()
     // Update checkbox state
     m_markReadCheckBox->setChecked(m_readIndices.contains(m_currentIndex));
     //m_markReadCheckBox->setText(m_readIndices.contains(m_currentIndex) ? "Mark as unread" : "Mark as read");
-    m_markReadCheckBox->setText("Mark as read");  // Always say "Mark as read"
+    m_markReadCheckBox->setText("Marcar como leído");  // Always say "Mark as read"
 }
 
 void RssNotificationDialog::onPrevClicked()

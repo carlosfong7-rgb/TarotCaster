@@ -42,7 +42,7 @@ HelpDialog::HelpDialog(DialogType type, QWidget *parent)
         "a:hover { color: #ffd700; }"
         );
     // Create close button
-    closeButton = new QPushButton("Close", this);
+    closeButton = new QPushButton("Cerrar", this);
     connect(closeButton, &QPushButton::clicked, this, &QDialog::accept);
 
     // Add widgets to layout
@@ -78,164 +78,165 @@ HelpDialog::HelpDialog(DialogType type, QWidget *parent)
 
 void HelpDialog::setupAbout()
 {
-    setWindowTitle("About TarotCaster");
-    titleLabel->setText("About TarotCaster");
+    setWindowTitle("Acerca de TarotCaster");
+    titleLabel->setText("Acerca de TarotCaster");
 
     QString aboutText = QString(R"(
     <h2 align="center">🎴 TarotCaster v%1</h2>
-    <p align="center">A modern tarot reading application with AI interpretation</p>
-    <p align="center"><strong style="color: #27ae60;">✓ Free for Linux on Flathub</strong></p>
+    <p align="center">Una aplicación moderna de lectura de tarot con interpretación de IA</p>
+    <p align="center"><strong style="color: #27ae60;">✓ Gratis para Linux en Flathub</strong></p>
     <hr>
-    <p>TarotCaster is an open-source application that combines traditional tarot reading with
-    modern AI interpretation capabilities.</p>
-    <p>Features:</p>
+    <p>TarotCaster es una aplicación de código abierto que combina la lectura tradicional de tarot con
+    capacidades de interpretación mediante IA.</p>
+    <p>Funciones:</p>
     <ul>
-        <li>Multiple tarot decks (Rider-Waite, Marseille, Visconti, Sola Busca)</li>
-        <li>Various spread layouts (1-card, 3-card, Celtic Cross, Horseshoe, Custom)</li>
-        <li>AI-powered reading interpretations (Mistral, OpenAI, Groq, Ollama)</li>
-        <li>Save and load readings in JSON format</li>
-        <li>Custom spread designer with drag-and-drop</li>
-        <li>Journal system to track and record readings</li>
-        <li>View spreads with different decks</li>
+        <li>Variedad de mazos de tarot (Rider-Waite, Marseille, Visconti, Sola Busca)</li>
+        <li>Diferentes disposiciones de tiradas (Tirada de una carta, Tirada de tres cartas, Cruz celta, Herradura, Rueda zodiacal y personalizadas)</li>
+        <li>Interpretaciones de lecturas con IA (Mistral, OpenAI, Groq, Ollama)</li>
+        <li>Guardar y cargar lecturas en formato JSON</li>
+        <li>Diseñador de tiradas personalizadas con arrastrar y soltar</li>
+        <li>Sistema de diario para seguir y registrar lecturas</li>
+        <li>Ver tiradas con diferentes mazos</li>
     </ul>
-    <p>Built with Qt 6 and C++.</p>
+    <p>Desarrollado con Qt 6 y C++.</p>
 
-    <p><strong>Pre-built Windows & macOS Binaries:</strong><br>
+    <p><strong>Binarios para Windows y macOS:</strong><br>
     <a href="https://jnanadhakini.gumroad.com/">→ https://jnanadhakini.gumroad.com/</a></p>
 
-    <p><strong>Source Code & Linux Version:</strong><br>
+    <p><strong>Código fuente y versión para Linux:</strong><br>
     <a href="https://github.com/alamahant/TarotCaster">→ https://github.com/alamahant/TarotCaster</a></p>
 
     <hr>
-    <p align="center" style="color: gray; font-size: 12px;">© 2025 Alamahant — GPL-3.0 License</p>
+    <p align="center" style="color: gray; font-size: 12px;">© 2025 Alamahant — Licencia GPL-3.0</p>
 )").arg(QApplication::applicationVersion());
 
     contentBrowser->setHtml(aboutText);
 }
 
+
 void HelpDialog::setupInstructions()
 {
-    setWindowTitle("TaroCaster Instructions");
-    titleLabel->setText("How to Use TaroCaster");
+    setWindowTitle("Instrucciones de TarotCaster");
+    titleLabel->setText("Cómo usar TarotCaster");
 
     QString instructionsText = R"(
-        <h2 align="center">Getting Started with TaroCaster</h2>
+        <h2 align="center">Primeros pasos con TarotCaster</h2>
         <hr>
-        <h3>Basic Usage</h3>
+        <h3>Uso básico</h3>
         <ol>
-            <li><strong>Select a Deck</strong> - Choose from available tarot decks in the dropdown menu.</li>
-            <li><strong>Choose a Spread</strong> - Select the type of reading you want to perform.</li>
-            <li><strong>Shuffle</strong> - Click the Shuffle button to randomize the cards.</li>
-            <li><strong>Deal Cards</strong> - Click Deal Cards to lay out your spread.</li>
-            <li><strong>Get Reading</strong> - Click Get Reading to receive an AI interpretation.</li>
+            <li><strong>Seleccionar un mazo</strong> - Elegir entre los mazos de tarot disponibles en el menú desplegable.</li>
+            <li><strong>Elegir una tirada</strong> - Seleccionar el tipo de lectura que quieres realizar.</li>
+            <li><strong>Barajar</strong> - Haz clic en el botón Barajar para aleatorizar las cartas.</li>
+            <li><strong>Tirar cartas</strong> - Haz clic en Tirar cartas para disponer la tirada.</li>
+            <li><strong>Obtener lectura</strong> - Haz clic en Obtener lectura para recibir una interpretación de la IA.</li>
         </ol>
 
-        <h3>Interactive Shuffling</h3>
-        <p>TaroCaster's unique shuffling system creates a personal connection with your reading:</p>
+        <h3>Barajado interactivo</h3>
+        <p>El sistema de barajado único de TarotCaster crea una conexión personal con tu lectura:</p>
         <ol>
-            <li>When you press "Shuffle", your cursor changes to a crosshair</li>
-            <li>Move your cursor around the screen to gather entropy and infuse your energy</li>
-            <li>This movement creates a unique shuffling pattern based on your personal interaction</li>
-            <li>When ready, press "Stop Shuffling" to complete the process</li>
-            <li>Then "Deal Cards" to lay out your spread</li>
+            <li>Cuando presionas "Barajar", el cursor cambia a una mira</li>
+            <li>Mueve el cursor por la pantalla para reunir entropía e infundir tu energía</li>
+            <li>Este movimiento crea un patrón de barajado único según tu interacción personal</li>
+            <li>Cuando estés listo, presiona "Detener barajado" para completar el proceso</li>
+            <li>Después, haz clic en "Tirar cartas" para disponer la tirada</li>
         </ol>
-        <p>This interactive approach creates a stronger connection between you and your reading,
-        similar to physically shuffling a deck of cards.</p>
+        <p>Este enfoque interactivo crea una conexión más fuerte entre tú y tu lectura,
+        similar a barajar físicamente un mazo de cartas.</p>
 
-        <h3>Import Physical Spread (Tools Menu)</h3>
+        <h3>Importar tirada física (menú Herramientas)</h3>
         <ol>
-            <li><strong>Prepare your physical spread</strong>
+            <li><strong>Prepara tu tirada física</strong>
                 <ul>
-                    <li>Lay out your physical tarot cards in the desired spread position</li>
-                    <li>Note which card (00-77) goes in each position</li>
-                    <li>Note whether each card is upright or reversed</li>
+                    <li>Coloca tus cartas de tarot físicas en la posición deseada de la tirada</li>
+                    <li>Anota qué carta (00-77) va en cada posición</li>
+                    <li>Anota si cada carta está derecha o invertida</li>
                 </ul>
             </li>
-            <li><strong>Open the Import Dialog</strong>
+            <li><strong>Abrir el diálogo de importación</strong>
                 <ul>
-                    <li>From the main menu bar, go to <strong>Tools → Import Physical Cards</strong></li>
-                    <li>Ensure you have already selected the target Deck and Spread from the main window before opening this dialog</li>
+                    <li>Desde la barra de menú principal, entra en <strong>Herramientas → Importar tirada física</strong></li>
+                    <li>Asegúrate de haber seleccionado el mazo y la tirada de destino desde la ventana principal antes de abrir este diálogo</li>
                 </ul>
             </li>
-            <li><strong>Assign cards to positions</strong>
+            <li><strong>Asignar cartas a posiciones</strong>
                 <ul>
-                    <li><strong>Left Panel (Available Cards):</strong> Select a card from the list (00-77 with card names)</li>
-                    <li><strong>Right Panel (Spread Positions):</strong> Click a position to select it</li>
-                    <li>Check <strong>"Reversed"</strong> if the physical card is reversed</li>
-                    <li>Click <strong>"Assign Card to Position"</strong> to assign the selected card to the chosen position</li>
+                    <li><strong>Panel izquierdo (Cartas disponibles):</strong> Selecciona una carta de la lista (00-77 con nombres de cartas)</li>
+                    <li><strong>Panel derecho (Posiciones de la tirada):</strong> Haz clic en una posición para seleccionarla</li>
+                    <li>Marca <strong>"Invertida"</strong> si la carta física está invertida</li>
+                    <li>Haz clic en <strong>"Asignar carta a la posición"</strong> para asignar la carta seleccionada a la posición elegida</li>
                 </ul>
             </li>
-            <li><strong>Verify assignments</strong>
+            <li><strong>Verificar asignaciones</strong>
                 <ul>
-                    <li>The right panel updates to show which card is assigned to each position</li>
-                    <li>You cannot assign the same card number to multiple positions</li>
+                    <li>El panel derecho se actualiza para mostrar qué carta está asignada a cada posición</li>
+                    <li>No puedes asignar el mismo número de carta a varias posiciones</li>
                 </ul>
             </li>
-            <li><strong>Complete all positions</strong>
+            <li><strong>Completar todas las posiciones</strong>
                 <ul>
-                    <li>Every spread position must have a card assigned</li>
-                    <li>The "Save" button will warn you if any position is incomplete</li>
+                    <li>Cada posición de la tirada debe tener una carta asignada</li>
+                    <li>El botón "Guardar" te avisará si alguna posición está incompleta</li>
                 </ul>
             </li>
-            <li><strong>Save the imported reading</strong>
+            <li><strong>Guardar la lectura importada</strong>
                 <ul>
-                    <li>Click <strong>"Save"</strong> at the bottom of the dialog</li>
-                    <li>Choose a location and filename (defaults to .tarot extension)</li>
-                    <li>The reading is saved as a standard .tarot file</li>
+                    <li>Haz clic en <strong>"Guardar"</strong> al final del diálogo</li>
+                    <li>Elige una ubicación y un nombre de archivo (usa por defecto la extensión .tarot)</li>
+                    <li>La lectura se guarda como un archivo .tarot estándar</li>
                 </ul>
             </li>
-            <li><strong>Journal entry</strong>
+            <li><strong>Entrada en el diario</strong>
                 <ul>
-                    <li>An entry is automatically created in the Journal for this imported reading</li>
-                    <li>The entry includes spread type, deck name, and file path</li>
+                    <li>Se crea automáticamente una entrada en el Diario para esta lectura importada</li>
+                    <li>La entrada incluye el tipo de tirada, el nombre del mazo y la ruta del archivo</li>
                 </ul>
             </li>
         </ol>
 
-        <h3>AI Interpretation</h3>
-        <p>TaroCaster uses Mistral AI's powerful language models to provide insightful tarot interpretations.
-        To use this feature, you'll need a free Mistral API key:</p>
+        <h3>Interpretación con IA</h3>
+        <p>TarotCaster usa modelos de lenguaje de Mistral AI para ofrecer interpretaciones de tarot.
+        Para usar esta función con Mistral, necesitas una clave de API gratuita:</p>
         <ol>
-            <li>Visit <a href="https://console.mistral.ai/">https://console.mistral.ai/</a> to create a free account</li>
-            <li>Generate an API key in your Mistral AI dashboard</li>
-            <li>Enter the key in TaroCaster via Edit → Mistral API Key</li>
+            <li>Visita <a href="https://console.mistral.ai/">https://console.mistral.ai/</a> para crear una cuenta gratuita</li>
+            <li>Genera una clave de API en tu panel de Mistral AI</li>
+            <li>Introduce la clave en TarotCaster desde Ajustes → Configurar modelos de IA...</li>
         </ol>
-        <p>The free tier provides sufficient access for personal tarot readings.</p>
+        <p>El plan gratuito ofrece acceso suficiente para lecturas de tarot personales.</p>
 
-        <h3>Options</h3>
+        <h3>Opciones</h3>
         <ul>
-            <li><strong>Allow Reversed Cards</strong> - When checked, cards may appear upside-down, adding additional meanings.</li>
-            <li><strong>Save/Load</strong> - Use the File menu to save readings for later reference.</li>
-            <li><strong>API Key</strong> - Set your Mistral AI API key in Edit menu to enable AI interpretations.</li>
+            <li><strong>Permitir cartas invertidas</strong> - Al marcar esta opción, las cartas pueden aparecer boca abajo, agregando significados adicionales.</li>
+            <li><strong>Guardar/cargar</strong> - Usa el menú Archivo para guardar lecturas y consultarlas después.</li>
+            <li><strong>Clave de API</strong> - Configura tu clave de Mistral AI en Ajustes → Configurar modelos de IA para habilitar las interpretaciones.</li>
         </ul>
 
-        <h3>Tips for Better Readings</h3>
+        <h3>Consejos para mejores lecturas</h3>
         <ul>
-            <li>Focus on a specific question or situation before shuffling.</li>
-            <li>Take time to reflect on each card before requesting an interpretation.</li>
-            <li>Remember that tarot is a tool for reflection and insight, not absolute prediction.</li>
+            <li>Concéntrate en una pregunta o situación específica antes de barajar.</li>
+            <li>Dedica tiempo a reflexionar sobre cada carta antes de solicitar una interpretación.</li>
+            <li>Recuerda que el tarot es una herramienta de reflexión y conocimiento, no una predicción absoluta.</li>
         </ul>
 
-        <h3>Multi-Provider AI Model Selector</h3>
-        <p>TaroCaster now supports multiple AI providers for flexible tarot interpretations:</p>
+        <h3>Selector de modelos de IA de varios proveedores</h3>
+        <p>TarotCaster ahora admite varios proveedores de IA para interpretaciones de tarot flexibles:</p>
         <ol>
-            <li><strong>Configure Models:</strong> Go to Settings → Configure AI Models</li>
-            <li><strong>Add Provider:</strong> Click "Add" and enter:
+            <li><strong>Configurar modelos:</strong> Entra en Ajustes → Configurar modelos de IA...</li>
+            <li><strong>Añadir proveedor:</strong> Haz clic en "Añadir" e introduce:
                 <ul>
-                    <li>Friendly Name (e.g., "My Mistral")</li>
-                    <li>Provider name (Mistral, OpenAI, Groq, Ollama)</li>
-                    <li>Endpoint URL (pre-filled for common providers)</li>
-                    <li>API Key (required for cloud providers, optional for Ollama)</li>
-                    <li>Model Name (e.g., mistral-medium, gpt-4, llama3)</li>
-                    <li>Temperature and Max Tokens (adjustable)</li>
+                    <li>Nombre descriptivo (por ejemplo, "Mi Mistral")</li>
+                    <li>Nombre del proveedor (Mistral, OpenAI, Groq, Ollama)</li>
+                    <li>URL del endpoint (precargada para proveedores comunes)</li>
+                    <li>Clave de API (obligatoria para proveedores en la nube; opcional para Ollama)</li>
+                    <li>Nombre del modelo (por ejemplo, mistral-medium, gpt-4, llama3)</li>
+                    <li>Temperatura y tokens máximos (ajustables)</li>
                 </ul>
             </li>
-            <li><strong>Set Active:</strong> Select a model and click "Set Active"</li>
-            <li><strong>Check Status:</strong> Settings → Check AI Model Status shows:
+            <li><strong>Establecer activo:</strong> Selecciona un modelo y haz clic en "Establecer activo"</li>
+            <li><strong>Verificar estado:</strong> Ajustes → Verificar el estado del modelo de IA muestra:
                 <ul>
-                    <li>Currently active model details</li>
-                    <li>API key status (green if set, red if missing)</li>
-                    <li>Warnings for cloud providers missing keys</li>
+                    <li>Detalles del modelo actualmente activo</li>
+                    <li>Estado de la clave de API (verde si está configurada, rojo si falta)</li>
+                    <li>Advertencias para proveedores en la nube sin clave</li>
                 </ul>
             </li>
         </ol>
@@ -247,148 +248,149 @@ void HelpDialog::setupInstructions()
 
 void HelpDialog::setupSpreads()
 {
-    setWindowTitle("Tarot Spreads");
-    titleLabel->setText("Available Tarot Spreads");
+    setWindowTitle("Tiradas de tarot");
+    titleLabel->setText("Tiradas de tarot disponibles");
 
     QString spreadsText = R"(
-        <h2 align="center">Tarot Spread Layouts</h2>
+        <h2 align="center">Disposiciones de tiradas de tarot</h2>
         <hr>
 
-        <h3>Single Card</h3>
-        <p>The simplest spread, drawing just one card to answer a specific question or provide insight for the day.</p>
-        <p><strong>Position:</strong> One card representing the answer or insight.</p>
-        <p>This spread is ideal for daily guidance, quick questions, or when you need a straightforward answer without the complexity of multiple cards interacting.</p>
+        <h3>Tirada de una carta</h3>
+        <p>La tirada más sencilla: se saca una sola carta para responder una pregunta específica o proporcionar una idea para el día.</p>
+        <p><strong>Posición:</strong> Una carta que representa la respuesta o la idea.</p>
+        <p>Esta tirada es ideal para orientación diaria, preguntas rápidas o cuando necesitas una respuesta directa sin la complejidad de varias cartas interactuando.</p>
 
-        <h3>Three Card</h3>
-        <p>A versatile spread that can represent past-present-future, mind-body-spirit, or situation-action-outcome.</p>
-        <p><strong>Layout:</strong> Three cards in a horizontal row, read from left to right.</p>
-        <p><strong>Positions:</strong></p>
+        <h3>Tirada de tres cartas</h3>
+        <p>Una tirada versátil que puede representar pasado-presente-futuro, mente-cuerpo-espíritu o situación-acción-resultado.</p>
+        <p><strong>Disposición:</strong> Tres cartas en fila horizontal, leídas de izquierda a derecha.</p>
+        <p><strong>Posiciones:</strong></p>
         <ol>
-            <li><strong>Past / Mind / Situation</strong> - The left card represents either past influences, your mental state, or the current situation depending on your chosen focus.</li>
-            <li><strong>Present / Body / Action</strong> - The middle card represents either your current circumstances, physical reality, or actions you should consider.</li>
-            <li><strong>Future / Spirit / Outcome</strong> - The right card represents either potential future developments, spiritual aspects, or the likely outcome of your situation.</li>
+            <li><strong>Pasado / Mente / Situación</strong> - La carta de la izquierda representa influencias pasadas, tu estado mental o la situación actual, según el enfoque que elijas.</li>
+            <li><strong>Presente / Cuerpo / Acción</strong> - La carta del centro representa tus circunstancias actuales, la realidad física o las acciones que debes considerar.</li>
+            <li><strong>Futuro / Espíritu / Resultado</strong> - La carta de la derecha representa posibles desarrollos futuros, aspectos espirituales o el resultado probable de tu situación.</li>
         </ol>
-        <p>This spread is excellent for gaining perspective on a situation's development over time or understanding different aspects of a question.</p>
+        <p>Esta tirada es excelente para obtener perspectiva sobre el desarrollo de una situación a lo largo del tiempo o para entender diferentes aspectos de una pregunta.</p>
 
-        <h3>Celtic Cross</h3>
-        <p>A comprehensive 10-card spread that provides detailed insight into a situation. This classic spread offers a complete picture of influences surrounding your question.</p>
-        <p><strong>Layout:</strong> The first six cards form a cross pattern, with cards 7-10 in a vertical line to the right.</p>
-        <img src="qrc:/images/celtic_cross.svg" alt="Celtic Cross Layout" style="display: block; margin: 0 auto; max-width: 80%;">
-        <p><strong>Positions:</strong></p>
+        <h3>Cruz celta</h3>
+        <p>Una tirada completa de 10 cartas que ofrece una visión detallada de una situación. Esta tirada clásica presenta un panorama completo de las influencias que rodean tu pregunta.</p>
+        <p><strong>Disposición:</strong> Las primeras seis cartas forman una cruz, y las cartas 7-10 están en una línea vertical a la derecha.</p>
+        <img src="qrc:/images/celtic_cross.svg" alt="Disposición de Cruz celta" style="display: block; margin: 0 auto; max-width: 80%;">
+        <p><strong>Posiciones:</strong></p>
         <ol>
-            <li><strong>Present</strong> - The center of the cross, representing your current situation or the core issue.</li>
-            <li><strong>Challenge</strong> - Placed horizontally across the first card, showing what crosses or challenges you. This card often represents an immediate obstacle.</li>
-            <li><strong>Foundation</strong> - Below the center, showing the basis of the situation or underlying influences. This represents what's already established.</li>
-            <li><strong>Recent Past</strong> - To the left of the center, showing recent events or influences that are still affecting the situation but beginning to fade.</li>
-            <li><strong>Crown</strong> - Above the center, representing your hopes, goals, or the best possible outcome given the current circumstances.</li>
-            <li><strong>Near Future</strong> - To the right of the center, showing upcoming influences or events that will soon come into play.</li>
-            <li><strong>Self</strong> - The bottom card in the staff (vertical line to the right), representing your attitude, approach, or how you see yourself in this situation.</li>
-            <li><strong>Environment</strong> - Second from bottom in the staff, showing external influences, other people's attitudes, or the environment surrounding the question.</li>
-            <li><strong>Hopes/Fears</strong> - Third from bottom in the staff, revealing your expectations, what you're hoping for, or what you're afraid might happen.</li>
-            <li><strong>Outcome</strong> - The top card in the staff, showing the final result or culmination of all the energies in the spread if the current course is maintained.</li>
+            <li><strong>Presente</strong> - El centro de la cruz, que representa tu situación actual o el problema central.</li>
+            <li><strong>Desafío</strong> - Colocada horizontalmente sobre la primera carta, muestra qué te cruza o desafía. Esta carta suele representar un obstáculo inmediato.</li>
+            <li><strong>Base</strong> - Debajo del centro, muestra la base de la situación o las influencias subyacentes. Representa lo que ya está establecido.</li>
+            <li><strong>Pasado Reciente</strong> - A la izquierda del centro, muestra eventos o influencias recientes que aún afectan la situación pero están comenzando a desvanecerse.</li>
+            <li><strong>Corona</strong> - Sobre el centro, representa tus esperanzas, metas o el mejor resultado posible según las circunstancias actuales.</li>
+            <li><strong>Futuro Próximo</strong> - A la derecha del centro, muestra influencias o eventos próximos que pronto entrarán en juego.</li>
+            <li><strong>Tú mismo</strong> - La carta inferior del bastón (línea vertical a la derecha), que representa tu actitud, enfoque o cómo te ves en esta situación.</li>
+            <li><strong>Entorno</strong> - Segunda desde abajo en el bastón, muestra influencias externas, actitudes de otras personas o el entorno que rodea la pregunta.</li>
+            <li><strong>Esperanzas y temores</strong> - Tercera desde abajo en el bastón, revela tus expectativas, lo que esperas o lo que temes que pueda ocurrir.</li>
+            <li><strong>Resultado</strong> - La carta superior del bastón, muestra el resultado final o la culminación de todas las energías de la tirada si se mantiene el curso actual.</li>
         </ol>
-        <p>The Celtic Cross provides a comprehensive view of your situation, examining it from multiple angles and timeframes. It's particularly useful for complex questions with many factors at play.</p>
+        <p>La cruz celta ofrece una visión completa de tu situación, examinándola desde múltiples ángulos y periodos de tiempo. Es especialmente útil para preguntas complejas con muchos factores en juego.</p>
 
-        <h3>Horseshoe</h3>
-        <p>A 7-card spread shaped like a horseshoe, focusing on a specific problem and its solution.</p>
-        <p><strong>Layout:</strong> Cards are arranged in a horseshoe shape, starting from the bottom left, arcing upward, and ending at the bottom right.</p>
-        <img src="qrc:/images/horseshoe.svg" alt="Horseshoe Layout" style="display: block; margin: 0 auto; max-width: 80%;">
-        <p><strong>Positions:</strong></p>
+        <h3>Herradura</h3>
+        <p>Una tirada de 7 cartas en forma de herradura, centrada en un problema específico y su solución.</p>
+        <p><strong>Disposición:</strong> Las cartas se disponen en forma de herradura, comenzando desde la parte inferior izquierda, subiendo en arco y terminando en la parte inferior derecha.</p>
+        <img src="qrc:/images/horseshoe.svg" alt="Disposición de Herradura" style="display: block; margin: 0 auto; max-width: 80%;">
+        <p><strong>Posiciones:</strong></p>
         <ol>
-            <li><strong>Past</strong> - Bottom left position, showing what led to the current situation. This card reveals the origins of your question or problem.</li>
-            <li><strong>Present</strong> - Second position moving upward, representing the current situation and immediate circumstances you're dealing with.</li>
-            <li><strong>Hidden Influences</strong> - Third position, revealing factors you may not be aware of that are affecting the situation. These can be subconscious motivations or external forces working behind the scenes.</li>
-            <li><strong>Obstacles</strong> - Top center position (apex of the horseshoe), showing the main challenges or barriers you need to overcome. This is often the most important card in the spread.</li>
-            <li><strong>External Influences</strong> - Fifth position moving downward, representing outside factors, other people's input, or environmental conditions affecting your situation.</li>
-            <li><strong>Advice</strong> - Sixth position, providing guidance or suggesting actions to help resolve the situation. This card offers practical steps to consider.</li>
-            <li><strong>Outcome</strong> - Bottom right position, showing the likely result if you follow the path indicated by the spread. This card reveals potential resolution.</li>
+            <li><strong>Pasado</strong> - Posición inferior izquierda, que muestra lo que llevó a la situación actual. Esta carta revela los orígenes de tu pregunta o problema.</li>
+            <li><strong>Presente</strong> - Segunda posición, subiendo, que representa la situación actual y las circunstancias inmediatas que estás tratando.</li>
+            <li><strong>Influencias ocultas</strong> - Tercera posición, que revela factores de los que quizá no seas consciente y que están afectando la situación. Pueden ser motivaciones subconscientes o fuerzas externas que actúan entre bastidores.</li>
+            <li><strong>Obstáculos</strong> - Posición superior central (ápice de la herradura), que muestra los desafíos o barreras principales que necesitas superar. A menudo es la carta más importante de la tirada.</li>
+            <li><strong>Influencias externas</strong> - Quinta posición, bajando, que representa factores externos, la opinión de otras personas o condiciones ambientales que afectan tu situación.</li>
+            <li><strong>Consejo</strong> - Sexta posición, que ofrece orientación o sugiere acciones para ayudar a resolver la situación. Esta carta ofrece pasos prácticos a considerar.</li>
+            <li><strong>Resultado</strong> - Posición inferior derecha, que muestra el resultado probable si sigues el camino indicado por la tirada. Esta carta revela una posible resolución.</li>
         </ol>
-        <p>The Horseshoe spread is particularly effective for problem-solving, as it clearly identifies obstacles and provides specific advice for moving forward.</p>
+        <p>La tirada de herradura es especialmente efectiva para resolver problemas, ya que identifica claramente los obstáculos y ofrece consejos específicos para avanzar.</p>
 
-        <h3>Zodiac Spread</h3>
-        <p>A 12-card spread with each position representing a house of the zodiac, providing insight into different areas of life.</p>
-        <p><strong>Layout:</strong> Cards are arranged in a circle, starting at the 9 o'clock position (representing the 1st house) and moving clockwise around the circle.</p>
-        <img src="qrc:/images/zodiac.svg" alt="Zodiac Layout" style="display: block; margin: 0 auto; max-width: 80%;">
-        <p><strong>Positions and House Meanings:</strong></p>
+        <h3>Rueda zodiacal</h3>
+        <p>Una tirada de 12 cartas, donde cada posición representa una casa del zodiaco, proporcionando información sobre diferentes áreas de la vida.</p>
+        <p><strong>Disposición:</strong> Las cartas se disponen en círculo, comenzando en la posición de las 9 en punto (que representa la casa 1) y avanzando en sentido horario alrededor del círculo.</p>
+        <img src="qrc:/images/zodiac.svg" alt="Disposición de Rueda zodiacal" style="display: block; margin: 0 auto; max-width: 80%;">
+        <p><strong>Posiciones y significados de las casas:</strong></p>
         <ol>
-            <li><strong>1st House (Aries)</strong> - Self, identity, appearance, beginnings. This card reflects your personal approach to life and how you present yourself to the world.</li>
-            <li><strong>2nd House (Taurus)</strong> - Values, possessions, resources, self-worth. This position reveals your relationship with material resources and personal values.</li>
-            <li><strong>3rd House (Gemini)</strong> - Communication, siblings, local environment, learning. This card shows how you communicate and process information.</li>
-            <li><strong>4th House (Cancer)</strong> - Home, family, roots, emotional foundation. This position reflects your inner emotional world and sense of belonging.</li>
-            <li><strong>5th House (Leo)</strong> - Creativity, pleasure, children, self-expression. This card reveals how you express yourself creatively and find joy.</li>
-            <li><strong>6th House (Virgo)</strong> - Health, daily routine, service, work. This position shows your approach to daily responsibilities and physical wellbeing.</li>
-            <li><strong>7th House (Libra)</strong> - Partnerships, marriage, open enemies, contracts. This card reflects your one-on-one relationships and how you relate to others.</li>
-            <li><strong>8th House (Scorpio)</strong> - Transformation, shared resources, intimacy, the occult. This position reveals deep psychological patterns and how you handle change.</li>
-            <li><strong>9th House (Sagittarius)</strong> - Philosophy, higher education, travel, expansion. This card shows your worldview and quest for meaning.</li>
-            <li><strong>10th House (Capricorn)</strong> - Career, public image, authority, achievement. This position reflects your ambitions and place in society.</li>
-            <li><strong>11th House (Aquarius)</strong> - Friends, groups, hopes, humanitarian causes. This card shows your social connections and ideals for the future.</li>
-            <li><strong>12th House (Pisces)</strong> - Unconscious, spirituality, hidden enemies, self-undoing. This position reveals your spiritual path and unconscious patterns.</li>
+            <li><strong>Casa 1 (Aries)</strong> - Yo, identidad, apariencia, comienzos. Esta carta refleja tu enfoque personal hacia la vida y cómo te presentas al mundo.</li>
+            <li><strong>Casa 2 (Tauro)</strong> - Valores, posesiones, recursos, autoestima. Esta posición revela tu relación con los recursos materiales y los valores personales.</li>
+            <li><strong>Casa 3 (Géminis)</strong> - Comunicación, hermanos, entorno local, aprendizaje. Esta carta muestra cómo te comunicas y procesas la información.</li>
+            <li><strong>Casa 4 (Cáncer)</strong> - Hogar, familia, raíces, base emocional. Esta posición refleja tu mundo emocional interno y tu sentido de pertenencia.</li>
+            <li><strong>Casa 5 (Leo)</strong> - Creatividad, placer, hijos, autoexpresión. Esta carta revela cómo te expresas creativamente y encuentras alegría.</li>
+            <li><strong>Casa 6 (Virgo)</strong> - Salud, rutina diaria, servicio, trabajo. Esta posición muestra tu enfoque hacia las responsabilidades diarias y el bienestar físico.</li>
+            <li><strong>Casa 7 (Libra)</strong> - Asociaciones, matrimonio, enemigos abiertos, contratos. Esta carta refleja tus relaciones uno a uno y cómo te relacionas con los demás.</li>
+            <li><strong>Casa 8 (Escorpio)</strong> - Transformación, recursos compartidos, intimidad, lo oculto. Esta posición revela patrones psicológicos profundos y cómo manejas el cambio.</li>
+            <li><strong>Casa 9 (Sagitario)</strong> - Filosofía, educación superior, viajes, expansión. Esta carta muestra tu visión del mundo y tu búsqueda de sentido.</li>
+            <li><strong>Casa 10 (Capricornio)</strong> - Carrera, imagen pública, autoridad, logro. Esta posición refleja tus ambiciones y tu lugar en la sociedad.</li>
+            <li><strong>Casa 11 (Acuario)</strong> - Amigos, grupos, esperanzas, causas humanitarias. Esta carta muestra tus conexiones sociales y tus ideales para el futuro.</li>
+            <li><strong>Casa 12 (Piscis)</strong> - Inconsciente, espiritualidad, enemigos ocultos, autosabotaje. Esta posición revela tu camino espiritual y patrones inconscientes.</li>
         </ol>
-        <p>From a tarot perspective, the Zodiac spread provides a comprehensive life reading, touching on every major area of existence. Unlike other spreads that focus on a specific question, this spread gives a complete overview of your current life circumstances and potential.</p>
-        <p>Each house position blends the energy of its corresponding zodiac sign with the meaning of the tarot card that falls there. For example, a Strength card in the 10th House would suggest career success through patience and inner fortitude, while The Tower in the 4th House might indicate dramatic changes in your home life or emotional foundation.</p>
-        <p>This spread is ideal for annual readings, life path exploration, or when seeking guidance across multiple areas of life simultaneously.</p>
+        <p>Desde una perspectiva de tarot, la rueda zodiacal ofrece una lectura de vida completa, que toca todas las áreas importantes de la existencia. A diferencia de otras tiradas que se centran en una pregunta específica, esta tirada da una visión general de tus circunstancias vitales actuales y tu potencial.</p>
+        <p>Cada posición de casa combina la energía de su signo zodiacal correspondiente con el significado de la carta de tarot que cae ahí. Por ejemplo, una carta de Fuerza en la Casa 10 sugeriría éxito profesional mediante paciencia y fortaleza interior, mientras que la Torre en la Casa 4 podría indicar cambios drásticos en tu vida hogareña o en tu base emocional.</p>
+        <p>Esta tirada es ideal para lecturas anuales, exploración del camino de la vida o cuando buscas orientación en múltiples áreas de la vida simultáneamente.</p>
     )";
 
     contentBrowser->setHtml(spreadsText);
 }
 
+
 void HelpDialog::setupDecks() {
-    setWindowTitle("Adding Custom Tarot Decks");
-    titleLabel->setText("How to Add Additional Decks");
+    setWindowTitle("Agregar mazos de tarot personalizados");
+    titleLabel->setText("Cómo agregar mazos adicionales");
 
     QString decksDirPath = getUserDecksDirPath().toHtmlEscaped();
 
     QString decksText = QString(R"(
-        <h2 align="center">Adding Your Own Tarot Decks</h2>
+        <h2 align="center">Agrega tus propios mazos de tarot</h2>
         <hr>
 
         <p style="color:red; font-weight:bold; font-size:1.1em;">
-            Note: As of Version 1.2.1, users are encouraged to use the automated utility under <strong>Tools → Import Deck</strong>
-            for easier deck installation and file renaming.
+            Nota: A partir de la versión 1.2.1, se recomienda usar la utilidad automática en <strong>Herramientas → Importar mazo</strong>
+            para instalar y renombrar los archivos más fácilmente.
         </p>
 
-        <h3>Preparing Your Deck Files</h3>
+        <h3>Preparar los archivos del mazo</h3>
         <ol>
-            <li><strong>Obtain digital images</strong> of your preferred tarot deck
+            <li><strong>Obtén imágenes digitales</strong> del mazo de tarot que prefieras
                 <ul>
-                    <li>Ensure you have rights to use these images</li>
-                    <li>PNG, JPG, and JPEG formats are supported</li>
-                    <li>Consistent image dimensions are recommended</li>
+                    <li>Asegúrate de tener derechos para usar estas imágenes</li>
+                    <li>Se admiten formatos PNG, JPG y JPEG</li>
+                    <li>Se recomienda que las imágenes tengan dimensiones consistentes</li>
                 </ul>
             </li>
-            <li><strong>Rename the files</strong> according to TarotCaster's required format:
+            <li><strong>Renombra los archivos</strong> según el formato requerido por TarotCaster:
                 <ul>
-                    <li><strong>Major Arcana (22 cards):</strong> Name files from <code>00.png</code> to <code>21.png</code> (or .jpg/.jpeg)</li>
-                    <li><strong>Minor Arcana (56 cards):</strong> Organize by suit in this order:
+                    <li><strong>Arcanos mayores (22 cartas):</strong> Nombra los archivos de <code>00.png</code> a <code>21.png</code> (o .jpg/.jpeg)</li>
+                    <li><strong>Arcanos menores (56 cartas):</strong> Organízalos por palo en este orden:
                         <ul>
-                            <li>Wands: <code>22.png</code> to <code>35.png</code></li>
-                            <li>Cups: <code>36.png</code> to <code>49.png</code></li>
-                            <li>Swords: <code>50.png</code> to <code>63.png</code></li>
-                            <li>Pentacles: <code>64.png</code> to <code>77.png</code></li>
+                            <li>Bastos: <code>22.png</code> a <code>35.png</code></li>
+                            <li>Copas: <code>36.png</code> a <code>49.png</code></li>
+                            <li>Espadas: <code>50.png</code> a <code>63.png</code></li>
+                            <li>Oros: <code>64.png</code> a <code>77.png</code></li>
                         </ul>
                     </li>
-                    <li><strong>Card Back:</strong> Include a card back image named <code>back.png</code> (or .jpg/.jpeg)</li>
+                    <li><strong>Reverso de la carta:</strong> Incluye una imagen de reverso llamada <code>back.png</code> (o .jpg/.jpeg)</li>
                 </ul>
             </li>
-            <li><strong>Create a folder</strong> for your deck with a descriptive name
+            <li><strong>Crea una carpeta</strong> para tu mazo con un nombre descriptivo
                 <ul>
-                    <li>Example: <code>MyCustomDeck</code> or <code>ArtisticTarot</code></li>
-                    <li>Place all renamed card images in this folder</li>
+                    <li>Ejemplo: <code>MiMazoPersonalizado</code> o <code>TarotArtistico</code></li>
+                    <li>Coloca ahí todas las imágenes de cartas renombradas</li>
                 </ul>
             </li>
         </ol>
 
-        <h3>Installing Your Custom Deck</h3>
-        <p>Copy your prepared deck folder to the following directory:</p>
+        <h3>Instalar tu mazo personalizado</h3>
+        <p>Copia la carpeta de tu mazo preparado en el siguiente directorio:</p>
         <pre>%1</pre>
-        <p>For example, if your deck is named <code>MyCustomDeck</code>, the full path would be:</p>
-        <pre>%1/MyCustomDeck</pre>
-        <p>Restart TarotCaster – your deck will be automatically detected and available in the deck selection menu.</p>
+        <p>Por ejemplo, si tu mazo se llama <code>MiMazoPersonalizado</code>, la ruta completa sería:</p>
+        <pre>%1/MiMazoPersonalizado</pre>
+        <p>Reinicia TarotCaster; tu mazo se detectará automáticamente y estará disponible en el menú de selección de mazos.</p>
 
-        <h3>Other Platform Paths</h3>
-        <p>The default location for custom decks varies by operating system:</p>
+        <h3>Rutas para otras plataformas</h3>
+        <p>La ubicación predeterminada para los mazos personalizados varía según el sistema operativo:</p>
         <ul>
-            <li><strong>Linux (non-Flatpak):</strong>
+            <li><strong>Linux (no Flatpak):</strong>
                 <pre>~/.local/share/TarotCaster/decks/</pre>
             </li>
             <li><strong>Windows:</strong>
@@ -398,53 +400,48 @@ void HelpDialog::setupDecks() {
                 <pre>~/Library/Application Support/TarotCaster/decks/</pre>
             </li>
         </ul>
-        <p>TarotCaster will automatically create these directories on first launch. Place your custom deck folder inside the appropriate directory for your system.</p>
+        <p>TarotCaster creará estos directorios automáticamente en el primer inicio. Coloca la carpeta de tu mazo personalizado dentro del directorio correspondiente a tu sistema.</p>
 
-        <h3>Card Sequence Details</h3>
-        <p><strong>Major Arcana order:</strong> Fool (00), Magician (01), High Priestess (02), etc.</p>
-        <p><strong>Card sequence within each suit:</strong> Ace (1), 2, 3, 4, 5, 6, 7, 8, 9, 10, Page, Knight, Queen, King</p>
-        <p><strong>Example:</strong> Ace of Wands = <code>22.png</code>, King of Pentacles = <code>77.png</code></p>
+        <h3>Detalles de la secuencia de cartas</h3>
+        <p><strong>Orden de los arcanos mayores:</strong> Loco (00), Mago (01), Suma Sacerdotisa (02), etc.</p>
+        <p><strong>Secuencia de cartas dentro de cada palo:</strong> As (1), 2, 3, 4, 5, 6, 7, 8, 9, 10, Paje, Caballero, Reina, Rey</p>
+        <p><strong>Ejemplo:</strong> As de Bastos = <code>22.png</code>, Rey de Oros = <code>77.png</code></p>
     )").arg(decksDirPath, decksDirPath);
 
     contentBrowser->setHtml(decksText);
 }
 
 
-void HelpDialog::setupCustomSpreads() {
-    setWindowTitle("Custom Spreads");
-    titleLabel->setText("Description of your Custom Tarot Spreads");
 
-    QString content = "<h2 align='center'>Custom Tarot Spreads</h2><hr>";
+void HelpDialog::setupCustomSpreads() {
+    setWindowTitle("Tiradas personalizadas");
+    titleLabel->setText("Descripción de tus tiradas de tarot personalizadas");
+
+    QString content = "<h2 align='center'>Tiradas de tarot personalizadas</h2><hr>";
 
     if (!tarotScene) {
-        content += "<p align='center'><i>Error: No tarot scene available.</i></p>";
+        content += "<p align='center'><i>Error: No hay escena de tarot disponible.</i></p>";
         contentBrowser->setHtml(content);
         return;
     }
 
-    // Get custom spreads directly from the tarotScene
     QVector<TarotScene::CustomSpread> customSpreads = tarotScene->getCustomSpreads();
 
     if (customSpreads.isEmpty()) {
-        content += "<p align='center'><i>No custom spreads found.</i></p>";
-        content += "<p align='center'>You can create custom spreads by using the 'Create Custom Spread' option.</p>";
+        content += "<p align='center'><i>No se encontraron tiradas personalizadas.</i></p>";
+        content += "<p align='center'>Puedes crear tiradas personalizadas usando la opción 'Crear tirada personalizada'.</p>";
     } else {
         for (const TarotScene::CustomSpread& spread : customSpreads) {
-            // Create a section for each custom spread
             content += QString("<div style='margin-bottom: 30px;'>");
-
-            // Spread name as header
             content += QString("<h3 style='margin-top:0; color:#8C6D46; border-bottom: 1px solid #8C6D46;'>%1</h3>")
                            .arg(spread.name);
 
-            // Description
             if (!spread.description.isEmpty()) {
                 content += QString("<p style='margin-bottom:15px;'>%1</p>")
                 .arg(spread.description);
             }
 
-            // Card positions
-            content += "<h4 style='margin-bottom:5px; color:#8C6D46;'>Card Positions:</h4>";
+            content += "<h4 style='margin-bottom:5px; color:#8C6D46;'>Posiciones de las cartas:</h4>";
             content += "<table style='border-collapse:collapse; width:100%;'>";
 
             for (const TarotScene::CustomSpreadPosition& pos : spread.positions) {
@@ -466,440 +463,426 @@ void HelpDialog::setupCustomSpreads() {
 
 
 
+
 void HelpDialog::setupCustomSpreadHelp() {
-    setWindowTitle("Creating Custom Spreads");
-    titleLabel->setText("How to Create Custom Tarot Spreads");
+    setWindowTitle("Crear tiradas personalizadas");
+    titleLabel->setText("Cómo crear tiradas de tarot personalizadas");
 
     QString content = R"(
-        <h2 align='center'>Creating Your Own Tarot Spreads</h2>
+        <h2 align='center'>Crea tus propias tiradas de tarot</h2>
         <hr>
 
-        <p>The Custom Spread Designer allows you to create your own unique tarot spreads with personalized card positions and meanings.</p>
+        <p>El Diseñador de tiradas personalizadas te permite crear tiradas únicas con posiciones de cartas y significados personalizados.</p>
 
-        <h3 style='color:#8C6D46;'>Getting Started</h3>
-        <p>To create a custom spread, select "Create Custom Spread" from the Spreads menu. This will open the Custom Spread Designer dialog.</p>
+        <h3 style='color:#8C6D46;'>Primeros pasos</h3>
+        <p>Para crear una tirada personalizada, selecciona "Crear tirada personalizada" en el menú de Tiradas. Se abrirá el diálogo del Diseñador de tiradas personalizadas.</p>
 
-        <h3 style='color:#8C6D46;'>Step 1: Define Your Spread</h3>
-        <p>Start by entering basic information about your spread:</p>
+        <h3 style='color:#8C6D46;'>Paso 1: Define tu tirada</h3>
+        <p>Comienza ingresando la información básica de tu tirada:</p>
         <ul>
-            <li><strong>Spread Name:</strong> Give your spread a descriptive name.</li>
-            <li><strong>Spread Description:</strong> Explain the purpose and meaning of your spread.</li>
+            <li><strong>Nombre de la tirada:</strong> Da un nombre descriptivo.</li>
+            <li><strong>Descripción de la tirada:</strong> Explica el propósito y el significado de tu tirada.</li>
         </ul>
 
-        <h3 style='color:#8C6D46;'>Step 2: Add Card Positions</h3>
-        <p>Click the "Add Card" button to add each position to your spread. For each position:</p>
+        <h3 style='color:#8C6D46;'>Paso 2: Agrega posiciones de cartas</h3>
+        <p>Haz clic en el botón "Agregar carta" para agregar cada posición a tu tirada. Para cada posición:</p>
         <ul>
-            <li>A card will appear in the reading area</li>
-            <li>Drag the card to position it where you want it in the spread</li>
-            <li>The position will be added to the "Defined Positions" list</li>
+            <li>Aparecerá una carta en el área de lectura</li>
+            <li>Arrastra la carta para colocarla donde quieras en la tirada</li>
+            <li>La posición se agregará a la lista "Posiciones definidas"</li>
         </ul>
 
-        <h3 style='color:#8C6D46;'>Step 3: Define Each Position</h3>
-        <p>Select each position in the "Defined Positions" list to edit its details:</p>
+        <h3 style='color:#8C6D46;'>Paso 3: Define cada posición</h3>
+        <p>Selecciona cada posición en la lista "Posiciones definidas" para editar sus detalles:</p>
         <ul>
-            <li><strong>Position Name:</strong> Give each position a meaningful name (e.g., "Past Influences", "Current Situation")</li>
-            <li><strong>Position Significance:</strong> Explain what this position represents in your spread</li>
+            <li><strong>Nombre de la posición:</strong> Da a cada posición un nombre significativo (por ejemplo, "Influencias pasadas", "Situación actual")</li>
+            <li><strong>Significancia de la posición:</strong> Explica qué representa esta posición en tu tirada</li>
         </ul>
-        <p>The selected card will be highlighted in the reading area, making it easy to identify which position you're editing.</p>
+        <p>La carta seleccionada se destacará en el área de lectura, para que sea fácil identificar qué posición estás editando.</p>
 
-        <h3 style='color:#8C6D46;'>Step 4: Save Your Spread</h3>
-        <p>Once you've added all positions and defined their meanings:</p>
+        <h3 style='color:#8C6D46;'>Paso 4: Guarda tu tirada</h3>
+        <p>Cuando hayas agregado todas las posiciones y definido sus significados:</p>
         <ul>
-            <li>Review your spread layout in the reading area</li>
-            <li>Make sure all positions have names and significance descriptions</li>
-            <li>Click "Save Spread" to store your custom spread</li>
-        </ul>
-
-        <h3 style='color:#8C6D46;'>Managing Custom Spreads</h3>
-        <p>You can manage your saved custom spreads by clicking the "Manage Spreads" button in the Custom Spread Designer. This allows you to:</p>
-        <ul>
-            <li>View a list of all your custom spreads</li>
-            <li>Delete spreads you no longer need</li>
+            <li>Revisa la disposición de tu tirada en el área de lectura</li>
+            <li>Asegúrate de que todas las posiciones tengan nombres y descripciones de significancia</li>
+            <li>Haz clic en "Guardar tirada" para guardar tu tirada personalizada</li>
         </ul>
 
-        <h3 style='color:#8C6D46;'>Using Your Custom Spreads</h3>
-        <p>Your custom spreads will appear in the Spreads menu alongside the built-in spreads. Select your custom spread to perform a reading with your personalized layout.</p>
+        <h3 style='color:#8C6D46;'>Gestión de tiradas personalizadas</h3>
+        <p>Puedes gestionar tus tiradas personalizadas guardadas haciendo clic en el botón "Gestionar tiradas" en el Diseñador de tiradas personalizadas. Esto te permite:</p>
+        <ul>
+            <li>Ver una lista de todas tus tiradas personalizadas</li>
+            <li>Eliminar las tiradas que ya no necesites</li>
+        </ul>
 
-        <p style='margin-top:20px;'><i>Note: Custom spreads are saved automatically and will be available the next time you open the application.</i></p>
+        <h3 style='color:#8C6D46;'>Uso de tus tiradas personalizadas</h3>
+        <p>Tus tiradas personalizadas aparecerán en el menú de Tiradas. Selecciona tu tirada personalizada para realizar una lectura con tu disposición personalizada.</p>
+
+        <p style='margin-top:20px;'><i>Nota: Las tiradas personalizadas se guardan automáticamente y estarán disponibles la próxima vez que abras la aplicación.</i></p>
     )";
 
     contentBrowser->setHtml(content);
 }
 
+
 void HelpDialog::setupChangelogHelp()
 {
-    setWindowTitle("Changelog");
-    titleLabel->setText("TarotCaster Version History");
+    setWindowTitle("Historial de versiones");
+    titleLabel->setText("Historial de versiones de TarotCaster");
     QString content = R"(
-        <h2 align='center'>Changelog</h2>
-
-<hr>
-
-<h3 style='color:#8C6D46;'>Version 1.3.0 - September 22, 2026</h3>
-
-<h4>Set Scale</h4>
-<ul>
-    <li><strong>Adjustable UI Scale:</strong> New menu action to set UI scaling from 0.5 to 3.0 with a restart prompt</li>
-    <li><strong>Copy Command Button:</strong> Restart dialog includes a button to copy the command that resets settings if the UI becomes unusable</li>
-    <li><strong>Reset Settings:</strong> New menu action to clear all settings and restart</li>
-</ul>
-
-<h4>Set Font Size</h4>
-<ul>
-    <li><strong>Adjustable Font:</strong> New menu action to set application font from 6 to 32 points with live preview</li>
-    <li><strong>Default Button:</strong> Restore the platform default font size with one click</li>
-</ul>
-
-<h4>Reorganized UI</h4>
-<ul>
-    <li><strong>Menu Grouping:</strong> Settings grouped under Settings menu, tools under Tools menu</li>
-    <li><strong>Dock Titles:</strong> Dock widgets use custom title bar widgets for proper font propagation</li>
-</ul>
-
-<h4>Updated Dependencies</h4>
-<ul>
-    <li><strong>KDE Runtime SDK:</strong> Updated to 6.11</li>
-</ul>
-
-<h4>Fixes</h4>
-<ul>
-    <li><strong>Combo Box Dropdown:</strong> Hover and selection now visible with proper highlight color</li>
-    <li><strong>Checkboxes:</strong> Improved appearance</li>
-</ul>
-
-<hr>
-
-<h3 style='color:#8C6D46;'>Version 1.2.9 - June 10, 2026</h3>
-
-<h4>Dynamic Card Scaling</h4>
-<ul>
-    <li><strong>Resolution Based:</strong> Cards now scale dynamically - 10% of screen width and 15% of screen height instead of hardcoded 150x225 pixels</li>
-    <li><strong>Adaptive Spreads:</strong> Celtic Cross, Horseshoe, and Zodiac spreads automatically adjust spacing and positions based on card size</li>
-    <li><strong>Full Deck View:</strong> Cards per row auto-calculates based on screen width (6 to 10 cards)</li>
-    <li><strong>Sharp Rendering:</strong> Optimized render hints for crisp images on all displays</li>
-</ul>
-
-<hr>
-
-<h3 style='color:#8C6D46;'>Version 1.2.8 - May 25, 2026</h3>
-
-<h4>Unified Extra Card and Significator Popup</h4>
-<ul>
-    <li><strong>Dual Purpose:</strong> Single dialog serving both random extra cards and significator assignment</li>
-    <li><strong>Editable Title:</strong> User can customize window title with edit button (example: Clarifies The Moon)</li>
-    <li><strong>Dropdown Selector:</strong> Pick any card 00-77 - shows number when collapsed, full name when expanded</li>
-    <li><strong>Hover Tooltips:</strong> Full card name appears when hovering over dropdown items</li>
-    <li><strong>Instant Update:</strong> Card image changes immediately when selection changes</li>
-    <li><strong>Stay Open:</strong> Popup remains open across spreads - minimize and maximize via title bar</li>
-</ul>
-
-<h4>Social Media Sharing</h4>
-<ul>
-    <li><strong>Multiple Platforms:</strong> Share to Twitter, Facebook, Reddit, WhatsApp, Telegram, Instagram, and Email</li>
-    <li><strong>Utility Actions:</strong> Copy to Clipboard, Save to File (PNG), and Open Screenshots Folder</li>
-    <li><strong>Custom Message:</strong> Editable text editor for personalized captions</li>
-    <li><strong>Auto Attribution:</strong> GitHub link automatically appended to shared text</li>
-    <li><strong>Timestamped Files:</strong> Screenshots saved with date and time in filename</li>
-    <li><strong>Icon Grid:</strong> Platform buttons with hover effects in clean grid layout</li>
-</ul>
-
-<h4>Styling Improvements</h4>
-<ul>
-    <li><strong>Dark Theme:</strong> Popup dialog unified with app-wide gold on black color scheme</li>
-    <li><strong>Consistent Heights:</strong> Combo boxes forced to 16px height across all dialogs</li>
-</ul>
-
-
-
-<hr>
-
-<h3 style='color:#8C6D46;'>Version 1.2.7 - May 17, 2026</h3>
-
-<h4>Show Spread in Different Deck</h4>
-<ul>
-    <li><strong>Compare Decks:</strong> View any existing spread with any installed deck</li>
-    <li><strong>Non-Modal Dialog:</strong> Simple prompt to select a different deck</li>
-    <li><strong>Instant Redraw:</strong> Spread redraws instantly with newly selected deck</li>
-</ul>
-
-<h4>Import Physical Cards</h4>
-<ul>
-    <li><strong>Manual Assignment:</strong> Assign physical tarot cards (00-77) to spread positions</li>
-    <li><strong>Upright or Reversed:</strong> Toggle orientation for each assigned card</li>
-    <li><strong>Duplicate Prevention:</strong> Prevents assigning the same card to multiple positions</li>
-    <li><strong>Validation:</strong> Ensures all positions have cards before saving</li>
-    <li><strong>Save as .tarot:</strong> Exports imported spreads to standard .tarot file format</li>
-    <li><strong>Auto-Journal Entry:</strong> Automatically creates journal entry for imported readings</li>
-</ul>
-
-<hr>
-
-
-<h3 style='color:#8C6D46;'>Version 1.2.6 - May 12, 2026</h3>
-
-<h4>Journal System</h4>
-<ul>
-    <li><strong>Track Readings:</strong> Save readings automatically with spread type and deck used</li>
-    <li><strong>Calendar View:</strong> Visual indicators (gold asterisks) for dates with entries</li>
-    <li><strong>Browse & Search:</strong> Navigate past entries by date, add personal notes to any date</li>
-    <li><strong>Instant Restore:</strong> Click "Load Reading" from any journal entry to instantly restore a saved spread</li>
-</ul>
-
-<h4>Show Spread in Different Deck</h4>
-<ul>
-    <li><strong>Compare Decks:</strong> View any existing spread with any installed deck</li>
-    <li><strong>Non-Modal Dialog:</strong> Simple prompt to select a different deck</li>
-    <li><strong>Instant Redraw:</strong> Spread redraws instantly with newly selected deck</li>
-</ul>
-
-<h4>UI Improvements</h4>
-<ul>
-    <li><strong>Resizable Journal:</strong> QSplitter layout with adjustable calendar and entries sections</li>
-    <li><strong>Yellow Handle:</strong> Visual clarity for splitter resize control</li>
-    <li><strong>Delete All Entries:</strong> Quick deletion of all journal entries for a selected date</li>
-    <li><strong>Styled Links:</strong> HTML-formatted entries with CSS-styled clickable "Load Reading" buttons</li>
-</ul>
-
-<h4>Technical Changes</h4>
-<ul>
-    <li>Added <code>JournalManager</code> singleton for persistent JSON storage</li>
-    <li>Added <code>JournalCalendar</code> subclass with custom <code>paintCell()</code> for date indicators</li>
-    <li>Added <code>loadReading(const QString&amp; filePath)</code> for direct file loading</li>
-    <li>Journal entries store: timestamp, spread type, deck name, file path, and notes</li>
-    <li>Auto-save journal entry when saving a reading</li>
-</ul>
-
-<h4>Bug Fixes</h4>
-<ul>
-    <li>Fixed calendar not showing indicators for dates with entries</li>
-    <li>Fixed link handling in QTextBrowser</li>
-    <li>Journal dialog now hides instead of closes for faster reopening</li>
-</ul>
-
-<hr>
-
-<h3 style='color:#8C6D46;'>Version 1.2.5 - April 26, 2026</h3>
-
-<h4>File System Integration</h4>
-<ul>
-    <li><strong>Open Data Directory:</strong> Open user data folder in native file manager (Nautilus, Dolphin, Thunar support)</li>
-    <li><strong>Create Data Symlink:</strong> Create symlink from Flatpak sandbox to any home directory location</li>
-    <li>Easy access for backup, syncing, or manual deck management</li>
-</ul>
-
-<h4>UI Improvements</h4>
-<ul>
-    <li><strong>Cleaner Interface:</strong> "Ask a Question to AI" moved to dedicated dialog</li>
-    <li>Reduces main window clutter for more focused interaction</li>
-</ul>
-
-<h4>Bug Fixes</h4>
-<ul>
-    <li>Fixed critical crash when saving readings without opening question dialog first</li>
-</ul>
-
-<hr>
-
-<h3 style='color:#8C6D46;'>Version 1.2.4 - April 26, 2026</h3>
-
-<h4>File System Integration</h4>
-<ul>
-    <li><strong>Open Data Directory:</strong> Open user data folder in native file manager (Nautilus, Dolphin, Thunar support)</li>
-    <li><strong>Create Data Symlink:</strong> Create symlink from Flatpak sandbox to any home directory location</li>
-    <li>Easy access for backup, syncing, or manual deck management</li>
-</ul>
-
-<h4>UI Improvements</h4>
-<ul>
-    <li><strong>Cleaner Interface:</strong> "Ask a Question to AI" moved to dedicated dialog</li>
-    <li>Reduces main window clutter for more focused interaction</li>
-</ul>
-
-<h3 style='color:#8C6D46;'>Version 1.2.3 - March 3, 2026</h3>
-
-<h4>Multi-Provider AI Integration</h4>
-<ul>
-    <li><strong>Model Selector Dialog:</strong> Add, edit, delete and set active AI models</li>
-    <li><strong>Provider Support:</strong> Mistral, OpenAI (ChatGPT), Groq, Ollama (local), and any OpenAI-compatible API</li>
-    <li><strong>Dynamic Configuration:</strong> Endpoint, API key, model name, temperature, max tokens stored in QSettings</li>
-    <li><strong>API Refactor:</strong> TarotAPI now provider-agnostic with loadActiveModel() method</li>
-    <li><strong>Status Check:</strong> "Check AI Model Status" shows active model details with API key warnings</li>
-</ul>
-
-<h4>Public Domain Visconti Tarot</h4>
-<ul>
-    <li><strong>Historical Deck:</strong> Added complete Visconti-Sforza tarot deck (15th century, public domain)</li>
-    <li><strong>High-Resolution:</strong> Authentic scanned images properly integrated</li>
-    <li><strong>Deck Selector:</strong> Visconti now available alongside existing decks</li>
-</ul>
-
-<h4>Custom Spread Designer - Fully Debugged</h4>
-<ul>
-    <li><strong>Complete Overhaul:</strong> All known issues fixed - now works flawlessly</li>
-    <li><strong>Drag-and-Drop:</strong> Pixel-perfect card positioning with proper serialization</li>
-    <li><strong>Position Management:</strong> Names and descriptions persist correctly</li>
-    <li><strong>Validation & Preview:</strong> Spread validation ensures proper layout before use</li>
-</ul>
-
-<h3 style='color:#8C6D46;'>Version 1.2.2 - October 29, 2025</h3>
-
-<h4>Technical Updates</h4>
-<ul>
-    <li><strong>Updated KDE Runtime:</strong>
-        <ul>
-            <li>Upgraded KDEFLTAPAK runtime to version 6.9 for improved performance and compatibility</li>
-            <li>Ensures better system integration and future-proof security</li>
-        </ul>
-    </li>
-
-<br>
-    <li><strong>New Feature: Question Box:</strong>
-        <ul>
-        <li>Added a question box, so that the user can set a question before dealing the cards</li>
-        <li>Then the ai will interpret the spread taking in cosideration the user's question</li>
-        </ul>
-    </li>
-</ul>
-
-<br>
-    <li><strong>Enhanced AI Response Capacity:</strong>
-        <ul>
-            <li>Updated MistralAPI class to increase allocated token limit for AI responses</li>
-            <li>Allows for more detailed and comprehensive spread interpretations</li>
-            <li>Better handles longer, in-depth readings without truncation</li>
-        </ul>
-    </li>
-</ul>
-
-<h4>Visual Enhancements</h4>
-<ul>
-    <li><strong>HTML Rendering for AI Responses:</strong>
-        <ul>
-            <li>Implemented markdown-to-HTML conversion for AI spread interpretations</li>
-            <li>Delivers visually stunning rendition of tarot readings with proper formatting</li>
-            <li>Enhances readability and presentation of AI-generated content</li>
-        </ul>
-    </li>
-</ul>
-
-<h4>Technical Improvements</h4>
-<ul>
-    <li>Performed comprehensive code polishing and optimization</li>
-    <li>Various under-the-hood improvements for stability and maintainability</li>
-    <li>Refined existing features for smoother user experience</li>
-</ul>
+        <h2 align='center'>Historial de versiones</h2>
         <hr>
 
-        <h3 style='color:#8C6D46;'>Version 1.2.1 - July 31, 2025</h3>
-
-        <h4>New Features</h4>
+        <h3 style='color:#8C6D46;'>Versión 1.3.0 - 22 de septiembre de 2026</h3>
+        <h4>Escala de interfaz</h4>
         <ul>
-            <li><strong>Sola Busca Tarot Deck Support:</strong>
-                <ul>
-                    <li>Added full support for the historical Sola Busca Tarot deck</li>
-                    <li>Images sourced from Wikimedia Commons and rendered with high fidelity</li>
-                    <li>Deck selectable from the deck manager alongside Rider-Waite and Marseille</li>
-                </ul>
-            </li>
-            <li><strong>Universal Zoom Slider:</strong>
-                <ul>
-                    <li>Added a global zoom control slider to set overall card scaling</li>
-                    <li>Affects all cards in the spread uniformly for personalized viewing comfort</li>
-                </ul>
-            </li>
-            <li><strong>Strength–Justice Swap Option:</strong>
-                <ul>
-                    <li>Added checkbox setting to swap cards VIII and XI (Strength and Justice)</li>
-                    <li>Supports historical deck orders like Tarot de Marseille</li>
-                    <li>Swap applies dynamically per selected deck where applicable</li>
-                </ul>
-            </li>
-            <li><strong>Dock Visibility Toggles:</strong>
-                <ul>
-                    <li>Under the <strong>View</strong> menu, users can now toggle visibility of left/right docks</li>
-                    <li>Allows full focus on the card spread without UI distractions</li>
-                </ul>
-            </li>
-            <li><strong>Deck Renaming Utility Dialog:</strong>
-                <ul>
-                    <li>New tool under 'Tools->Import Deck' to help users rename cards of custom digital decks</li>
-                    <li>Automatically converts filenames to the naming convention used by TarotCaster</li>
-                    <li>Ensures smooth import and compatibility with app features</li>
-                </ul>
-            </li>
+            <li><strong>Escala ajustable:</strong> nuevo menú para cambiar la escala de la interfaz de 0.5 a 3.0, con aviso para reiniciar.</li>
+            <li><strong>Botón para copiar comando:</strong> el diálogo de reinicio incluye un botón para copiar el comando que restablece la configuración si la interfaz deja de ser usable.</li>
+            <li><strong>Restablecer configuración:</strong> nueva opción de menú para borrar toda la configuración y reiniciar.</li>
         </ul>
 
-        <h4>Visual and Technical Enhancements</h4>
+        <h4>Tamaño de fuente</h4>
         <ul>
-            <li>Improved card rendering clarity with updated scaling and anti-aliasing techniques</li>
-            <li>Enhanced sharpness and detail for all decks, especially at higher zoom levels</li>
-            <li>Continued optimization of rendering pipeline for smoother performance</li>
-            <li>General code cleanup and minor polish for better maintainability and stability</li>
+            <li><strong>Fuente ajustable:</strong> nueva opción para cambiar la fuente de la aplicación de 6 a 32 puntos, con vista previa en vivo.</li>
+            <li><strong>Botón predeterminado:</strong> restaura el tamaño de fuente predeterminado de la plataforma con un clic.</li>
+        </ul>
+
+        <h4>Interfaz reorganizada</h4>
+        <ul>
+            <li><strong>Agrupación de menús:</strong> la configuración está en el menú Ajustes y las herramientas en el menú Herramientas.</li>
+            <li><strong>Títulos de paneles:</strong> los paneles usan widgets de título personalizados para aplicar bien la fuente.</li>
+        </ul>
+
+        <h4>Dependencias actualizadas</h4>
+        <ul>
+            <li><strong>KDE Runtime SDK:</strong> actualizado a la versión 6.11.</li>
+        </ul>
+
+        <h4>Correcciones</h4>
+        <ul>
+            <li><strong>Lista desplegable:</strong> el efecto al pasar el cursor y la selección ahora se ven con el color de resaltado adecuado.</li>
+            <li><strong>Casillas de verificación:</strong> apariencia mejorada.</li>
         </ul>
 
         <hr>
-        <h3 style='color:#8C6D46;'>Version 1.2.0 - May 16, 2025</h3>
 
-        <h4>New Features</h4>
+        <h3 style='color:#8C6D46;'>Versión 1.2.9 - 10 de junio de 2026</h3>
+        <h4>Escalado dinámico de cartas</h4>
         <ul>
-            <li><strong>Custom Spread Designer:</strong>
-                <ul>
-                    <li>Users can now create and save their own custom card layouts</li>
-                    <li>Intuitive drag-and-drop interface for positioning cards</li>
-                    <li>Option to name and describe the spiritual significance of each position</li>
-                    <li>Save and load custom spreads for future readings</li>
-                    <li>Share custom spreads with other users</li>
-                </ul>
-            </li>
-            <li><strong>Card-specific Zoom Functionality:</strong>
-                <ul>
-                    <li>Users can now Ctrl+mouse wheel while hovering over a card to examine details</li>
-                    <li>Zoom starts at the hover magnification (1.5x) and can increase up to 3x</li>
-                    <li>Cards automatically return to normal size when no longer hovered</li>
-                    <li>Zoom affects only the specific card being examined, not the entire spread</li>
-                </ul>
-            </li>
+            <li><strong>Según resolución:</strong> las cartas ahora se escalan dinámicamente: 10% del ancho de la pantalla y 15% del alto, en lugar de usar 150x225 píxeles fijo.</li>
+            <li><strong>Tiradas adaptables:</strong> Cruz celta, Herradura y Rueda zodiacal ajustan automáticamente el espaciado y las posiciones según el tamaño de las cartas.</li>
+            <li><strong>Vista de mazo completa:</strong> el número de cartas por fila se calcula según el ancho de la pantalla (6 a 10 cartas).</li>
+            <li><strong>Renderizado nítido:</strong> opciones de renderizado optimizados para imágenes claras en todas las pantallas.</li>
         </ul>
 
-        <h4>Visual Enhancements</h4>
+        <h3 style='color:#8C6D46;'>Versión 1.2.8 - 25 de mayo de 2026</h3>
+        <h4>Ventana emergente unificada para carta extra y significador</h4>
         <ul>
-            <li>Optimized card rendering with pre-scaling for improved performance and image quality</li>
-            <li>Maintained high-quality card hover effect with golden shadow highlighting</li>
-            <li>Ensured smooth transitions between normal and highlighted card states</li>
-            <li>Implemented OpenGL rendering for hardware-accelerated graphics performance</li>
+            <li><strong>Doble propósito:</strong> un solo diálogo para cartas extra aleatorias y asignación de significador.</li>
+            <li><strong>Título editable:</strong> el usuario puede personalizar el título de la ventana con el botón de edición.</li>
+            <li><strong>Selector desplegable:</strong> elige cualquier carta 00-77; muestra el número cuando está cerrado y el nombre completo cuando se expande.</li>
+            <li><strong>Información al pasar el cursor:</strong> muestra el nombre completo de la carta sobre los elementos del selector.</li>
+            <li><strong>Actualización instantánea:</strong> la imagen de la carta cambia de inmediato al cambiar la selección.</li>
+            <li><strong>Permanece abierta:</strong> la ventana sigue abierta al cambiar de tirada; se puede minimizar o maximizar desde la barra de título.</li>
         </ul>
 
-        <h4>Technical Improvements</h4>
+        <h4>Compartir en redes sociales</h4>
         <ul>
-            <li>Implemented proper event handling for wheel events in card items</li>
-            <li>Ensured compatibility between hover effects and zoom functionality</li>
-            <li>Maintained visual consistency of shadow effects during zoom operations</li>
-            <li>Optimized rendering with Qt::SmoothTransformation for high-quality card display</li>
-            <li>Enabled OpenGL acceleration for smoother animations and effects</li>
-            <li>Utilized GPU-accelerated compositing for shadow effects and transparency</li>
-            <li>Added fallback rendering path for systems without OpenGL support</li>
-            <li>Implemented pre-scaling system that scales all card images once during loading</li>
-            <li>Added storage for pre-scaled images to eliminate redundant scaling operations</li>
+            <li><strong>Muchas plataformas:</strong> compartir en Twitter, Facebook, Reddit, WhatsApp, Telegram, Instagram y correo electrónico.</li>
+            <li><strong>Acciones de utilidad:</strong> copiar al portapapeles, guardar como archivo PNG y abrir la carpeta de capturas de pantalla.</li>
+            <li><strong>Mensaje personalizado:</strong> editor de texto editable para agregar descripciones personalizadas.</li>
+            <li><strong>Atribución automática:</strong> se agrega automáticamente un enlace a GitHub al texto compartido.</li>
+            <li><strong>Archivos con fecha y hora:</strong> las capturas se guardan con la fecha y hora en el nombre del archivo.</li>
+            <li><strong>Cuadrícula de iconos:</strong> botones de plataforma con efectos al pasar el cursor en una cuadrícula limpia.</li>
         </ul>
 
-        <h4>User Experience</h4>
+        <h4>Mejoras de estilo</h4>
         <ul>
-            <li>Enhanced card examination capabilities while preserving the context of spreads</li>
-            <li>Improved accessibility by allowing users to see card details more clearly</li>
-            <li>Maintained intuitive interaction model with consistent visual feedback</li>
-            <li>Significantly improved animation smoothness and overall responsiveness</li>
-            <li>Reduced CPU usage during card animations and transitions</li>
-        </ul>
-
-        <h4>System Requirements</h4>
-        <ul>
-            <li>Added support for hardware acceleration on compatible systems</li>
-            <li>Maintained compatibility with systems lacking dedicated graphics hardware</li>
+            <li><strong>Tema oscuro:</strong> diálogo emergente unificado con el esquema dorado sobre negro de toda la aplicación.</li>
+            <li><strong>Alturas consistentes:</strong> listas desplegables con altura fija de 16 px en todos los diálogos.</li>
         </ul>
 
         <hr>
-        <h3 style='color:#8C6D46;'>Version 1.1.0 - April 29, 2025</h3>
-        <!-- existing content unchanged below -->
+
+        <h3 style='color:#8C6D46;'>Versión 1.2.7 - 17 de mayo de 2026</h3>
+        <h4>Ver tirada con otro mazo</h4>
+        <ul>
+            <li><strong>Comparar mazos:</strong> ver cualquier tirada existente con cualquier mazo instalado.</li>
+            <li><strong>Diálogo no modal:</strong> solicitud simple para seleccionar otro mazo.</li>
+            <li><strong>Redibujo instantáneo:</strong> la tirada se redibuja de inmediato con el mazo seleccionado.</li>
+        </ul>
+
+        <h4>Importar cartas físicas</h4>
+        <ul>
+            <li><strong>Asignación manual:</strong> asignar cartas de tarot físicas (00-77) a las posiciones de la tirada.</li>
+            <li><strong>Derecha o invertida:</strong> cambiar la orientación de cada carta asignada.</li>
+            <li><strong>Prevenir duplicados:</strong> evita asignar la misma carta a varias posiciones.</li>
+            <li><strong>Validación:</strong> asegura que todas las posiciones tengan cartas antes de guardar.</li>
+            <li><strong>Guardar como .tarot:</strong> exporta las tiradas importadas al formato estándar .tarot.</li>
+            <li><strong>Entrada automática en el diario:</strong> crea automáticamente una entrada en el diario para las lecturas importadas.</li>
+        </ul>
+
+        <hr>
+
+        <h3 style='color:#8C6D46;'>Versión 1.2.6 - 12 de mayo de 2026</h3>
+        <h4>Sistema de diario</h4>
+        <ul>
+            <li><strong>Registrar lecturas:</strong> guarda las lecturas automáticamente con el tipo de tirada y el mazo utilizado.</li>
+            <li><strong>Vista de calendario:</strong> indicadores visuales (asteriscos dorados) en las fechas con entradas.</li>
+            <li><strong>Explorar y buscar:</strong> navega por entradas anteriores por fecha y agrega notas personales a cualquier fecha.</li>
+            <li><strong>Restaurar al instante:</strong> haz clic en "Cargar lectura" desde cualquier entrada del diario para restaurar una tirada guardada.</li>
+        </ul>
+
+        <h4>Ver tirada con otro mazo</h4>
+        <ul>
+            <li><strong>Comparar mazos:</strong> ver cualquier tirada existente con cualquier mazo instalado.</li>
+            <li><strong>Diálogo no modal:</strong> solicitud simple para seleccionar otro mazo.</li>
+            <li><strong>Redibujo instantáneo:</strong> la tirada se redibuja de inmediato con el mazo seleccionado.</li>
+        </ul>
+
+        <h4>Mejoras de interfaz</h4>
+        <ul>
+            <li><strong>Diario redimensionable:</strong> diseño QSplitter con calendario y entradas ajustables.</li>
+            <li><strong>Control amarillo:</strong> mayor claridad visual para redimensionar el divisor.</li>
+            <li><strong>Eliminar todas las entradas:</strong> borrado rápido de todas las entradas del diario de una fecha seleccionada.</li>
+            <li><strong>Enlaces con estilo:</strong> entradas en HTML con botones "Cargar lectura" con estilo CSS.</li>
+        </ul>
+
+        <h4>Cambios técnicos</h4>
+        <ul>
+            <li>Se agregó el singleton <code>JournalManager</code> para almacenamiento JSON persistente.</li>
+            <li>Se agregó la subclase <code>JournalCalendar</code> con <code>paintCell()</code> personalizado para indicadores de fecha.</li>
+            <li>Se agregó <code>loadReading(const QString&amp; filePath)</code> para cargar archivos directamente.</li>
+            <li>Las entradas del diario guardan: fecha y hora, tipo de tirada, nombre del mazo, ruta del archivo y notas.</li>
+            <li>Se guarda automáticamente una entrada en el diario al guardar una lectura.</li>
+        </ul>
+
+        <h4>Correcciones de errores</h4>
+        <ul>
+            <li>Se corrigió el calendario que no mostraba indicadores en fechas con entradas.</li>
+            <li>Se corrigió el manejo de enlaces en QTextBrowser.</li>
+            <li>El diálogo del diario ahora se oculta en lugar de cerrarse para reabrirse más rápido.</li>
+        </ul>
+
+        <hr>
+
+        <h3 style='color:#8C6D46;'>Versión 1.2.5 - 26 de abril de 2026</h3>
+        <h4>Integración con el sistema de archivos</h4>
+        <ul>
+            <li><strong>Abrir directorio de datos:</strong> abre la carpeta de datos del usuario en el administrador de archivos nativo (compatible con Nautilus, Dolphin y Thunar).</li>
+            <li><strong>Crear enlace simbólico de datos:</strong> crea un enlace simbólico desde el sandbox de Flatpak a cualquier ubicación del directorio personal.</li>
+            <li>Acceso sencillo para copias de seguridad, sincronización o gestión manual de mazos.</li>
+        </ul>
+
+        <h4>Mejoras de interfaz</h4>
+        <ul>
+            <li><strong>Interfaz más limpia:</strong> "Hazle una pregunta a la IA" se movió a un diálogo dedicado.</li>
+            <li>Reduce la saturación de la ventana principal para una interacción más enfocada.</li>
+        </ul>
+
+        <h4>Correcciones de errores</h4>
+        <ul>
+            <li>Se corrigió un fallo crítico al guardar lecturas sin abrir primero el diálogo de preguntas.</li>
+        </ul>
+
+        <hr>
+
+        <h3 style='color:#8C6D46;'>Versión 1.2.4 - 26 de abril de 2026</h3>
+        <h4>Integración con el sistema de archivos</h4>
+        <ul>
+            <li><strong>Abrir directorio de datos:</strong> abre la carpeta de datos del usuario en el administrador de archivos nativo (compatible con Nautilus, Dolphin y Thunar).</li>
+            <li><strong>Crear enlace simbólico de datos:</strong> crea un enlace simbólico desde el sandbox de Flatpak a cualquier ubicación del directorio personal.</li>
+            <li>Acceso sencillo para copias de seguridad, sincronización o gestión manual de mazos.</li>
+        </ul>
+
+        <h4>Mejoras de interfaz</h4>
+        <ul>
+            <li><strong>Interfaz más limpia:</strong> "Hazle una pregunta a la IA" se movió a un diálogo dedicado.</li>
+            <li>Reduce la saturación de la ventana principal para una interacción más enfocada.</li>
+        </ul>
+
+        <hr>
+
+        <h3 style='color:#8C6D46;'>Versión 1.2.3 - 3 de marzo de 2026</h3>
+        <h4>Integración de IA con varios proveedores</h4>
+        <ul>
+            <li><strong>Diálogo selector de modelos:</strong> agregar, editar, eliminar y establecer modelos de IA activos.</li>
+            <li><strong>Compatibilidad con proveedores:</strong> Mistral, OpenAI (ChatGPT), Groq, Ollama (local) y cualquier API compatible con OpenAI.</li>
+            <li><strong>Configuración dinámica:</strong> endpoint, clave API, nombre del modelo, temperatura y tokens máximo se guardan en QSettings.</li>
+            <li><strong>Refactor de API:</strong> TarotAPI ahora es independiente del proveedor e incluye el método loadActiveModel().</li>
+            <li><strong>Verificación de estado:</strong> "Verificar el estado del modelo de IA" muestra los detalles del modelo activo y advertencias sobre la clave API.</li>
+        </ul>
+
+        <h4>Tarot Visconti de dominio público</h4>
+        <ul>
+            <li><strong>Mazo histórico:</strong> se agregó el mazo completo de tarot Visconti-Sforza (siglo XV, dominio público).</li>
+            <li><strong>Alta resolución:</strong> imágenes escaneadas auténticas correctamente integradas.</li>
+            <li><strong>Selector de mazos:</strong> Visconti está disponible junto a los mazos existentes.</li>
+        </ul>
+
+        <h4>Diseñador de tiradas personalizadas - Depurado por completo</h4>
+        <ul>
+            <li><strong>Reestructuración completa:</strong> se corrigieron todos los problemas conocidos; ahora funciona sin fallas.</li>
+            <li><strong>Arrastrar y soltar:</strong> posicionamiento de cartas con precisión de píxeles y serialización adecuada.</li>
+            <li><strong>Gestión de posiciones:</strong> nombres y descripciones se guardan correctamente.</li>
+            <li><strong>Validación y vista previa:</strong> la validación de la tirada asegura un diseño correcto antes de usarla.</li>
+        </ul>
+
+        <hr>
+
+        <h3 style='color:#8C6D46;'>Versión 1.2.2 - 29 de octubre de 2025</h3>
+        <h4>Actualizaciones técnicas</h4>
+        <ul>
+            <li><strong>KDE Runtime actualizado:</strong>
+                <ul>
+                    <li>Se actualizó el runtime KDE Flatpak a la versión 6.9 para mejorar el rendimiento y la compatibilidad.</li>
+                    <li>Garantiza mejor integración con el sistema y seguridad a largo plazo.</li>
+                </ul>
+            </li>
+            <li><strong>Nueva función: cuadro de preguntas:</strong>
+                <ul>
+                    <li>Se agregó un cuadro de preguntas para que el usuario defina una pregunta antes de tirar las cartas.</li>
+                    <li>La IA interpretará la tirada tomando en cuenta la pregunta del usuario.</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h4>Mayor capacidad de respuesta de la IA</h4>
+        <ul>
+            <li>Se actualizó la clase MistralAPI para aumentar el límite de tokens asignados a las respuestas de la IA.</li>
+            <li>Permite interpretaciones de tiradas más detalladas y completas.</li>
+            <li>Maneja mejor lecturas largas y profundas sin truncarlas.</li>
+        </ul>
+
+        <h4>Mejoras visuales</h4>
+        <ul>
+            <li><strong>Renderizado HTML para respuestas de IA:</strong>
+                <ul>
+                    <li>Se implementó la conversión de markdown a HTML para las interpretaciones de tiradas de la IA.</li>
+                    <li>Ofrece una presentación visual atractiva de las lecturas de tarot con formato adecuado.</li>
+                    <li>Mejora la legibilidad y presentación del contenido generado por IA.</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h4>Mejoras técnicas</h4>
+        <ul>
+            <li>Se realizó una limpieza y optimización integral del código.</li>
+            <li>Varias mejoras internas para estabilidad y mantenibilidad.</li>
+            <li>Se refinaron funciones existentes para una experiencia de usuario más fluida.</li>
+        </ul>
+
+        <hr>
+
+        <h3 style='color:#8C6D46;'>Versión 1.2.1 - 31 de julio de 2025</h3>
+        <h4>Nuevas funciones</h4>
+        <ul>
+            <li><strong>Compatibilidad con mazo Sola Busca:</strong>
+                <ul>
+                    <li>Se agregó compatibilidad completa con el mazo histórico Sola Busca.</li>
+                    <li>Imágenes obtenidas de Wikimedia Commons y renderizadas con alta fidelidad.</li>
+                    <li>Mazo seleccionable desde el gestor de mazos junto a Rider-Waite y Marseille.</li>
+                </ul>
+            </li>
+            <li><strong>Control de zoom universal:</strong>
+                <ul>
+                    <li>Se agregó un control global de zoom para definir la escala general de las cartas.</li>
+                    <li>Afecta a todas las cartas de la tirada de manera uniforme para mayor comodidad visual.</li>
+                </ul>
+            </li>
+            <li><strong>Opción para intercambiar Fortaleza–Justicia:</strong>
+                <ul>
+                    <li>Se agregó una casilla para intercambiar las cartas VIII y XI (Fortaleza y Justicia).</li>
+                    <li>Compatible con órdenes históricas de mazos como el Tarot de Marseille.</li>
+                    <li>El intercambio se aplica dinámicamente según el mazo seleccionado, cuando corresponde.</li>
+                </ul>
+            </li>
+            <li><strong>Controles de visibilidad de paneles:</strong>
+                <ul>
+                    <li>En el menú <strong>Ver</strong>, el usuario puede alternar la visibilidad de los paneles izquierdo y derecho.</li>
+                    <li>Permite concentrarse en la tirada sin distracciones de la interfaz.</li>
+                </ul>
+            </li>
+            <li><strong>Diálogo de utilidad para renombrar mazos:</strong>
+                <ul>
+                    <li>Nueva herramienta en Herramientas → Importar mazo para ayudar a renombrar las cartas de mazos digitales personalizados.</li>
+                    <li>Convierte automáticamente los nombres de archivo a la convención utilizada por TarotCaster.</li>
+                    <li>Garantiza importación suave y compatibilidad con las funciones de la aplicación.</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h4>Mejoras visuales y técnicas</h4>
+        <ul>
+            <li>Se mejoró la claridad de renderizado de las cartas con escalado y antialiasing actualizados.</li>
+            <li>Mayor nitidez y detalle en todos los mazos, especialmente con zoom alto.</li>
+            <li>Se continuó optimizando el pipeline de renderizado para un rendimiento más fluido.</li>
+            <li>Limpieza general del código y ajustes menores para mejor mantenibilidad y estabilidad.</li>
+        </ul>
+
+        <hr>
+
+        <h3 style='color:#8C6D46;'>Versión 1.2.0 - 16 de mayo de 2025</h3>
+        <h4>Nuevas funciones</h4>
+        <ul>
+            <li><strong>Diseñador de tiradas personalizadas:</strong>
+                <ul>
+                    <li>Los usuarios ahora pueden crear y guardar sus propios diseños de cartas personalizados.</li>
+                    <li>Interfaz intuitiva de arrastrar y soltar para posicionar cartas.</li>
+                    <li>Opción para nombrar y describir el significado espiritual de cada posición.</li>
+                    <li>Guardar y cargar tiradas personalizadas para futuras lecturas.</li>
+                    <li>Compartir tiradas personalizadas con otros usuarios.</li>
+                </ul>
+            </li>
+            <li><strong>Función de zoom por carta:</strong>
+                <ul>
+                    <li>Los usuarios pueden usar Ctrl + rueda del ratón sobre una carta para examinar detalles.</li>
+                    <li>El zoom comienza en el nivel de aumento de enfoque (1.5x) y puede llegar hasta 3x.</li>
+                    <li>Las cartas regresan automáticamente a su tamaño normal al dejar de pasar el cursor.</li>
+                    <li>El zoom afecta solo a la carta que se examina, no a toda la tirada.</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h4>Mejoras visuales</h4>
+        <ul>
+            <li>Renderizado de cartas optimizado con pre-escalado para mejorar el rendimiento y la calidad de imagen.</li>
+            <li>Se mantuvo el efecto al pasar el cursor de alta calidad con sombra dorada de resaltado.</li>
+            <li>Se garantizan transiciones suaves entre los estados normal y resaltado de las cartas.</li>
+            <li>Se implementó renderizado OpenGL para un rendimiento gráfico acelerado por hardware.</li>
+        </ul>
+
+        <h4>Mejoras técnicas</h4>
+        <ul>
+                        <li>Se implementó el manejo adecuado de eventos de rueda del ratón en los elementos de cartas.</li>
+            <li>Se garantizó la compatibilidad entre los efectos al pasar el cursor y la función de zoom.</li>
+            <li>Se mantuvo la consistencia visual de las sombras durante el zoom.</li>
+            <li>Renderizado optimizado con Qt::SmoothTransformation para mostrar cartas de alta calidad.</li>
+            <li>Se habilitó la aceleración OpenGL para animaciones y efectos más fluidos.</li>
+            <li>Se utilizó composición acelerada por GPU para sombras y transparencia.</li>
+            <li>Se agregó una ruta de renderizado alternativa para sistemas sin compatibilidad OpenGL.</li>
+            <li>Se implementó un sistema de pre-escalado que escala todas las imágenes de cartas una vez al cargar.</li>
+            <li>Se agregó almacenamiento para imágenes pre-escaladas y eliminar operaciones de escalado redundantes.</li>
+        </ul>
+
+         <h4>Experiencia de usuario</h4>
+        <ul>
+        <li>Mejora la capacidad de examinar cartas conservando el contexto de las tiradas.</li>
+        <li>Mejora la accesibilidad al permitir que los usuarios vean los detalles de las cartas con mayor claridad.</li>
+        <li>Se mantiene un modelo de interacción intuitivo con retroalimentación visual consistente.</li>
+        <li>Se mejoró considerablemente la fluidez de animaciones y la capacidad de respuesta general.</li>
+        <li>Se redujo el uso de CPU durante animaciones y transiciones de cartas.</li>
+        </ul>
+
+        <h4>Requisitos del sistema</h4>
+        <ul>
+            <li>Se agregó compatibilidad con aceleración por hardware en sistemas compatibles.</li>
+            <li>Se mantuvo la compatibilidad con sistemas que no tienen hardware gráfico dedicado.</li>
+        </ul>
+
+        <hr>
+        <h3 style='color:#8C6D46;'>Versión 1.1.0 - 29 de abril de 2025</h3>
+        <p>Versión inicial de TarotCaster.</p>
     )";
     contentBrowser->setHtml(content);
 }

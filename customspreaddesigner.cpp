@@ -27,7 +27,7 @@ CustomSpreadDesigner::CustomSpreadDesigner(TarotScene* scene, QWidget* parent)
     m_saveSpreadButton(nullptr),
     m_positionsList(nullptr)
 {
-    setWindowTitle("Custom Spread Designer");
+    setWindowTitle("Diseñador de tiradas personalizadas");
     setMinimumSize(250, 300);
 
     // Don't modify window flags here - use default QDialog flags
@@ -57,15 +57,15 @@ void CustomSpreadDesigner::setupUI()
 
     QLabel* instructionsLabel = new QLabel(this);
     instructionsLabel->setText(
-        "Instructions:\n"
-        "- Click 'Add Card' to add a new position.\n"
-        "- Click a position in the 'Defined Positions' list to view or edit\n"
-        " its name and significance.\n"
-        "- Fill in both name and significance before adding the next card\n"
-        " or saving.\n"
-        "- You can rearrange cards in the scene by dragging.\n"
-        "- You can select cards in the scene by clicking on 'Defined Positions' items.\n"
-        "- Press 'Save Spread' when finished."
+        "Instrucciones:\n"
+        "- Haz clic en 'Agregar carta' para agregar una nueva posición.\n"
+        "- Haz clic en una posición de la lista 'Posiciones definidas' para ver o editar\n"
+        " su nombre y significancia.\n"
+        "- Completa el nombre y la significancia antes de agregar la siguiente carta\n"
+        " o guardar.\n"
+        "- Podés reorganizar las cartas en la escena arrastrándolas.\n"
+        "- Podés seleccionar cartas en la escena haciendo clic en los elementos de 'Posiciones definidas'.\n"
+        "- Presiona 'Guardar tirada' cuando termines."
     );
     instructionsLabel->setWordWrap(true);
     //instructionsLabel->setStyleSheet("color: #444; font-style: italic; font-size: 11pt;");
@@ -79,28 +79,28 @@ void CustomSpreadDesigner::setupUI()
     //mainLayout->addSpacing(2);
 
     // Spread Information Group
-    QGroupBox* spreadInfoGroup = new QGroupBox("Spread Information", this);
+    QGroupBox* spreadInfoGroup = new QGroupBox("Información de la tirada", this);
     QFormLayout* spreadInfoLayout = new QFormLayout(spreadInfoGroup);
     m_spreadNameEdit = new QLineEdit(this);
-    spreadInfoLayout->addRow("Spread Name:", m_spreadNameEdit);
+    spreadInfoLayout->addRow("Nombre de la tirada:", m_spreadNameEdit);
     m_spreadDescriptionEdit = new QTextEdit(this);
     m_spreadDescriptionEdit->setMaximumHeight(80);
-    spreadInfoLayout->addRow("Spread Description:", m_spreadDescriptionEdit);
+    spreadInfoLayout->addRow("Descripción de la tirada:", m_spreadDescriptionEdit);
     mainLayout->addWidget(spreadInfoGroup);
 
     // Position Details Group
-    QGroupBox* positionGroup = new QGroupBox("Position Details", this);
+    QGroupBox* positionGroup = new QGroupBox("Detalles de la posición", this);
     QFormLayout* positionLayout = new QFormLayout(positionGroup);
-    m_positionNumberLabel = new QLabel("None", this);
-    positionLayout->addRow("Position Number:", m_positionNumberLabel);
+    m_positionNumberLabel = new QLabel("Ninguna", this);
+    positionLayout->addRow("Número de posición:", m_positionNumberLabel);
     m_positionNameEdit = new QLineEdit(this);
-    positionLayout->addRow("Position Name:", m_positionNameEdit);
+    positionLayout->addRow("Nombre de la posición:", m_positionNameEdit);
     m_positionSignificanceEdit = new QTextEdit(this);
-    positionLayout->addRow("Position Significance:", m_positionSignificanceEdit);
+    positionLayout->addRow("Significancia de la posición:", m_positionSignificanceEdit);
     mainLayout->addWidget(positionGroup);
 
     // Position List Group
-    QGroupBox* positionsListGroup = new QGroupBox("Defined Positions", this);
+    QGroupBox* positionsListGroup = new QGroupBox("Posiciones definidas", this);
     QVBoxLayout* positionsListLayout = new QVBoxLayout(positionsListGroup);
     m_positionsList = new QListWidget(this);
     positionsListLayout->addWidget(m_positionsList);
@@ -108,19 +108,19 @@ void CustomSpreadDesigner::setupUI()
 
     // Buttons
     QHBoxLayout* buttonsLayout = new QHBoxLayout();
-    m_addCardButton = new QPushButton("Add Card", this);
+    m_addCardButton = new QPushButton("Agregar carta", this);
     buttonsLayout->addWidget(m_addCardButton);
     //managespreads button
-    m_manageSpreadsButton = new QPushButton("Manage Spreads", this);
+    m_manageSpreadsButton = new QPushButton("Gestionar tiradas", this);
     buttonsLayout->addWidget(m_manageSpreadsButton);
 
     //buttonsLayout->addStretch();
 
-    m_saveSpreadButton = new QPushButton("Save Spread", this);
+    m_saveSpreadButton = new QPushButton("Guardar tirada", this);
     m_saveSpreadButton->setEnabled(false);
     buttonsLayout->addWidget(m_saveSpreadButton);
 
-    QPushButton* cancelButton = new QPushButton("Cancel", this);
+    QPushButton* cancelButton = new QPushButton("Cancelar", this);
     buttonsLayout->addWidget(cancelButton);
 
     mainLayout->addLayout(buttonsLayout);
@@ -168,14 +168,14 @@ void CustomSpreadDesigner::addCard()
 
     try {
         if (!m_scene) {
-            QMessageBox::warning(this, "Error", "Scene is not available");
+            QMessageBox::warning(this, "Error", "La escena no está disponible");
             return;
         }
 
         // Get the card back pixmap
         QPixmap cardBackPixmap = m_scene->getCardLoader().getCardBack();
         if (cardBackPixmap.isNull()) {
-            QMessageBox::warning(this, "Warning", "Failed to get card back image");
+            QMessageBox::warning(this, "Advertencia", "No se pudo obtener la imagen del reverso de la carta");
             return;
         }
 
@@ -202,7 +202,7 @@ void CustomSpreadDesigner::addCard()
         CardPosition position;
         position.number = m_currentPositionNumber;
         position.name = m_positionNameEdit->text().isEmpty()
-                            ? QString("Position %1").arg(m_currentPositionNumber)
+                            ? QString("Posición %1").arg(m_currentPositionNumber)
                             : m_positionNameEdit->text();
         position.significance = m_positionSignificanceEdit->toPlainText();
         position.position = center;
@@ -229,9 +229,9 @@ void CustomSpreadDesigner::addCard()
         m_positionNumberLabel->setText(QString::number(m_currentPositionNumber - 1));
 
     } catch (const std::exception& e) {
-        QMessageBox::critical(this, "Error", QString("Exception in addCard: %1").arg(e.what()));
+        QMessageBox::critical(this, "Error", QString("Excepción al agregar la carta: %1").arg(e.what()));
     } catch (...) {
-        QMessageBox::critical(this, "Error", "Unknown exception in addCard");
+        QMessageBox::critical(this, "Error", "Excepción desconocida al agregar la carta");
     }
 }
 
@@ -273,13 +273,13 @@ void CustomSpreadDesigner::saveSpread()
 
     // Save the spread using TarotScene
     if (m_scene && m_scene->saveCustomSpread(spread)) {
-        QMessageBox::information(this, "Success",
-                                 QString("Spread '%1' saved successfully with %2 positions.")
+        QMessageBox::information(this, "Éxito",
+                                 QString("Tirada '%1' guardada correctamente con %2 posiciones.")
                                      .arg(spread.name)
                                      .arg(spread.positions.size()));
         accept();
     } else {
-        QMessageBox::critical(this, "Error", "Failed to save the spread.");
+        QMessageBox::critical(this, "Error", "No se pudo guardar la tirada.");
     }
 }
 
@@ -365,13 +365,13 @@ void CustomSpreadDesigner::clearPositionFields()
 bool CustomSpreadDesigner::validateCurrentPosition()
 {
     if (m_positionNameEdit->text().isEmpty()) {
-        QMessageBox::warning(this, "Validation Error", "Please enter a name for this position.");
+        QMessageBox::warning(this, "Error de validación", "Ingresa un nombre para esta posición.");
         m_positionNameEdit->setFocus();
         return false;
     }
 
     if (m_positionSignificanceEdit->toPlainText().isEmpty()) {
-        QMessageBox::warning(this, "Validation Error", "Please enter the significance of this position.");
+        QMessageBox::warning(this, "Error de validación", "Ingresa la significancia de esta posición.");
         m_positionSignificanceEdit->setFocus();
         return false;
     }
@@ -382,19 +382,19 @@ bool CustomSpreadDesigner::validateCurrentPosition()
 bool CustomSpreadDesigner::validateSpread()
 {
     if (m_spreadNameEdit->text().isEmpty()) {
-        QMessageBox::warning(this, "Validation Error", "Please enter a name for the spread.");
+        QMessageBox::warning(this, "Error de validación", "Ingresa un nombre para la tirada.");
         m_spreadNameEdit->setFocus();
         return false;
     }
 
     if (m_spreadDescriptionEdit->toPlainText().isEmpty()) {
-        QMessageBox::warning(this, "Validation Error", "Please enter a description for the spread.");
+        QMessageBox::warning(this, "Error de validación", "Ingresa una descripción para la tirada.");
         m_spreadDescriptionEdit->setFocus();
         return false;
     }
 
     if (m_positions.isEmpty()) {
-        QMessageBox::warning(this, "Validation Error", "Please add at least one position to the spread.");
+        QMessageBox::warning(this, "Error de validación", "Agrega al menos una posición a la tirada.");
         return false;
     }
 
@@ -453,7 +453,7 @@ void CustomSpreadDesigner::highlightSelectedCard(int positionNumber)
 void CustomSpreadDesigner::manageCustomSpreads()
 {
     if (!m_scene) {
-        QMessageBox::warning(this, "Error", "Scene is not available");
+        QMessageBox::warning(this, "Error", "La escena no está disponible");
         return;
     }
 
@@ -461,14 +461,14 @@ void CustomSpreadDesigner::manageCustomSpreads()
     QVector<TarotScene::CustomSpread> spreads = m_scene->getCustomSpreads();
 
     if (spreads.isEmpty()) {
-        QMessageBox::information(this, "No Custom Spreads",
-                                 "There are no custom spreads to manage.");
+        QMessageBox::information(this, "No hay tiradas personalizadas",
+                                 "No hay tiradas personalizadas para gestionar.");
         return;
     }
 
     // Create a simple dialog
     QDialog dialog(this);
-    dialog.setWindowTitle("Manage Custom Spreads");
+    dialog.setWindowTitle("Gestionar tiradas personalizadas");
     dialog.setMinimumSize(300, 200);
 
     QVBoxLayout* layout = new QVBoxLayout(&dialog);
@@ -479,7 +479,7 @@ void CustomSpreadDesigner::manageCustomSpreads()
 
     // Add spreads to the list
     for (const auto& spread : spreads) {
-        QString itemText = QString("%1 (%2 positions)")
+        QString itemText = QString("%1 (%2 posiciones)")
         .arg(spread.name)
             .arg(spread.positions.size());
         QListWidgetItem* item = new QListWidgetItem(itemText);
@@ -488,7 +488,7 @@ void CustomSpreadDesigner::manageCustomSpreads()
     }
 
     // Add delete button
-    QPushButton* deleteButton = new QPushButton("Delete Selected Spread", &dialog);
+    QPushButton* deleteButton = new QPushButton("Eliminar tirada seleccionada", &dialog);
     layout->addWidget(deleteButton);
 
     // Connect delete button
@@ -500,8 +500,8 @@ void CustomSpreadDesigner::manageCustomSpreads()
             // Confirm deletion
             QMessageBox::StandardButton confirm = QMessageBox::question(
                 &dialog,
-                "Confirm Deletion",
-                QString("Are you sure you want to delete the spread '%1'?").arg(spreadName),
+                "Confirmar eliminación",
+                QString("¿Estás seguro de que quieres eliminar la tirada '%1'?").arg(spreadName),
                 QMessageBox::Yes | QMessageBox::No
                 );
 
@@ -512,8 +512,8 @@ void CustomSpreadDesigner::manageCustomSpreads()
                     delete spreadsList->takeItem(currentRow);
 
                     // Show success message
-                    QMessageBox::information(&dialog, "Success",
-                                             QString("Spread '%1' has been deleted.").arg(spreadName));
+                    QMessageBox::information(&dialog, "Éxito",
+                                             QString("Tirada '%1' eliminada.").arg(spreadName));
 
                     // Close dialog if no more spreads
                     if (spreadsList->count() == 0) {
@@ -521,14 +521,14 @@ void CustomSpreadDesigner::manageCustomSpreads()
                     }
                 } else {
                     QMessageBox::critical(&dialog, "Error",
-                                          QString("Failed to delete spread '%1'.").arg(spreadName));
+                                          QString("No se pudo eliminar la tirada '%1'.").arg(spreadName));
                 }
             }
         }
     });
 
     // Add close button
-    QPushButton* closeButton = new QPushButton("Close", &dialog);
+    QPushButton* closeButton = new QPushButton("Cerrar", &dialog);
     layout->addWidget(closeButton);
     connect(closeButton, &QPushButton::clicked, &dialog, &QDialog::accept);
 

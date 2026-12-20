@@ -109,27 +109,27 @@ MainWindow::MainWindow(QWidget *parent)
 
 
 
-    QMenu* fileMenu = menuBar()->addMenu("&File");
-    QAction* saveAction = fileMenu->addAction("&Save Reading", this, &MainWindow::onSaveReading);
+    QMenu* fileMenu = menuBar()->addMenu("&Archivo");
+    QAction* saveAction = fileMenu->addAction("&Guardar lectura", this, &MainWindow::onSaveReading);
     saveAction->setShortcut(QKeySequence::Save);
-    QAction* loadAction = fileMenu->addAction("&Load Reading", this, &MainWindow::onLoadReading);
+    QAction* loadAction = fileMenu->addAction("&Cargar lectura", this, &MainWindow::onLoadReading);
     loadAction->setShortcut(QKeySequence::Open);
 
 
     fileMenu->addSeparator();
 
-    QAction *openFolderAction = fileMenu->addAction("&Open Data Directory");
+    QAction *openFolderAction = fileMenu->addAction("A&brir directorio de datos");
     connect(openFolderAction, &QAction::triggered, this, &MainWindow::openFolder);
     ;
 
     fileMenu->addSeparator();
 #ifndef Q_OS_WIN
-    QAction *createSymlinkAction = fileMenu->addAction("Create Shortcut to TarotCaster Data");
+    QAction *createSymlinkAction = fileMenu->addAction("Crear acceso directo a los datos de TarotCaster");
     connect(createSymlinkAction, &QAction::triggered, this, &MainWindow::createSymlink);
     fileMenu->addSeparator();
 #endif
 
-    rssAction = fileMenu->addAction("&RSS Notifications");
+    rssAction = fileMenu->addAction("Notificaciones &RSS");
     rssAction->setShortcut(QKeySequence("Ctrl+R"));
     rssAction->setIcon(QIcon(":/resources/icons-white/rss.svg"));
     connect(rssAction, &QAction::triggered, this, [this]{
@@ -138,41 +138,41 @@ MainWindow::MainWindow(QWidget *parent)
     fileMenu->addAction(rssAction);
     fileMenu->addSeparator();
 
-    fileMenu->addAction("&Exit", this, &QWidget::close, QKeySequence::Quit);
+    fileMenu->addAction("&Salir", this, &QWidget::close, QKeySequence::Quit);
 
     //view menu
     // Create View menu
-    QMenu* viewMenu = menuBar()->addMenu("&View");
+    QMenu* viewMenu = menuBar()->addMenu("&Ver");
 
     // Add toggle actions for dock widgets
-    QAction* toggleLeftDockAction = viewMenu->addAction("&Left Panel");
+    QAction* toggleLeftDockAction = viewMenu->addAction("Panel &izquierdo");
     toggleLeftDockAction->setCheckable(true);
     toggleLeftDockAction->setChecked(true); // Visible by default
     toggleLeftDockAction->setShortcut(QKeySequence("Ctrl+L")); // Optional shortcut
     connect(toggleLeftDockAction, &QAction::toggled, leftDock, &QDockWidget::setVisible);
 
-    QAction* toggleRightDockAction = viewMenu->addAction("&Right Panel");
+    QAction* toggleRightDockAction = viewMenu->addAction("Panel &derecho");
     toggleRightDockAction->setCheckable(true);
     toggleRightDockAction->setChecked(true); // Visible by default
     toggleRightDockAction->setShortcut(QKeySequence("Ctrl+R")); // Optional shortcut
     connect(toggleRightDockAction, &QAction::toggled, rightDock, &QDockWidget::setVisible);
 
    // Settings Menu
-    QMenu *settingsMenu = menuBar()->addMenu("&Settings");
+    QMenu *settingsMenu = menuBar()->addMenu("&Ajustes");
 
     //
-    QAction *aiModelsAction = settingsMenu->addAction("Configure AI &Models...", this, &MainWindow::configureAIModels);
+    QAction *aiModelsAction = settingsMenu->addAction("Configurar &modelos de IA...", this, &MainWindow::configureAIModels);
     settingsMenu->addSeparator();
 
-    QAction *checkModelAction = settingsMenu->addAction("Check AI Model &Status", this, [this]() {
+    QAction *checkModelAction = settingsMenu->addAction("Verificar el &estado del modelo de IA", this, [this]() {
         if (!activeModelLoaded) {
             QMessageBox msgBox(this);
-            msgBox.setWindowTitle("AI Model Not Configured");
-            msgBox.setText("No active AI model found. You need to configure a model to get chart interpretations.");
-            msgBox.setInformativeText("Would you like to configure one now?\n\n"
-                                      "Note: If you've been using Mistral, you can add it as a provider with your API key.");
+            msgBox.setWindowTitle("Modelo de IA no configurado");
+            msgBox.setText("No se encontró un modelo de IA activo. Necesitas configurar un modelo para obtener interpretaciones de las cartas.");
+            msgBox.setInformativeText("¿Querés configurarlo ahora?\n\n"
+                                      "Nota: Si usabas Mistral, puedes agregarlo como proveedor con tu clave de API.");
 
-            QPushButton *configureButton = msgBox.addButton("Configure Models", QMessageBox::ActionRole);
+            QPushButton *configureButton = msgBox.addButton("Configurar modelos", QMessageBox::ActionRole);
             QPushButton *closeButton = msgBox.addButton(QMessageBox::Close);
 
             msgBox.exec();
@@ -199,40 +199,40 @@ MainWindow::MainWindow(QWidget *parent)
 
             // Build status message
             QString statusMessage = QString(
-                "<b>Active Model:</b> %1<br><br>"
-                "<b>Provider:</b> %2<br>"
-                "<b>Model:</b> %3<br>"
+                "<b>Modelo activo:</b> %1<br><br>"
+                "<b>Proveedor:</b> %2<br>"
+                "<b>Modelo:</b> %3<br>"
                 "<b>Endpoint:</b> %4<br>"
-                "<b>Temperature:</b> %5<br>"
-                "<b>Max Tokens:</b> %6<br>"
-                "<b>API Key:</b> %7"
+                "<b>Temperatura:</b> %5<br>"
+                "<b>Tokens máximos:</b> %6<br>"
+                "<b>Clave de API:</b> %7"
             ).arg(activeModelName)
              .arg(provider)
              .arg(modelName)
              .arg(endpoint)
              .arg(temperature)
              .arg(maxTokens)
-             .arg(apiKey.isEmpty() ? "<font color='red'><b>MISSING</b></font>" : "<font color='green'><b>Configured</b></font>");
+             .arg(apiKey.isEmpty() ? "<font color='red'><b>FALTA</b></font>" : "<font color='green'><b>Configurada</b></font>");
 
             // Check if API key is missing for cloud providers (not local)
             if (apiKey.isEmpty() && !endpoint.contains("localhost") && !endpoint.contains("127.0.0.1")) {
-                statusMessage += "<br><br><font color='red'><b>WARNING:</b> This appears to be a cloud provider but no API key is set. Interpretations will fail.</font>";
+                statusMessage += "<br><br><font color='red'><b>ADVERTENCIA:</b> Parece un proveedor en la nube pero no hay ninguna clave de API configurada. Las interpretaciones fallarán.</font>";
             }
 
-            QMessageBox::information(this, "AI Model Status", statusMessage);
+            QMessageBox::information(this, "Estado del modelo de IA", statusMessage);
         }
     });
     checkModelAction->setIcon(QIcon::fromTheme("dialog-information"));
     settingsMenu->addSeparator();
 
-    QAction* aiModelInfoAction = new QAction("AI Model Info Guide", this);
+    QAction* aiModelInfoAction = new QAction("Guía de información del modelo de IA", this);
     connect(aiModelInfoAction, &QAction::triggered, this, &MainWindow::showAIConfigGuide);
     settingsMenu->addAction(aiModelInfoAction);
     //
 
     settingsMenu->addSeparator();
     //
-    QAction* scaleAction = settingsMenu->addAction("Set &Scale...");
+    QAction* scaleAction = settingsMenu->addAction("Definir &escala...");
     scaleAction->setShortcut(QKeySequence("Ctrl+Shift+S"));
     connect(scaleAction, &QAction::triggered, this, [this]() {
         QSettings settings;
@@ -240,8 +240,8 @@ MainWindow::MainWindow(QWidget *parent)
         double current = settings.value("ui/scaleFactor", 1.0).toDouble();
 
         double factor = QInputDialog::getDouble(
-            this, tr("UI Scale"),
-            tr("Scale factor (e.g. 0.9, 1.0, 1.1, 1.25):"),
+            this, tr("Escala de la interfaz"),
+            tr("Factor de escala (por ejemplo, 0.9, 1.0, 1.1, 1.25):"),
             current,          // initial value
             0.5,              // min
             3.0,              // max
@@ -256,18 +256,18 @@ MainWindow::MainWindow(QWidget *parent)
         settings.sync();
 
         QMessageBox msg(this);
-        msg.setWindowTitle(tr("Restart Required"));
+        msg.setWindowTitle(tr("Reinicio requerido"));
         msg.setIcon(QMessageBox::Information);
-        msg.setText(tr("Please restart the application to apply the new scale."));
+        msg.setText(tr("Reinicia la aplicación para aplicar la nueva escala."));
         msg.setInformativeText(tr(
-            "If the new scale makes the app unusable, delete the settings file:\n\n%1\n\n"
-            "Note: this will reset all user-defined settings.")
+            "Si la nueva escala hace que la aplicación deje de ser usable, borra el archivo de configuración:\n\n%1\n\n"
+            "Nota: esto restablecerá todos los ajustes personalizados.")
             .arg(QSettings().fileName()));
 
 
-        QPushButton *copyBtn   = msg.addButton(tr("Copy Command"), QMessageBox::ActionRole);
-        QPushButton *cancelBtn = msg.addButton(tr("Cancel"), QMessageBox::RejectRole);
-        QPushButton *okBtn     = msg.addButton(tr("OK"), QMessageBox::AcceptRole);
+        QPushButton *copyBtn   = msg.addButton(tr("Copiar comando"), QMessageBox::ActionRole);
+        QPushButton *cancelBtn = msg.addButton(tr("Cancelar"), QMessageBox::RejectRole);
+        QPushButton *okBtn     = msg.addButton(tr("Aceptar"), QMessageBox::AcceptRole);
 
         for (;;) {
             msg.exec();
@@ -282,8 +282,8 @@ MainWindow::MainWindow(QWidget *parent)
             QGuiApplication::clipboard()->setText(cmd);
 
             msg.setInformativeText(tr(
-                "Command copied to clipboard:\n\n%1\n\n"
-                "If the new scale makes the app unusable, delete the settings file above.")
+                "Comando copiado al portapapeles:\n\n%1\n\n"
+                "Si la nueva escala hace que la aplicación deje de ser usable, borra el archivo de configuración anterior.")
                 .arg(cmd));
         }
 
@@ -294,15 +294,15 @@ MainWindow::MainWindow(QWidget *parent)
     });
 
     settingsMenu->addSeparator();
-    QAction* fontAction = settingsMenu->addAction("Set &Font Size...");
+    QAction* fontAction = settingsMenu->addAction("Definir tamaño de la &fuente...");
     fontAction->setShortcut(QKeySequence("Ctrl+Shift+F"));
     connect(fontAction, &QAction::triggered, this, [this]() {
         QSettings settings;
 
         QMessageBox box(this);
-        box.setWindowTitle(tr("Font Size"));
+        box.setWindowTitle(tr("Tamaño de fuente"));
         box.setIcon(QMessageBox::NoIcon);
-        box.setText(tr("Point size (e.g. 9, 10, 12, 14):"));
+        box.setText(tr("Tamaño en puntos (por ejemplo, 9, 10, 12, 14):"));
 
         QSpinBox *spin = new QSpinBox(&box);
         spin->setRange(6, 32);
@@ -316,7 +316,7 @@ MainWindow::MainWindow(QWidget *parent)
         if (auto *grid = qobject_cast<QGridLayout*>(box.layout())) grid->addWidget(spin, 1, 1);
         QPushButton *okBtn     = box.addButton(QMessageBox::Ok);
         QPushButton *cancelBtn = box.addButton(QMessageBox::Cancel);
-        QPushButton *defaultBtn = box.addButton(tr("Default"), QMessageBox::ResetRole);
+        QPushButton *defaultBtn = box.addButton(tr("Predeterminado"), QMessageBox::ResetRole);
         box.setDefaultButton(okBtn);
 
         box.exec();
@@ -343,10 +343,10 @@ MainWindow::MainWindow(QWidget *parent)
 
     //
     settingsMenu->addSeparator();
-    QAction* resetAction = settingsMenu->addAction("&Reset Settings");
+    QAction* resetAction = settingsMenu->addAction("&Restablecer ajustes");
     connect(resetAction, &QAction::triggered, this, [this]() {
-        if (QMessageBox::question(this, tr("Reset Settings"),
-                tr("Delete all settings and restart?")) == QMessageBox::Yes) {
+        if (QMessageBox::question(this, tr("Restablecer ajustes"),
+                tr("¿Borrar todos los ajustes y reiniciar?")) == QMessageBox::Yes) {
             QSettings s;
             s.clear();
             s.sync();
@@ -360,38 +360,38 @@ MainWindow::MainWindow(QWidget *parent)
     //settingsMenu->addAction("&Preferences", this, &MainWindow::onOpenPreferences);
 
     // Tools Menu (create if it doesn't exist)
-    QMenu* toolsMenu = menuBar()->addMenu("&Tools");
+    QMenu* toolsMenu = menuBar()->addMenu("&Herramientas");
 
     // Add custom spread designer action
-    QAction* createSpreadAction = toolsMenu->addAction("&Custom Spread Designer");
+    QAction* createSpreadAction = toolsMenu->addAction("&Diseñador de tiradas personalizadas");
     connect(createSpreadAction, &QAction::triggered, this, &MainWindow::onCreateCustomSpreadClicked);
     toolsMenu->addSeparator();
     // ImportDeck
-    QAction* importDeckAction = toolsMenu->addAction("&Import Deck");
+    QAction* importDeckAction = toolsMenu->addAction("&Importar mazo");
     connect(importDeckAction, &QAction::triggered, this, &MainWindow::orderDeck);
     toolsMenu->addSeparator();
 
     //import physical spread
-    QAction* importSpreadAction = toolsMenu->addAction("Import Physicaal Spread");
+    QAction* importSpreadAction = toolsMenu->addAction("Importar tirada física");
     connect(importSpreadAction, &QAction::triggered, this, &MainWindow::onImportPhysicalSpread);
 
     toolsMenu->addSeparator();
-    QAction* shuffleAction = new QAction("&Shuffle Deck", this);
+    QAction* shuffleAction = new QAction("&Barajar mazo", this);
     shuffleAction->setShortcut(QKeySequence("Ctrl+Shift+H"));
     connect(shuffleAction, &QAction::triggered, this, [this]{
         dockControls->getShuffleButton()->click();
     });
     toolsMenu->addAction(shuffleAction);
     // Help Menu
-    QMenu *helpMenu = menuBar()->addMenu("&Help");
-    helpMenu->addAction("&About", this, &MainWindow::onShowAbout);
-    helpMenu->addAction("&Instructions", this, &MainWindow::onShowInstructions);
-    helpMenu->addAction("&Spreads", this, &MainWindow::onShowSpreads);
-    helpMenu->addAction("&How to Add Additional Decks", this, &MainWindow::onShowAddDecks);
-    helpMenu->addAction("&How to Add Custom Spreads", this, &MainWindow::onShowAddCustomSpreads);
-    helpMenu->addAction("&Custom Spreads", this, &MainWindow::onShowCustomSpreads);
-    helpMenu->addAction("&ChangeLog", this, &MainWindow::onShowChangelog);
-    QAction *supportAction = helpMenu->addAction(tr("Support Us"));
+    QMenu *helpMenu = menuBar()->addMenu("Ay&uda");
+    helpMenu->addAction("Acerca &de", this, &MainWindow::onShowAbout);
+    helpMenu->addAction("&Instrucciones", this, &MainWindow::onShowInstructions);
+    helpMenu->addAction("&Tiradas", this, &MainWindow::onShowSpreads);
+    helpMenu->addAction("Cómo añadir &más mazos", this, &MainWindow::onShowAddDecks);
+    helpMenu->addAction("Cómo añadir tiradas &personalizadas", this, &MainWindow::onShowAddCustomSpreads);
+    helpMenu->addAction("Tiradas &personalizadas", this, &MainWindow::onShowCustomSpreads);
+    helpMenu->addAction("&Registro de cambios", this, &MainWindow::onShowChangelog);
+    QAction *supportAction = helpMenu->addAction(tr("Apóyanos"));
         connect(supportAction, &QAction::triggered, this, [this]() {
             DonationDialog supportusDialog(this);
             supportusDialog.setObjectName("donationDialog");
@@ -450,14 +450,14 @@ void MainWindow::createDocks() {
     leftDock->setAllowedAreas(Qt::LeftDockWidgetArea);
 
     // Custom title bar
-    QLabel *leftDockTitle = new QLabel("Decks and Spreads", leftDock);
+    QLabel *leftDockTitle = new QLabel("Mazos y tiradas", leftDock);
     //leftDockTitle->setFont(qApp->font());
     leftDockTitle->setAlignment(Qt::AlignCenter);
     leftDockTitle->setStyleSheet("QLabel { color: gold; background: transparent; padding: 4px; }");
     leftDock->setTitleBarWidget(leftDockTitle);
 
     // Content
-    dockControls = new DockControls(this);
+    dockControls = new DockControls(tarotScene, this);
     leftDock->setWidget(dockControls);
 
     addDockWidget(Qt::LeftDockWidgetArea, leftDock);
@@ -472,7 +472,7 @@ void MainWindow::createDocks() {
     rightDock->setAllowedAreas(Qt::RightDockWidgetArea);
 
     // Custom title bar
-    QLabel *rightDockTitle = new QLabel("Card Meanings", rightDock);
+    QLabel *rightDockTitle = new QLabel("Significados de las cartas", rightDock);
     //rightDockTitle->setFont(qApp->font());
     rightDockTitle->setAlignment(Qt::AlignCenter);
     rightDockTitle->setStyleSheet("QLabel { color: gold; background: transparent; padding: 4px; }");
@@ -482,19 +482,19 @@ void MainWindow::createDocks() {
     QWidget *rightDockWidget = new QWidget(this);
     QVBoxLayout *rightLayout = new QVBoxLayout(rightDockWidget);
 
-    displayFullDeckButton = new QPushButton("Display Full Deck", this);
+    displayFullDeckButton = new QPushButton("Mostrar mazo completo", this);
     rightLayout->addWidget(displayFullDeckButton);
 
     // Set a Question button
-    openQuestionDialogButton = new QPushButton("Set a Question", this);
-    openQuestionDialogButton->setToolTip("Pose a question to be forwarded to AI");
+    openQuestionDialogButton = new QPushButton("Definir una pregunta", this);
+    openQuestionDialogButton->setToolTip("Plantea una pregunta que se enviará a la IA");
     connect(openQuestionDialogButton, &QPushButton::clicked,
             this, &MainWindow::onSetQuestion);
     rightLayout->addWidget(openQuestionDialogButton);
 
     // Journal button
-    openJournalButton = new QPushButton("Journal", this);
-    openJournalButton->setToolTip("Open the journal");
+    openJournalButton = new QPushButton("Diario", this);
+    openJournalButton->setToolTip("Abrir el diario");
     connect(openJournalButton, &QPushButton::clicked, this, [this]() {
         journalDialog->refreshForDate(QDate::currentDate());
         journalDialog->show();
@@ -502,19 +502,19 @@ void MainWindow::createDocks() {
     rightLayout->addWidget(openJournalButton);
 
     // Switch Deck button
-    switchDeckButton = new QPushButton("Switch Deck", this);
-    switchDeckButton->setToolTip("See your spread in different deck");
+    switchDeckButton = new QPushButton("Cambiar mazo", this);
+    switchDeckButton->setToolTip("Ver tu tirada con otro mazo");
     connect(switchDeckButton, &QPushButton::clicked,
             this, &MainWindow::onShowInOtherDeck);
     rightLayout->addWidget(switchDeckButton);
 
     // Extra Card button
-    oneMoreButton = new QPushButton("Extra Card", this);
+    oneMoreButton = new QPushButton("Carta extra", this);
     oneMoreButton->setToolTip(
-        "Extra Card OR Significator Assigner\n\n"
-        "Keep open while using - minimize/maximize via title bar.\n"
-        "• Draw extra card → just open (If you need final or explanatory cards)\n"
-        "• Set significator → use dropdown before dealing\n\n"
+        "Carta extra o asignadora de significadora\n\n"
+        "Mantén abierta mientras la usas: minimiza o maximiza desde la barra de título.\n"
+        "• Robar carta extra → solo se abre (para cartas finales o aclaratorias)\n"
+        "• Definir significadora → usa el desplegable antes de tirar\n\n"
         "Use * button to set window title (e.g., 'Clarifies The Moon' or 'Significator')"
         );
     connect(oneMoreButton, &QPushButton::clicked, this, [this]() {
@@ -530,7 +530,7 @@ void MainWindow::createDocks() {
 
     //
 
-    clearButton = new QPushButton("Clear Cards", this);
+    clearButton = new QPushButton("Limpiar cartas", this);
 
     rightLayout->addWidget(clearButton);
     //
@@ -607,15 +607,16 @@ void MainWindow::onDealClicked() {
     QString currentSpread = dockControls->spreadSelector->currentText();
 
     // Check for built-in spreads first
-    if (currentSpread == "Single Card") {
+    const bool isCustomSpread = dockControls->getSpreadSelector()->currentData().toString() == "custom";
+    if (!isCustomSpread && currentSpread == "Una carta") {
         tarotScene->displaySingleCard();
-    } else if (currentSpread == "Three Card") {
+    } else if (!isCustomSpread && currentSpread == "Tres cartas") {
         tarotScene->displayThreeCardSpread();
-    } else if (currentSpread == "Horseshoe") {
+    } else if (!isCustomSpread && currentSpread == "Herradura") {
         tarotScene->displayHorseshoeSpread();
-    } else if (currentSpread == "ZodiacSpread") {
+    } else if (!isCustomSpread && currentSpread == "Rueda zodiacal") {
         tarotScene->displayZodiacSpread();
-    } else if (currentSpread == "Celtic Cross") {
+    } else if (!isCustomSpread && currentSpread == "Cruz celta") {
         tarotScene->displayCelticCross();
     } else {
         // Check if it's a custom spread by trying to display it through our method
@@ -638,12 +639,12 @@ void MainWindow::onGetReadingClicked() {
     // Check if we have an API key
     if (!activeModelLoaded) {
         QMessageBox msgBox(this);
-        msgBox.setWindowTitle("AI Model Not Configured");
-        msgBox.setText("No active AI model found.");
-        msgBox.setInformativeText("Please configure an AI model in Settings → Configure AI Models before generating readings.\n\n"
-                                  "You can use Mistral (get your free key at mistral.ai), OpenAI, Groq, or local models like Ollama.");
+        msgBox.setWindowTitle("Modelo de IA no configurado");
+        msgBox.setText("No se encontró un modelo de IA activo.");
+        msgBox.setInformativeText("Configura un modelo de IA en Ajustes → Configurar modelos de IA antes de generar lecturas.\n\n"
+                                  "Puedes usar Mistral (obté tu clave gratuita en mistral.ai), OpenAI, Groq o modelos locales como Ollama.");
 
-        QPushButton *openSettingsButton = msgBox.addButton("Open Settings", QMessageBox::ActionRole);
+        QPushButton *openSettingsButton = msgBox.addButton("Abrir ajustes", QMessageBox::ActionRole);
         QPushButton *closeButton = msgBox.addButton(QMessageBox::Close);
 
         msgBox.exec();
@@ -658,10 +659,10 @@ void MainWindow::onGetReadingClicked() {
 
             // If still not loaded, show error
             if (!activeModelLoaded) {
-                dockControls->readingDisplay->setText("No AI model configured. Please configure one and try again.");
+                dockControls->readingDisplay->setText("No hay un modelo de IA configurado. Configura uno e inténtalo de nuevo.");
             }
         } else {
-            dockControls->readingDisplay->setText("AI model configuration is required to generate readings.");
+            dockControls->readingDisplay->setText("La configuración de un modelo de IA es necesaria para generar lecturas.");
         }
         return;
     }
@@ -678,7 +679,7 @@ void MainWindow::onGetReadingClicked() {
 
 
     // Show loading message
-    dockControls->readingDisplay->setText("Generating reading...");
+    dockControls->readingDisplay->setText("Generando lectura...");
 
     // Generate the reading
     mistralApi->generateReading(prompt);
@@ -700,12 +701,12 @@ void MainWindow::onApiError(const QString& errorMessage) {
 
 void MainWindow::onSaveReading() {
     if (tarotScene->getCurrentCards().isEmpty()) {
-        QMessageBox::warning(this, "Save Error", "No cards to save.");
+        QMessageBox::warning(this, "Error al guardar", "No hay cartas para guardar.");
         return;
     }
 
     if (!questionInput) {
-        QMessageBox::warning(this, "Save Error", "Please set a question first!");
+        QMessageBox::warning(this, "Error al guardar", "¡Primero establece una pregunta!");
         return;
     }
 
@@ -721,8 +722,8 @@ void MainWindow::onSaveReading() {
     QDir dir;
     if (!dir.exists(dataLocation)) {
         if (!dir.mkpath(dataLocation)) {
-            QMessageBox::warning(this, "Save Error",
-                                 "Could not create save directory: " + dataLocation);
+            QMessageBox::warning(this, "Error al guardar",
+                                 "No se pudo crear el directorio de guardado: " + dataLocation);
             return;
         }
     }
@@ -732,16 +733,16 @@ void MainWindow::onSaveReading() {
                               QDateTime::currentDateTime().toString("yyyy-MM-dd-HHmmss") +
                               ".tarot";
 
-    QString fileName = QFileDialog::getSaveFileName(this, "Save Reading",
+    QString fileName = QFileDialog::getSaveFileName(this, "Guardar lectura",
                                                     dataLocation + "/" + defaultFilename,
-                                                    "Tarot Readings (*.tarot)");
+                                                    "Lecturas de tarot (*.tarot)");
     if (fileName.isEmpty())
         return;
 
     QFile file(fileName);
     if (!file.open(QIODevice::WriteOnly)) {
-        QMessageBox::warning(this, "Save Error",
-                             "Could not open file for writing: " + file.errorString());
+        QMessageBox::warning(this, "Error al guardar",
+                             "No se pudo abrir el archivo para escribir: " + file.errorString());
         return;
     }
 
@@ -780,25 +781,25 @@ void MainWindow::onSaveReading() {
     QString spreadTypeStr;
     switch (tarotScene->getCurrentSpreadType()) {
         case TarotScene::CelticCross:
-            spreadTypeStr = "Celtic Cross";
+            spreadTypeStr = "Cruz celta";
             break;
         case TarotScene::ThreeCard:
-            spreadTypeStr = "Three Card";
+            spreadTypeStr = "Tres cartas";
             break;
         case TarotScene::SingleCard:
-            spreadTypeStr = "Single Card";
+            spreadTypeStr = "Una carta";
             break;
         case TarotScene::Horseshoe:
-            spreadTypeStr = "Horseshoe Spread";
+            spreadTypeStr = "Tirada de herradura";
             break;
         case TarotScene::ZodiacSpread:
-            spreadTypeStr = "Zodiac Spread";
+            spreadTypeStr = "Tirada zodiacal";
             break;
         case TarotScene::Custom:
             spreadTypeStr = currentCustomSpreadName;
             break;
         default:
-            spreadTypeStr = "Unknown";
+            spreadTypeStr = "Desconocida";
             break;
     }
 
@@ -809,8 +810,8 @@ void MainWindow::onSaveReading() {
     JournalManager::instance().addEntry(spreadTypeStr, deckName, fileName, "");
     // =====================================
 
-    QMessageBox::information(this, "Save Successful",
-                             "Reading saved successfully to " + fileName);
+    QMessageBox::information(this, "Guardado correcto",
+                             "Lectura guardada correctamente en " + fileName);
 }
 
 
@@ -828,17 +829,17 @@ void MainWindow::onLoadReading() {
     QString loadDir = dir.exists() ? dataLocation : QDir::homePath();
 
 
-    QString fileName = QFileDialog::getOpenFileName(this, "Load Reading",
+    QString fileName = QFileDialog::getOpenFileName(this, "Cargar lectura",
                                                     loadDir,
-                                                    "Tarot Readings (*.tarot)");
+                                                    "Lecturas de tarot (*.tarot)");
     if (fileName.isEmpty()) {
         return;
     }
 
     QFile file(fileName);
     if (!file.open(QIODevice::ReadOnly)) {
-        QMessageBox::warning(this, "Load Error",
-                             "Could not open file for reading: " + file.errorString());
+        QMessageBox::warning(this, "Error al cargar",
+                             "No se pudo abrir el archivo para leer: " + file.errorString());
         return;
     }
 
@@ -847,7 +848,7 @@ void MainWindow::onLoadReading() {
 
     QJsonDocument doc = QJsonDocument::fromJson(data);
     if (doc.isNull() || !doc.isObject()) {
-        QMessageBox::warning(this, "Load Error", "Invalid file format.");
+        QMessageBox::warning(this, "Error al cargar", "Formato de archivo no válido.");
         return;
     }
 
@@ -856,18 +857,18 @@ void MainWindow::onLoadReading() {
     // ========== DECK SWITCHING ==========
     if (json.contains("deckName")) {
         QString savedDeckName = json["deckName"].toString();
-        int deckIndex = dockControls->getDeckSelector()->findText(savedDeckName);
+        int deckIndex = dockControls->findDeckIndex(savedDeckName);
 
         if (deckIndex != -1) {
             // Saved deck exists in combobox
-            if (dockControls->getDeckSelector()->currentText() != savedDeckName) {
+            if (dockControls->getDeckSelector()->currentIndex() != deckIndex) {
                 QMessageBox::StandardButton reply = QMessageBox::question(
                     this,
-                    "Switch Deck",
-                    QString("This reading was saved using the deck:\n\n\"%1\"\n\n"
-                            "Your currently selected deck is:\n\n\"%2\"\n\n"
-                            "Switch to the saved deck before loading?")
-                        .arg(savedDeckName)
+                    "Cambiar mazo",
+                    QString("Esta lectura se guardó usando el mazo:\n\n\"%1\"\n\n"
+                            "El mazo actualmente seleccionado es:\n\n\"%2\"\n\n"
+                            "¿Cambiar al mazo guardado antes de cargar?")
+                        .arg(dockControls->getDeckSelector()->itemText(deckIndex))
                         .arg(dockControls->getDeckSelector()->currentText()),
                     QMessageBox::Yes | QMessageBox::No
                 );
@@ -883,10 +884,10 @@ void MainWindow::onLoadReading() {
             // Saved deck not found
             QMessageBox::warning(
                 this,
-                "Deck Not Found",
-                QString("This reading was saved using the deck:\n\n\"%1\"\n\n"
-                        "This deck is not available in your current deck list.\n"
-                        "Cards will be displayed using your current deck.")
+                "Mazo no encontrado",
+                QString("Esta lectura se guardó usando el mazo:\n\n\"%1\"\n\n"
+                        "Este mazo no está disponible en tu lista actual de mazos.\n"
+                        "Las cartas se mostrarán usando tu mazo actual.")
                     .arg(savedDeckName)
             );
         }
@@ -933,8 +934,8 @@ void MainWindow::onLoadReading() {
         questionInput->setText(json["query"].toString());
     }
 
-    QMessageBox::information(this, "Load Successful",
-                             "Reading loaded successfully from " + fileName);
+    QMessageBox::information(this, "Carga correcta",
+                             "Lectura cargada correctamente desde " + fileName);
 }
 
 
@@ -942,7 +943,7 @@ void MainWindow::onLoadReading() {
 void MainWindow::onOpenPreferences()
 {
     // We'll implement this later
-    QMessageBox::information(this, "Settings", "Preferences dialog will be implemented soon.");
+    QMessageBox::information(this, "Ajustes", "El diálogo de preferencias se implementará pronto.");
 }
 
 void MainWindow::onShowAbout()
@@ -981,7 +982,7 @@ void MainWindow::onCreateCustomSpreadClicked()
 {
     // Check if tarotScene is valid
     if (!tarotScene) {
-        QMessageBox::critical(this, "Error", "Tarot scene is not initialized");
+        QMessageBox::critical(this, "Error", "La escena de tarot no está inicializada");
         return;
     }
     tarotScene->clearScene();
@@ -1043,11 +1044,11 @@ void MainWindow::orderDeck()
 {
     QMessageBox::StandardButton reply = QMessageBox::information(
         this,
-        "Deck Preparation Assistant",
-        QString("This will help you assign names to your Tarot card images that are compatible with TarotCaster expected format.\n\n"
-                "Please place a COPY of your unordered deck in:\n%1\n\n"
-                "Supported formats: PNG, JPG\n\n"
-                "Click OK to proceed or Cancel to exit and copy your deck first.")
+        "Asistente de preparación del mazo",
+        QString("Esto te ayudará a asignar nombres a las imágenes de tus cartas de tarot compatibles con el formato esperado por TarotCaster.\n\n"
+                "Coloca una COPIA de tu mazo desordenado en:\n%1\n\n"
+                "Formatos compatibles: PNG, JPG\n\n"
+                "Haz clic en Aceptar para continuar o en Cancelar para salir y copiar tu mazo primero.")
             .arg(getUserDecksDirPath() + "/"),
         QMessageBox::Ok | QMessageBox::Cancel,
         QMessageBox::Ok
@@ -1057,7 +1058,7 @@ void MainWindow::orderDeck()
         return;  // User canceled
     }
 
-    QString deckPath = QFileDialog::getExistingDirectory(this, "Select Deck Directory",
+    QString deckPath = QFileDialog::getExistingDirectory(this, "Seleccionar directorio del mazo",
                                                          getUserDecksDirPath());
     if (deckPath.isEmpty()) return;
 
@@ -1132,7 +1133,7 @@ void MainWindow::configureAIModels()
            mistralApi->loadActiveModel();
 
            // Optional: Show status message
-           statusBar()->showMessage(tr("Active model changed to: %1").arg(modelName), 3000);
+           statusBar()->showMessage(tr("Modelo activo cambiado a: %1").arg(modelName), 3000);
        });
 
        dlg.exec();  // Just show the dialog, no need to process results
@@ -1148,24 +1149,24 @@ void MainWindow::onSetQuestion() {
     // Create dialog and widgets only once
     if (!questionDialog) {
         questionDialog = new QDialog(this);
-        questionDialog->setWindowTitle("Set Your Question");
+        questionDialog->setWindowTitle("Define tu pregunta");
         questionDialog->resize(500, 300);
 
         QVBoxLayout *mainLayout = new QVBoxLayout(questionDialog);
 
         // Question group
-        QGroupBox *questionGroup = new QGroupBox("Your Question", questionDialog);
+        QGroupBox *questionGroup = new QGroupBox("Tu pregunta", questionDialog);
         QVBoxLayout *questionLayout = new QVBoxLayout(questionGroup);
 
         // Create question input
         //questionInput = new QTextEdit(questionDialog);
-        questionInput->setToolTip("Your question will be forwarded to the AI for interpretation");
-        questionInput->setPlaceholderText("Enter your question for the reading...");
+        questionInput->setToolTip("Tu pregunta se enviará a la IA para su interpretación");
+        questionInput->setPlaceholderText("Escribe tu pregunta para la lectura...");
         questionInput->setMaximumHeight(100);
 
         // Create buttons
-        QPushButton* setQuestionButton = new QPushButton("Set Question", questionDialog);
-        QPushButton* clearQuestionButton = new QPushButton("Clear", questionDialog);
+        QPushButton* setQuestionButton = new QPushButton("Definir pregunta", questionDialog);
+        QPushButton* clearQuestionButton = new QPushButton("Borrar", questionDialog);
 
         // Connect buttons
         connect(setQuestionButton, &QPushButton::clicked, this, [this]() {
@@ -1174,22 +1175,22 @@ void MainWindow::onSetQuestion() {
             if (question.isEmpty()) return;
             currentQuestion = question;
             mistralApi->setQuery(question);
-            openQuestionDialogButton->setToolTip("Pose a question to be forwarded to AI\n\n"
-                                          "Current question:\n\n"
+            openQuestionDialogButton->setToolTip("Plantea una pregunta que se enviará a la IA\n\n"
+                                          "Pregunta actual:\n\n"
                                           + question);
 
 
 
 
-            QMessageBox::information(this, "Question Set", "Your question has been set.\n"
-                                                           "Now deal the cards and request ai for interpretation.");
+            QMessageBox::information(this, "Pregunta definida", "Tu pregunta ha sido definida.\n"
+                                                           "Ahora tira las cartas y solicita a la IA una interpretación.");
         });
         connect(clearQuestionButton, &QPushButton::clicked, this, [this]() {
             questionInput->clear();
             currentQuestion.clear();
         });
 
-        QPushButton* closeQuestionDialogButton = new QPushButton("Close", questionDialog);
+        QPushButton* closeQuestionDialogButton = new QPushButton("Cerrar", questionDialog);
         connect(closeQuestionDialogButton, &QPushButton::clicked, this, [this](){
             questionDialog->hide();
         });
@@ -1224,24 +1225,24 @@ void MainWindow::createSymlink()
 #ifdef FLATPAK_BUILD
     QString msg = "";
     QMessageBox msgBox;
-    msgBox.setWindowTitle("Flatpak Permission Required");
+    msgBox.setWindowTitle("Permiso de Flatpak requerido");
     msgBox.setText(QString(
-                       "%1 is running as a Flatpak and may not have access to your home directory.\n\n"
-                       "To create a symlink, you may need to grant home directory access first.\n\n"
-                       "Option 1 - Terminal:\n"
-                       "  Grant access:\n"
+                       "%1 se está ejecutando como Flatpak y puede no tener acceso a tu directorio personal.\n\n"
+                       "Para crear un enlace simbólico, primero puede que necesites otorgar acceso al directorio personal.\n\n"
+                       "Opción 1 - Terminal:\n"
+                       "  Otorgar acceso:\n"
                        "    flatpak override --user --filesystem=home io.github.alamahant.%1\n\n"
-                       "  Revoke access later:\n"
+                       "  Revocar acceso después:\n"
                        "    flatpak override --user --nofilesystem=home io.github.alamahant.%1\n\n"
-                       "Option 2 - Flatseal:\n"
-                       "  Install Flatseal from Flathub and grant 'Home' access to %1.\n\n"
-                       "If you have already granted permissions, you can continue."
+                       "Opción 2 - Flatseal:\n"
+                       "  Instala Flatseal desde Flathub y otorga acceso a 'Home' a %1.\n\n"
+                       "Si ya otorgaste permisos, puedes continuar."
                        ).arg(QApplication::applicationName()));
 
     msgBox.setIcon(QMessageBox::Information);
 
-    QPushButton *continueButton = msgBox.addButton("Continue", QMessageBox::AcceptRole);
-    QPushButton *cancelButton = msgBox.addButton("Cancel", QMessageBox::RejectRole);
+    QPushButton *continueButton = msgBox.addButton("Continuar", QMessageBox::AcceptRole);
+    QPushButton *cancelButton = msgBox.addButton("Cancelar", QMessageBox::RejectRole);
     msgBox.setDefaultButton(cancelButton);
 
     msgBox.exec();
@@ -1254,7 +1255,7 @@ void MainWindow::createSymlink()
     // Open dialog to select destination folder
     QString destinationDir = QFileDialog::getExistingDirectory(
                 this,
-                "Select Destination Folder for Symlink",
+                "Seleccionar carpeta de destino para el enlace simbólico",
                 QDir::homePath(),
                 QFileDialog::ShowDirsOnly
                 );
@@ -1269,8 +1270,8 @@ void MainWindow::createSymlink()
     if (QFile::exists(symlinkPath) || QFileInfo(symlinkPath).isSymLink()) {
         QMessageBox::StandardButton reply = QMessageBox::question(
                     this,
-                    "Symlink Exists",
-                    QString("A file or symlink already exists at:\n%1\n\nOverwrite?").arg(symlinkPath),
+                    "El enlace simbólico ya existe",
+                    QString("Ya existe un archivo o enlace simbólico en:\n%1\n\n¿Sobrescribir?").arg(symlinkPath),
                     QMessageBox::Yes | QMessageBox::No
                     );
 
@@ -1280,7 +1281,7 @@ void MainWindow::createSymlink()
 
         // Remove existing file/symlink
         if (!QFile::remove(symlinkPath)) {
-            QMessageBox::warning(this, "Error", "Could not remove existing file/symlink");
+            QMessageBox::warning(this, "Error", "No se pudo eliminar el archivo o enlace simbólico existente");
             return;
         }
     }
@@ -1290,18 +1291,18 @@ void MainWindow::createSymlink()
 
     if (!QFile::exists(targetPath)) {
         QMessageBox::warning(this, "Error",
-                             QString("Target directory does not exist:\n%1").arg(targetPath));
+                             QString("El directorio de destino no existe:\n%1").arg(targetPath));
         return;
     }
 
     if (QFile::link(targetPath, symlinkPath)) {
         QMessageBox::information(
                     this,
-                    "Symlink Created",
-                    QString("Symlink created successfully!\n\n"
-                            "Name: %3\n"
-                            "Location: %1\n\n"
-                            "Now you can access %3 data from:\n%2")
+                    "Enlace simbólico creado",
+                    QString("¡Enlace simbólico creado correctamente!\n\n"
+                            "Nombre: %3\n"
+                            "Ubicación: %1\n\n"
+                            "Ahora puedes acceder a los datos de %3 desde:\n%2")
                     .arg(destinationDir)
                     .arg(symlinkPath)
                     .arg(QApplication::applicationName())
@@ -1310,13 +1311,13 @@ void MainWindow::createSymlink()
         QMessageBox::warning(
                     this,
                     "Error",
-                    QString("Failed to create symlink.\n\n"
-                            "Destination: %1\n"
-                            "Target: %2\n\n"
-                            "Possible reasons:\n"
-                            "• Insufficient permissions\n"
-                            "• Invalid destination path\n"
-                            "• Filesystem doesn't support symlinks")
+                    QString("No se pudo crear el enlace simbólico.\n\n"
+                            "Destino: %1\n"
+                            "Origen: %2\n\n"
+                            "Posibles causas:\n"
+                            "• Permisos insuficientes\n"
+                            "• Ruta de destino no válida\n"
+                            "• El sistema de archivos no admite enlaces simbólicos")
                     .arg(symlinkPath)
                     .arg(targetPath)
                     );
@@ -1355,8 +1356,8 @@ void MainWindow::loadReading(const QString& filename) {
 
     QFile file(fileName);
     if (!file.open(QIODevice::ReadOnly)) {
-        QMessageBox::warning(this, "Load Error",
-                             "Could not open file for reading: " + file.errorString());
+        QMessageBox::warning(this, "Error al cargar",
+                             "No se pudo abrir el archivo para leer: " + file.errorString());
         return;
     }
 
@@ -1365,7 +1366,7 @@ void MainWindow::loadReading(const QString& filename) {
 
     QJsonDocument doc = QJsonDocument::fromJson(data);
     if (doc.isNull() || !doc.isObject()) {
-        QMessageBox::warning(this, "Load Error", "Invalid file format.");
+        QMessageBox::warning(this, "Error al cargar", "Formato de archivo no válido.");
         return;
     }
 
@@ -1375,18 +1376,18 @@ void MainWindow::loadReading(const QString& filename) {
     // ========== DECK SWITCHING ==========
     if (json.contains("deckName")) {
         QString savedDeckName = json["deckName"].toString();
-        int deckIndex = dockControls->getDeckSelector()->findText(savedDeckName);
+        int deckIndex = dockControls->findDeckIndex(savedDeckName);
 
         if (deckIndex != -1) {
             // Saved deck exists in combobox
-            if (dockControls->getDeckSelector()->currentText() != savedDeckName) {
+            if (dockControls->getDeckSelector()->currentIndex() != deckIndex) {
                 QMessageBox::StandardButton reply = QMessageBox::question(
                     this,
-                    "Switch Deck",
-                    QString("This reading was saved using the deck:\n\n\"%1\"\n\n"
-                            "Your currently selected deck is:\n\n\"%2\"\n\n"
-                            "Switch to the saved deck before loading?")
-                        .arg(savedDeckName)
+                    "Cambiar mazo",
+                    QString("Esta lectura se guardó usando el mazo:\n\n\"%1\"\n\n"
+                            "El mazo actualmente seleccionado es:\n\n\"%2\"\n\n"
+                            "¿Cambiar al mazo guardado antes de cargar?")
+                        .arg(dockControls->getDeckSelector()->itemText(deckIndex))
                         .arg(dockControls->getDeckSelector()->currentText()),
                     QMessageBox::Yes | QMessageBox::No
                 );
@@ -1402,10 +1403,10 @@ void MainWindow::loadReading(const QString& filename) {
             // Saved deck not found
             QMessageBox::warning(
                 this,
-                "Deck Not Found",
-                QString("This reading was saved using the deck:\n\n\"%1\"\n\n"
-                        "This deck is not available in your current deck list.\n"
-                        "Cards will be displayed using your current deck.")
+                "Mazo no encontrado",
+                QString("Esta lectura se guardó usando el mazo:\n\n\"%1\"\n\n"
+                        "Este mazo no está disponible en tu lista actual de mazos.\n"
+                        "Las cartas se mostrarán usando tu mazo actual.")
                     .arg(savedDeckName)
             );
         }
@@ -1453,32 +1454,32 @@ void MainWindow::loadReading(const QString& filename) {
         questionInput->setText(json["query"].toString());
     }
 
-    QMessageBox::information(this, "Load Successful",
-                             "Reading loaded successfully from " + fileName);
+    QMessageBox::information(this, "Carga correcta",
+                             "Lectura cargada correctamente desde " + fileName);
 }
 
 void MainWindow::onShowInOtherDeck()
 {
     if (tarotScene->getCurrentCards().isEmpty()) {
-        QMessageBox::warning(this, "No Spread", "No spread is currently displayed.");
+        QMessageBox::warning(this, "Sin tirada", "No hay ninguna tirada mostrada actualmente.");
         return;
     }
 
     // Create non-modal dialog
     QDialog* dialog = new QDialog(this);
-    dialog->setWindowTitle("Show in Other Deck");
+    dialog->setWindowTitle("Mostrar en otro mazo");
     dialog->setMinimumSize(300, 120);
     dialog->setModal(false);
     dialog->setAttribute(Qt::WA_DeleteOnClose);
 
     QVBoxLayout* layout = new QVBoxLayout(dialog);
 
-    QLabel* label = new QLabel("Select a different deck from the dropdown, then click Show:");
+    QLabel* label = new QLabel("Selecciona otro mazo del menú desplegable y luego haz clic en Mostrar:");
     layout->addWidget(label);
 
     QHBoxLayout* buttonLayout = new QHBoxLayout();
-    QPushButton* showButton = new QPushButton("Show");
-    QPushButton* cancelButton = new QPushButton("Cancel");
+    QPushButton* showButton = new QPushButton("Mostrar");
+    QPushButton* cancelButton = new QPushButton("Cancelar");
     buttonLayout->addWidget(showButton);
     buttonLayout->addWidget(cancelButton);
     layout->addLayout(buttonLayout);
@@ -1510,7 +1511,7 @@ void MainWindow::setupShareButton()
     // Create the share button
     QPushButton *shareButton = new QPushButton(this);
     shareButton->setIcon(QIcon(":/resources/icons-white/share-2.svg"));
-    shareButton->setToolTip("Share this spread");
+    shareButton->setToolTip("Compartir esta tirada");
     shareButton->setFlat(true);
     shareButton->setFixedSize(32, 32);
 
@@ -1555,10 +1556,10 @@ void MainWindow::onShareClicked()
     watermarkPainter.setPen(QPen(QColor(255, 255, 255, 180), 2));
     watermarkPainter.setFont(QFont("Arial", 20, QFont::Bold));
     watermarkPainter.drawText(screenshot.rect(), Qt::AlignBottom | Qt::AlignRight,
-                              "  Created with TarotCaster  ");
+                              "  Creado con TarotCaster  ");
     watermarkPainter.end();
     // Build the text once
-    QString shareText = QString("My %1 reading with the %2 deck!\n")
+    QString shareText = QString("Mi lectura de %1 con el mazo %2!\n")
                         .arg(g_currentSpreadName)
                         .arg(g_currentDeckName);
 
@@ -1578,7 +1579,7 @@ void MainWindow::onShareClicked()
 void MainWindow::showAIConfigGuide()
 {
     QDialog dialog(this);
-    dialog.setWindowTitle("AI Interpretation Guide");
+    dialog.setWindowTitle("Guía de interpretación de IA");
     dialog.resize(600, 500);
 
     QVBoxLayout *layout = new QVBoxLayout(&dialog);
@@ -1586,105 +1587,105 @@ void MainWindow::showAIConfigGuide()
     QTextEdit *textEdit = new QTextEdit(&dialog);
     textEdit->setReadOnly(true);
     textEdit->setHtml(
-        "<h2>AI-Powered I-Ching Interpretations</h2>"
+        "<h2>Interpretaciones de tarot con IA</h2>"
 
-        "<p>The app can use AI models to provide rich, contextual interpretations of your divinations. "
-        "You can connect to various AI providers by configuring them in the Model Selector.</p>"
+        "<p>La app puede usar modelos de IA para ofrecer interpretaciones ricas y contextuales de tus lecturas. "
+        "Puedes conectar varios proveedores de IA configurandolos en el Selector de modelos.</p>"
 
-        "<h3>Getting Started:</h3>"
+        "<h3>Primeros pasos:</h3>"
         "<ol>"
-        "<li><b>Open AI Model Selector:</b> Tools → AI Model Selector</li>"
-        "<li><b>Add a new model:</b> Click 'Add' and fill in the details</li>"
-        "<li><b>Set as active:</b> Select the model and click 'Set Active'</li>"
-        "<li><b>Get interpretations:</b> Complete a hexagram and click 'Get AI Interpretation'</li>"
+        "<li><b>Abrir el selector de modelos de IA:</b> Ajustes → Configurar modelos de IA...</li>"
+        "<li><b>Agregar un modelo nuevo:</b> Haz clic en 'Añadir' y completa los datos</li>"
+        "<li><b>Establecer como activo:</b> Selecciona el modelo y haz clic en 'Establecer activo'</li>"
+        "<li><b>Obtener interpretaciones:</b> Completa una tirada y haz clic en 'Obtener lectura'</li>"
         "</ol>"
 
-        "<h3>Compatible Providers (OpenAI-compatible API format):</h3>"
+        "<h3>Proveedores compatibles (formato de API compatible con OpenAI):</h3>"
         "<table width='100%' border='1' cellpadding='5'>"
-        "<tr><th>Provider</th><th>Endpoint</th><th>Example Model</th><th>API Key</th></tr>"
+        "<tr><th>Proveedor</th><th>Endpoint</th><th>Modelo de ejemplo</th><th>Clave de API</th></tr>"
 
         "<tr><td><b>Groq</b></td>"
         "<td><code>https://api.groq.com/openai/v1/chat/completions</code></td>"
         "<td><code>openai/gpt-oss-120b</code></td>"
-        "<td>gsk_... (free tier)</td></tr>"
+        "<td>Clave de API (plan gratuito)</td></tr>"
 
         "<tr><td><b>Mistral</b></td>"
         "<td><code>https://api.mistral.ai/v1/chat/completions</code></td>"
         "<td><code>mistral-medium</code></td>"
-        "<td>Free trial</td></tr>"
+        "<td>Prueba gratuita</td></tr>"
 
 
         "<tr><td><b>Gemini</b></td>"
         "<td><code>https://generativelanguage.googleapis.com/v1beta/openai/chat/completions</code></td>"
         "<td><code>gemini-3.5-flash</code></td>"
-        "<td>Free trial</td></tr>"
+        "<td>Prueba gratuita</td></tr>"
 
 
         "<tr><td><b>OpenAI</b></td>"
         "<td><code>https://api.openai.com/v1/chat/completions</code></td>"
         "<td><code>gpt-4</code> or <code>gpt-3.5-turbo</code></td>"
-        "<td>Paid access</td></tr>"
+        "<td>Acceso de pago</td></tr>"
 
         "<tr><td><b>Ollama (local)</b></td>"
         "<td><code>http://localhost:11434/v1/chat/completions</code></td>"
         "<td><code>llama3</code> or <code>mistral</code></td>"
-        "<td><i>None</i></td></tr>"
+        "<td><i>Ninguna</i></td></tr>"
 
         "<tr><td><b>Together AI</b></td>"
         "<td><code>https://api.together.xyz/v1/chat/completions</code></td>"
         "<td><code>mistralai/Mixtral-8x7B-Instruct</code></td>"
-        "<td>Required</td></tr>"
+        "<td>Obligatoria</td></tr>"
 
         "<tr><td><b>DeepSeek</b></td>"
         "<td><code>https://api.deepseek.com/v1/chat/completions</code></td>"
         "<td><code>deepseek-chat</code></td>"
-        "<td>Required</td></tr>"
+        "<td>Obligatoria</td></tr>"
         "</table>"
 
-        "<h3>Configuration Tips:</h3>"
+        "<h3>Consejos de configuración:</h3>"
         "<ul>"
-        "<li><b>Friendly Name:</b> Any name to identify this config (e.g., 'My Groq Llama')</li>"
-        "<li><b>Provider:</b> Just for reference (e.g., 'Groq', 'OpenAI')</li>"
-        "<li><b>Endpoint URL:</b> The full API URL from the table above</li>"
-        "<li><b>API Key:</b> Get from provider's website (except Ollama)</li>"
-        "<li><b>Model Name:</b> The specific model identifier from the provider</li>"
-        "<li><b>Temperature:</b> Keep at 0.7 for balanced interpretations</li>"
-        "<li><b>Max Tokens:</b> 4096 is usually sufficient</li>"
+        "<li><b>Nombre descriptivo:</b> Cualquier nombre para identificar esta configuración (por ejemplo, 'Mi Groq Llama')</li>"
+        "<li><b>Proveedor:</b> Solo como referencia (por ejemplo, 'Groq', 'OpenAI')</li>"
+        "<li><b>URL del endpoint:</b> La URL completa de la API de la tabla anterior</li>"
+        "<li><b>Clave de API:</b> Obténla del sitio del proveedor (excepto Ollama)</li>"
+        "<li><b>Nombre del modelo:</b> El identificador del modelo que proporciona el proveedor</li>"
+        "<li><b>Temperatura:</b> Mantén 0.7 para interpretaciones equilibradas</li>"
+        "<li><b>Tokens máximos:</b> 4096 suele ser suficiente</li>"
         "</ul>"
 
-        "<h3>Finding Model Names and Endpoints:</h3>"
-        "<p>If you're unsure about which model to use or need the exact endpoint URL:</p>"
+        "<h3>Cómo encontrar nombres de modelos y endpoints:</h3>"
+        "<p>Si no estás seguro de qué modelo usar o necesitas la URL exacta del endpoint:</p>"
         "<ul>"
-        "<li><b>Ask AI assistants</b> like ChatGPT, Claude: "
-        "\"What's the API endpoint and available models for [Provider]?\"</li>"
-        "<li><b>Check provider documentation</b> - most have clear API reference pages</li>"
-        "<li><b>Search online:</b> '[Provider] API documentation'</li>"
+        "<li><b>Consulta a asistentes de IA</b> como ChatGPT, Claude: "
+        "\"¿Cuál es el endpoint de API y qué modelos están disponibles para [Provider]?\"</li>"
+        "<li><b>Consulta la documentación del proveedor</b> - la mayoría tiene páginas claras de referencia de API</li>"
+        "<li><b>Busca en línea:</b> 'documentación de API de [Provider]'</li>"
         "</ul>"
 
-        "<h3>Recommended Settings by Provider:</h3>"
+        "<h3>Configuración recomendada por proveedor:</h3>"
         "<ul>"
-        "<li><b>Groq:</b> <code>openai/gpt-oss-120b</code> for best quality</li>"
-        "<li><b>Mistral:</b> <code>mistral-medium</code> works well</li>"
-        "<li><b>Gemini(Google):</b> <code>gemini-3.5-flash</code> works well</li>"
+        "<li><b>Groq:</b> <code>openai/gpt-oss-120b</code> para la mejor calidad</li>"
+        "<li><b>Mistral:</b> <code>mistral-medium</code> funciona bien</li>"
+        "<li><b>Gemini(Google):</b> <code>gemini-3.5-flash</code> funciona bien</li>"
 
-        "<li><b>OpenAI:</b> <code>gpt-4</code> best results, <code>gpt-3.5-turbo</code> faster/cheaper</li>"
-        "<li><b>Ollama:</b> Install Ollama first, then pull <code>llama3</code> or <code>mistral</code></li>"
+        "<li><b>OpenAI:</b> <code>gpt-4</code> para mejores resultados, <code>gpt-3.5-turbo</code> para más velocidad/ahorro</li>"
+        "<li><b>Ollama:</b> Instala Ollama primero y luego descarga <code>llama3</code> o <code>mistral</code></li>"
         "</ul>"
 
-        "<h3 style='color: #ff6b6b;'>Important Notes:</h3>"
+        "<h3 style='color: #ff6b6b;'>Notas importantes:</h3>"
         "<ul>"
-        "<li><b>API keys are stored locally</b> in your system's secure settings</li>"
-        "<li><b>Not compatible:</b> Claude (Anthropic) - different API formats</li>"
-        "<li><b>Restart app</b> after configuring your first model</li>"
-        "<li><b>Hexagram data and question</b> are sent to the configured AI service</li>"
+        "<li><b>Las claves de API se guardan localmente</b> en la configuración segura de tu sistema</li>"
+        "<li><b>No compatible:</b> Claude (Anthropic) - formatos de API diferentes</li>"
+        "<li><b>Reinicia la app</b> después de configurar tu primer modelo</li>"
+        "<li><b>Los datos de la tirada y la pregunta</b> se envían al servicio de IA configurado</li>"
         "</ul>"
     );
 
     layout->addWidget(textEdit);
 
     QHBoxLayout *buttonLayout = new QHBoxLayout();
-    QPushButton *openConfigButton = new QPushButton("Open Model Selector", &dialog);
-    QPushButton *closeButton = new QPushButton("Close", &dialog);
+    QPushButton *openConfigButton = new QPushButton("Abrir selector de modelos", &dialog);
+    QPushButton *closeButton = new QPushButton("Cerrar", &dialog);
 
     buttonLayout->addStretch();
     buttonLayout->addWidget(openConfigButton);

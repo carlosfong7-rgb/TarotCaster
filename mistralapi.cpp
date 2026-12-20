@@ -27,10 +27,10 @@ void MistralAPI::generateReading(const QString& prompt)
         loadActiveModel();
         if (!activeModelLoaded) {
             QMessageBox msgBox;
-            msgBox.setWindowTitle("AI Model Not Configured");
-            msgBox.setText("No active AI model or API key found.");
-            msgBox.setInformativeText("Please configure an AI model in Settings → Configure AI Models.\n\n"
-                                      "Compatible providers: Mistral, OpenAI, Groq, Ollama (local), and any OpenAI-compatible API.");
+            msgBox.setWindowTitle("Modelo de IA no configurado");
+            msgBox.setText("No se encontró un modelo de IA activo ni una clave de API.");
+            msgBox.setInformativeText("Configura un modelo de IA en Ajustes → Configurar modelos de IA.\\n\\n"
+                                      "Proveedores compatibles: Mistral, OpenAI, Groq, Ollama (local) y cualquier API compatible con OpenAI.");
             msgBox.setIcon(QMessageBox::Information);
             msgBox.addButton(QMessageBox::Ok);
             msgBox.exec();
@@ -76,7 +76,7 @@ void MistralAPI::handleNetworkReply(QNetworkReply* reply)
             }
         }
 
-        emit errorOccurred("Invalid response format from AI");
+        emit errorOccurred("Formato de respuesta no válido desde la IA");
     } else {
         QString errorString = reply->errorString();
         QByteArray responseData = reply->readAll();
@@ -94,7 +94,7 @@ void MistralAPI::handleNetworkReply(QNetworkReply* reply)
             }
         }
 
-        emit errorOccurred("Network error: " + detailedError);
+        emit errorOccurred("Error de red: " + detailedError);
     }
 
     reply->deleteLater();
@@ -107,15 +107,17 @@ QJsonDocument MistralAPI::createRequestJson(const QString& prompt)
     QJsonObject systemMessage;
     systemMessage["role"] = "system";
     if(query.isEmpty()) {
-        systemMessage["content"] = "You are a skilled tarot reader with deep knowledge of tarot symbolism and interpretation. "
-                                   "Provide insightful, thoughtful readings that connect the cards to the querent's situation. "
-                                   "Be mystical but practical, offering both spiritual insights and actionable advice.";
+        systemMessage["content"] = "Eres un lector de tarot hábil, con profundo conocimiento del simbolismo del tarot y de su interpretación. "
+                                   "Ofrece lecturas perspicaces y reflexivas que relacionen las cartas con la situación de la persona consultante. "
+                                   "Sé místico pero práctico, ofreciendo tanto ideas espirituales como consejos accionables. "
+                                   "Responde siempre en español de México.";
     }else {
-        systemMessage["content"] = QString("You are a skilled tarot reader with deep knowledge of tarot symbolism and interpretation. "
-                                           "Focus primarily and directly on the querent's specific question:\n"
-                                           "**Question:** '%1'\n"
-                                           "Provide a reading that directly addresses their concerns and offers practical insights. "
-                                           "Structure your response to answer their question clearly while interpreting the cards in that context.").arg(query);
+        systemMessage["content"] = QString("Eres un lector de tarot hábil, con profundo conocimiento del simbolismo del tarot y de su interpretación. "
+                                           "Enfócate principalmente y directamente en la pregunta específica de la persona consultante:\n"
+                                           "**Pregunta:** '%1'\n"
+                                           "Ofrece una lectura que aborde directamente sus inquietudes y proporcione ideas prácticas. "
+                                           "Estructura tu respuesta para responder claramente a su pregunta mientras interpretas las cartas en ese contexto. "
+                                           "Responde siempre en español de México.").arg(query);
     }
     QJsonObject userMessage;
     userMessage["role"] = "user";
@@ -152,7 +154,7 @@ bool MistralAPI::loadActiveModel()
     // Get the active model name
     QString activeModelName = settings.value("ActiveModel").toString();
     if (activeModelName.isEmpty()) {
-        m_lastError = "No active model selected";
+        m_lastError = "No se seleccionó ningún modelo activo";
         return false;
     }
 

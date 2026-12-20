@@ -21,7 +21,7 @@ SocialShareDialog::SocialShareDialog(const QString &defaultText,
     connect(m_shareManager, &SocialShare::shareCompleted,
             this, &SocialShareDialog::onShareComplete);
     
-    setWindowTitle(QString("Share %1 Reading").arg(QCoreApplication::applicationName()));
+    setWindowTitle(QString("Compartir lectura de %1").arg(QCoreApplication::applicationName()));
     setMinimumSize(500, 450);
     setModal(true);
 }
@@ -31,7 +31,7 @@ void SocialShareDialog::setupUI()
     QVBoxLayout *mainLayout = new QVBoxLayout(this);
     
     // Instructions
-    QLabel *instructionLabel = new QLabel("Share your reading with the community:");
+    QLabel *instructionLabel = new QLabel("Comparte tu lectura con la comunidad:");
     instructionLabel->setStyleSheet("font-weight: bold; margin-bottom: 10px;");
     mainLayout->addWidget(instructionLabel);
     
@@ -54,12 +54,12 @@ void SocialShareDialog::setupUI()
     // Row 1
     gridLayout->addWidget(createPlatformButton(SocialShare::Telegram, ":/resources/icons/telegram.svg", "Telegram"), 1, 1);
     gridLayout->addWidget(createPlatformButton(SocialShare::Instagram, ":/resources/icons/instagram.svg", "Instagram"), 1, 0);
-    gridLayout->addWidget(createPlatformButton(SocialShare::Email, ":/resources/icons/send.svg", "Email"), 1, 2);
+    gridLayout->addWidget(createPlatformButton(SocialShare::Email, ":/resources/icons/send.svg", "Correo"), 1, 2);
 
     // Row 2
-    gridLayout->addWidget(createPlatformButton(SocialShare::CopyToClipboard, ":/resources/icons/copy.svg", "Copy"), 2, 1);
-    gridLayout->addWidget(createPlatformButton(SocialShare::SaveToFile, ":/resources/icons/save.svg", "Save Image"), 2, 2);
-    gridLayout->addWidget(createPlatformButton(SocialShare::OpenFolder, ":/resources/icons/folder.svg", "Open Folder"), 2, 0);
+    gridLayout->addWidget(createPlatformButton(SocialShare::CopyToClipboard, ":/resources/icons/copy.svg", "Copiar"), 2, 1);
+    gridLayout->addWidget(createPlatformButton(SocialShare::SaveToFile, ":/resources/icons/save.svg", "Guardar imagen"), 2, 2);
+    gridLayout->addWidget(createPlatformButton(SocialShare::OpenFolder, ":/resources/icons/folder.svg", "Abrir carpeta"), 2, 0);
 
     // Row 3
     gridLayout->addWidget(createPlatformButton(SocialShare::WhatsApp, ":/resources/icons/whatsapp.svg", "WhatsApp"), 3, 0);
@@ -80,7 +80,7 @@ void SocialShareDialog::setupUI()
     mainLayout->addWidget(line);
     
     // Text editor for custom message
-    QLabel *textLabel = new QLabel("Your message:");
+    QLabel *textLabel = new QLabel("Tu mensaje:");
     mainLayout->addWidget(textLabel);
     
     m_textEdit = new QTextEdit();
@@ -89,14 +89,14 @@ void SocialShareDialog::setupUI()
     mainLayout->addWidget(m_textEdit);
     
     // Include screenshot checkbox
-    m_includeImageCheck = new QCheckBox("Include screenshot of the spread");
+    m_includeImageCheck = new QCheckBox("Incluir captura de pantalla de la tirada");
     m_includeImageCheck->setChecked(true);
     m_includeImageCheck->setVisible(false);
     mainLayout->addWidget(m_includeImageCheck);
     
     // Preview area (optional - shows small thumbnail)
     if (!m_previewImage.isNull()) {
-        QLabel *previewTitle = new QLabel("Preview:");
+        QLabel *previewTitle = new QLabel("Vista previa:");
         mainLayout->addWidget(previewTitle);
         
         m_previewLabel = new QLabel();
@@ -171,9 +171,9 @@ void SocialShareDialog::onShareComplete(SocialShare::Platform platform, bool suc
         
         // Close only for non-copy/save actions that are "done"
         if (platform == SocialShare::CopyToClipboard) {
-            QMessageBox::information(this, "Copied",
-                "✓ Screenshot and caption copied to clipboard!\n\n"
-                "You can now paste (Ctrl+V) anywhere.");
+            QMessageBox::information(this, "Copiado",
+                "✓ Captura de pantalla y descripción copiadas al portapapeles!\n\n"
+                "Ahora puedes pegar (Ctrl+V) en cualquier lugar.");
         }
         if (platform != SocialShare::CopyToClipboard && 
             platform != SocialShare::SaveToFile &&
@@ -181,8 +181,8 @@ void SocialShareDialog::onShareComplete(SocialShare::Platform platform, bool suc
             accept();
         }
     } else {
-        QMessageBox::warning(this, "Share Failed", 
-                             QString("Could not share to %1\n%2")
+        QMessageBox::warning(this, "No se pudo compartir",
+                             QString("No se pudo compartir en %1\n%2")
                              .arg(m_shareManager->platformDisplayName(platform))
                              .arg(message));
     }

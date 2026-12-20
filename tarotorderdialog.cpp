@@ -35,11 +35,11 @@ TarotOrderDialog::TarotOrderDialog(const QString& deckPath, QWidget* parent)
 
     // Navigation Buttons
     QHBoxLayout* navLayout = new QHBoxLayout();
-    m_prevBtn = new QPushButton("← Previous", this);
-    m_assignBtn = new QPushButton("Assign Card", this);
-    m_unassignBtn = new QPushButton("Undo", this);  // New button
+    m_prevBtn = new QPushButton("← Anterior", this);
+    m_assignBtn = new QPushButton("Asignar carta", this);
+    m_unassignBtn = new QPushButton("Deshacer", this);  // New button
 
-    m_nextBtn = new QPushButton("Next →", this);
+    m_nextBtn = new QPushButton("Siguiente →", this);
     navLayout->addWidget(m_prevBtn);
     navLayout->addWidget(m_assignBtn);
     navLayout->addWidget(m_unassignBtn);  // Added to layout
@@ -49,8 +49,8 @@ TarotOrderDialog::TarotOrderDialog(const QString& deckPath, QWidget* parent)
 
     // Action Buttons
     QHBoxLayout* actionLayout = new QHBoxLayout();
-    m_confirmBtn = new QPushButton("Confirm All", this);
-    m_cancelBtn = new QPushButton("Cancel", this);
+    m_confirmBtn = new QPushButton("Confirmar todo", this);
+    m_cancelBtn = new QPushButton("Cancelar", this);
     actionLayout->addWidget(m_confirmBtn);
     actionLayout->addWidget(m_cancelBtn);
     mainLayout->addLayout(actionLayout);
@@ -92,7 +92,7 @@ void TarotOrderDialog::updateUI() {
 
     // Update status
     m_progressLabel->setText(
-        QString("Card %1/%2 | Assigned: %3")
+        QString("Carta %1/%2 | Asignadas: %3")
             .arg(m_currentIndex + 1)
             .arg(m_cardFiles.size())
             .arg(m_assignments.size()));
@@ -125,7 +125,7 @@ void TarotOrderDialog::updateUI() {
     m_assignBtn->setEnabled(true);
 
     m_progressLabel->setText(
-        QString("Card %1/%2 | Assigned: %3")
+        QString("Carta %1/%2 | Asignadas: %3")
             .arg(m_currentIndex + 1)
             .arg(m_cardFiles.size())
             .arg(m_assignments.size())
@@ -147,9 +147,9 @@ void TarotOrderDialog::assignTemporarily()
     // Immediate feedback if card already assigned
     for (const auto& [position, cardId] : m_assignments.asKeyValueRange()) {
         if (cardId == selectedId && position != m_currentIndex) {
-            QMessageBox::warning(this, "Duplicate Card",
-                                 QString("\"%1\" is already assigned to position %2\n"
-                                         "Each card must be unique in the deck.")
+            QMessageBox::warning(this, "Carta duplicada",
+                                 QString("\"%1\" ya está asignada a la posición %2\n"
+                                         "Cada carta debe ser única en el mazo.")
                                      .arg(m_nameCombo->currentText())
                                      .arg(position + 1));
             return;
@@ -177,22 +177,22 @@ void TarotOrderDialog::movePrev() {
 void TarotOrderDialog::confirmAll()
 {
     if (!findBackCardInDeck()) {
-        QMessageBox::critical(this, "Missing Back Card",
-                              "Your deck directory does not contain a back card image!\n\n"
-                              "The back card must be named one of the following:\n"
+        QMessageBox::critical(this, "Falta la carta posterior",
+                              "El directorio de tu mazo no contiene una imagen de carta posterior!\n\n"
+                              "La carta posterior debe tener uno de estos nombres:\n"
                               "• back.png\n"
                               "• back.jpg\n"
                               "• Back.png\n"
                               "• Back.jpg\n\n"
-                              "Please add the back card to the deck folder and try again.\n"
-                              "The deck cannot be properly imported without a back card.");
+                              "Agrega la carta posterior a la carpeta del mazo e inténtalo de nuevo.\n"
+                              "El mazo no se puede importar correctamente sin una carta posterior.");
         return;
     }
 
     // First check for 78 cards
     if (m_assignments.size() != 78) {
-        QMessageBox::warning(this, "Incomplete",
-                             "Please assign all 78 cards before confirming.");
+        QMessageBox::warning(this, "Incompleto",
+                             "Asigna las 78 cartas antes de confirmar.");
         return;
     }
 
@@ -200,17 +200,17 @@ void TarotOrderDialog::confirmAll()
     QSet<QString> uniqueCards;
     for (const QString& cardId : m_assignments) {
         if (uniqueCards.contains(cardId)) {
-            QMessageBox::critical(this, "Duplicates Found",
-                                  "Some cards are assigned to multiple positions!\n"
-                                  "Please fix duplicates before saving.");
+            QMessageBox::critical(this, "Duplicados encontrados",
+                                  "Algunas cartas están asignadas a varias posiciones!\n"
+                                  "Corrige los duplicados antes de guardar.");
             return;
         }
         uniqueCards.insert(cardId);
     }
 
     // Final confirmation
-    if (QMessageBox::question(this, "Confirm",
-                              "Save all 78 card assignments?",
+    if (QMessageBox::question(this, "Confirmar",
+                              "¿Guardar todas las asignaciones de las 78 cartas?",
                               QMessageBox::Yes|QMessageBox::No) == QMessageBox::Yes)
     {
         finalizeRenaming();
