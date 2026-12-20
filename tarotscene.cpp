@@ -1162,13 +1162,13 @@ void TarotScene::showExtraCardPopup(int cardNumber, bool reversed) {
     buttonLayout->addWidget(cardSelector, 0, Qt::AlignCenter);
     // Edit Title button
     QPushButton* editTitleButton = new QPushButton("*");
-    editTitleButton->setToolTip("Edit Title");
+    editTitleButton->setToolTip("Editar título");
     editTitleButton->setObjectName("editButton");
     //editTitleButton->setMaximumHeight(16);
     buttonLayout->addWidget(editTitleButton);
 
     // Close button
-    QPushButton* closeButton = new QPushButton("Close");
+    QPushButton* closeButton = new QPushButton("Cerrar");
     //closeButton->setMaximumHeight(16);
     closeButton->setObjectName("closeButton");
     buttonLayout->addWidget(closeButton);
@@ -1208,8 +1208,8 @@ void TarotScene::showExtraCardPopup(int cardNumber, bool reversed) {
 
     connect(editTitleButton, &QPushButton::clicked, [popup]() {
         bool ok;
-        QString newTitle = QInputDialog::getText(popup, "Edit Title",
-            "Enter custom title:", QLineEdit::Normal, popup->windowTitle(), &ok);
+        QString newTitle = QInputDialog::getText(popup, "Editar título",
+            "Escribe el título personalizado:", QLineEdit::Normal, popup->windowTitle(), &ok);
         if (ok && !newTitle.isEmpty()) {
             popup->setWindowTitle(newTitle);
         }

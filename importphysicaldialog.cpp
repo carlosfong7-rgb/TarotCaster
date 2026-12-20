@@ -171,54 +171,54 @@ void ImportPhysicalDialog::loadSpreadPositions()
     // Default spreads and their positions
     if (!isCustom) {
         if (spreadName == "Una carta") {
-            m_positionNames = {"The Card"};
+            m_positionNames = {"La carta"};
             m_spreadType = 1; // SingleCard
         }
         else if (spreadName == "Tres cartas") {
-            m_positionNames = {"Past", "Present", "Future"};
+            m_positionNames = {"Pasado", "Presente", "Futuro"};
             m_spreadType = 2; // ThreeCard
         }
         else if (spreadName == "Cruz celta") {
             m_positionNames = {
-                "Present (center of the cross)",
-                "Challenge (crossing the present)",
-                "Foundation (below)",
-                "Past (left)",
-                "Crown (above)",
-                "Future (right)",
-                "Self (bottom of staff)",
-                "Environment (second from bottom)",
-                "Hopes/Fears (third from bottom)",
-                "Outcome (top of staff)"
+                "Presente (centro de la cruz)",
+                "Desafío (cruza el presente)",
+                "Base (debajo)",
+                "Pasado (izquierda)",
+                "Corona (arriba)",
+                "Futuro (derecha)",
+                "Tú mismo (parte inferior del bastón)",
+                "Entorno (segundo desde abajo)",
+                "Esperanzas/Miedos (tercero desde abajo)",
+                "Resultado (parte superior del bastón)"
             };
             m_spreadType = 4; // CelticCross
         }
         else if (spreadName == "Herradura") {
             m_positionNames = {
-                "Past",
-                "Present",
-                "Hidden Influences",
-                "Obstacles",
-                "External Influences",
-                "Advice",
-                "Outcome"
+                "Pasado",
+                "Presente",
+                "Influencias ocultas",
+                "Obstáculos",
+                "Influencias externas",
+                "Consejo",
+                "Resultado"
             };
             m_spreadType = 3; // Horseshoe
         }
         else if (spreadName == "Rueda zodiacal") {
             m_positionNames = {
-                "Aries (1st House): Self, identity, appearance, beginnings",
-                "Taurus (2nd House): Possessions, values, resources, self-worth",
-                "Gemini (3rd House): Communication, siblings, local travel, learning",
-                "Cancer (4th House): Home, family, roots, emotional foundation",
-                "Leo (5th House): Creativity, romance, children, pleasure",
-                "Virgo (6th House): Health, daily routine, service, work",
-                "Libra (7th House): Partnerships, marriage, open enemies, contracts",
-                "Scorpio (8th House): Transformation, shared resources, intimacy, death/rebirth",
-                "Sagittarius (9th House): Higher education, philosophy, travel, expansion",
-                "Capricorn (10th House): Career, public image, authority, achievement",
-                "Aquarius (11th House): Friends, groups, hopes, humanitarian pursuits",
-                "Pisces (12th House): Unconscious, secrets, spirituality, self-undoing"
+                "Aries (casa 1): yo, identidad, apariencia, comienzos",
+                "Tauro (casa 2): posesiones, valores, recursos, autoestima",
+                "Géminis (casa 3): comunicación, hermanos, viajes locales, aprendizaje",
+                "Cáncer (casa 4): hogar, familia, raíces, base emocional",
+                "Leo (casa 5): creatividad, romance, hijos, placer",
+                "Virgo (casa 6): salud, rutina diaria, servicio, trabajo",
+                "Libra (casa 7): asociaciones, matrimonio, enemigos abiertos, contratos",
+                "Escorpio (casa 8): transformación, recursos compartidos, intimidad, muerte/renacimiento",
+                "Sagitario (casa 9): educación superior, filosofía, viajes, expansión",
+                "Capricornio (casa 10): carrera, imagen pública, autoridad, logro",
+                "Acuario (casa 11): amigos, grupos, esperanzas, causas humanitarias",
+                "Piscis (casa 12): inconsciente, secretos, espiritualidad, autosabotaje"
             };
             m_spreadType = 5; // ZodiacSpread
         }

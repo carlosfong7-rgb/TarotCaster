@@ -87,7 +87,7 @@ void JournalDialog::setupUI()
 
     m_notesEdit = new QTextEdit(this);
     m_notesEdit->setMaximumHeight(100);
-    m_notesEdit->setPlaceholderText("Escribí aquí las notas de tu diario...");
+    m_notesEdit->setPlaceholderText("Escribe aquí las notas de tu diario...");
     m_notesEdit->setStyleSheet("QTextEdit { background-color: #111; color: #ccc; border: 1px solid #333; border-radius: 4px; padding: 8px; }");
     entriesLayout->addWidget(m_notesEdit);
 

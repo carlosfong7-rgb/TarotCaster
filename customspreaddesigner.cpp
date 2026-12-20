@@ -365,13 +365,13 @@ void CustomSpreadDesigner::clearPositionFields()
 bool CustomSpreadDesigner::validateCurrentPosition()
 {
     if (m_positionNameEdit->text().isEmpty()) {
-        QMessageBox::warning(this, "Error de validación", "Ingresá un nombre para esta posición.");
+        QMessageBox::warning(this, "Error de validación", "Ingresa un nombre para esta posición.");
         m_positionNameEdit->setFocus();
         return false;
     }
 
     if (m_positionSignificanceEdit->toPlainText().isEmpty()) {
-        QMessageBox::warning(this, "Error de validación", "Ingresá la significancia de esta posición.");
+        QMessageBox::warning(this, "Error de validación", "Ingresa la significancia de esta posición.");
         m_positionSignificanceEdit->setFocus();
         return false;
     }
@@ -382,13 +382,13 @@ bool CustomSpreadDesigner::validateCurrentPosition()
 bool CustomSpreadDesigner::validateSpread()
 {
     if (m_spreadNameEdit->text().isEmpty()) {
-        QMessageBox::warning(this, "Error de validación", "Ingresá un nombre para la tirada.");
+        QMessageBox::warning(this, "Error de validación", "Ingresa un nombre para la tirada.");
         m_spreadNameEdit->setFocus();
         return false;
     }
 
     if (m_spreadDescriptionEdit->toPlainText().isEmpty()) {
-        QMessageBox::warning(this, "Error de validación", "Ingresá una descripción para la tirada.");
+        QMessageBox::warning(this, "Error de validación", "Ingresa una descripción para la tirada.");
         m_spreadDescriptionEdit->setFocus();
         return false;
     }

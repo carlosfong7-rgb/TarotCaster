@@ -95,23 +95,23 @@ QHash<SocialShare::Platform, QString> SocialShare::platformNames() const
         {WhatsApp, "WhatsApp"},
         {Instagram, "Instagram"},
         {Telegram, "Telegram"},
-        {Email, "Email"},
-        {CopyToClipboard, "Copy to Clipboard"},
-        {SaveToFile, "Save as Image"},
-        {OpenFolder, "Open Screenshots Folder"}
+        {Email, "Correo"},
+        {CopyToClipboard, "Copiar al portapapeles"},
+        {SaveToFile, "Guardar como imagen"},
+        {OpenFolder, "Abrir carpeta de capturas de pantalla"}
     };
 }
 
 QString SocialShare::platformDisplayName(Platform platform) const
 {
-    return platformNames().value(platform, "Unknown");
+    return platformNames().value(platform, "Desconocido");
 }
 
 QString SocialShare::generateShareText(const QString &text) const
 {
     QString baseText;
     if (text.isEmpty()) {
-        baseText = QString("Check out my %1 reading").arg(m_appName);
+        baseText = QString("Mira mi lectura de %1").arg(m_appName);
     } else {
         baseText = text;
     }
@@ -148,11 +148,11 @@ QString SocialShare::saveTempImage(const QPixmap &image) const
 void SocialShare::shareToTwitter(const QString &text, const QPixmap &image)
 {
     //Q_UNUSED(image);
-    QMessageBox::information(nullptr, "Share to X",
-        "✓ Screenshot copied to clipboard\n\n"
-        "X will now open.\n"
-        "1. Create a new post\n"
-        "2. Press Ctrl+V to paste the screenshot\n");
+    QMessageBox::information(nullptr, "Compartir en X",
+        "✓ Captura de pantalla copiada al portapapeles\n\n"
+        "X se abrirá ahora.\n"
+        "1. Crea una publicación nueva\n"
+        "2. Presiona Ctrl+V para pegar la captura de pantalla\n");
     QString shareText = generateShareText(text);
     QUrl url("https://twitter.com/intent/tweet");
     QUrlQuery query;
@@ -160,16 +160,16 @@ void SocialShare::shareToTwitter(const QString &text, const QPixmap &image)
     url.setQuery(query);
     
     bool success = QDesktopServices::openUrl(url);
-    emit shareCompleted(Twitter, success, success ? "Opened Twitter" : "Failed to open Twitter");
+    emit shareCompleted(Twitter, success, success ? "Twitter abierto" : "No se pudo abrir Twitter");
 }
 
 void SocialShare::shareToFacebook(const QString &text)
 {
-    QMessageBox::information(nullptr, "Share to Facebook",
-        "✓ Screenshot copied to clipboard\n\n"
-        "Facebook will now open.\n"
-        "1. Create a new post\n"
-        "2. Press Ctrl+V to paste the screenshot\n");
+    QMessageBox::information(nullptr, "Compartir en Facebook",
+        "✓ Captura de pantalla copiada al portapapeles\n\n"
+        "Facebook se abrirá ahora.\n"
+        "1. Crea una publicación nueva\n"
+        "2. Presiona Ctrl+V para pegar la captura de pantalla\n");
     QString shareText = generateShareText(text);
     QUrl url("https://www.facebook.com/sharer/sharer.php");
     QUrlQuery query;
@@ -178,17 +178,17 @@ void SocialShare::shareToFacebook(const QString &text)
     //url.setQuery(query);
     
     bool success = QDesktopServices::openUrl(url);
-    emit shareCompleted(Facebook, success, success ? "Opened Facebook" : "Failed to open Facebook");
+    emit shareCompleted(Facebook, success, success ? "Facebook abierto" : "No se pudo abrir Facebook");
 }
 
 void SocialShare::shareToReddit(const QString &text, const QPixmap &image)
 {
     Q_UNUSED(image);
-    QMessageBox::information(nullptr, "Share to Reddit",
-        "✓ Screenshot copied to clipboard\n\n"
-        "Reddit will now open.\n"
-        "1. Create a new post\n"
-        "2. Press Ctrl+V to paste the screenshot\n");
+    QMessageBox::information(nullptr, "Compartir en Reddit",
+        "✓ Captura de pantalla copiada al portapapeles\n\n"
+        "Reddit se abrirá ahora.\n"
+        "1. Crea una publicación nueva\n"
+        "2. Presiona Ctrl+V para pegar la captura de pantalla\n");
     QString shareText = generateShareText(text);
     QUrl url("https://www.reddit.com/submit");
     QUrlQuery query;
@@ -196,16 +196,16 @@ void SocialShare::shareToReddit(const QString &text, const QPixmap &image)
     url.setQuery(query);
     
     bool success = QDesktopServices::openUrl(url);
-    emit shareCompleted(Reddit, success, success ? "Opened Reddit" : "Failed to open Reddit");
+    emit shareCompleted(Reddit, success, success ? "Reddit abierto" : "No se pudo abrir Reddit");
 }
 
 void SocialShare::shareToWhatsApp(const QString &text, const QPixmap &image)
 {
-    QMessageBox::information(nullptr, "Share to WhatsApp",
-        "✓ Screenshot copied to clipboard\n\n"
-        "WhatsApp will now open.\n"
-        "1. Create a new post\n"
-        "2. Press Ctrl+V to paste the screenshot\n");
+    QMessageBox::information(nullptr, "Compartir en WhatsApp",
+        "✓ Captura de pantalla copiada al portapapeles\n\n"
+        "WhatsApp se abrirá ahora.\n"
+        "1. Crea una publicación nueva\n"
+        "2. Presiona Ctrl+V para pegar la captura de pantalla\n");
     QString shareText = generateShareText(text);
     QUrl url("https://wa.me/");
     QUrlQuery query;
@@ -213,16 +213,16 @@ void SocialShare::shareToWhatsApp(const QString &text, const QPixmap &image)
     url.setQuery(query);
 
     bool success = QDesktopServices::openUrl(url);
-    emit shareCompleted(WhatsApp, success, success ? "Opened WhatsApp" : "Failed to open WhatsApp");
+    emit shareCompleted(WhatsApp, success, success ? "WhatsApp abierto" : "No se pudo abrir WhatsApp");
 }
 
 void SocialShare::shareToTelegram(const QString &text, const QPixmap &image)
 {
-    QMessageBox::information(nullptr, "Share to Telegram",
-        "✓ Screenshot copied to clipboard\n\n"
-        "Telegram will now open.\n"
-        "1. Create a new post\n"
-        "2. Press Ctrl+V to paste the screenshot\n");
+    QMessageBox::information(nullptr, "Compartir en Telegram",
+        "✓ Captura de pantalla copiada al portapapeles\n\n"
+        "Telegram se abrirá ahora.\n"
+        "1. Crea una publicación nueva\n"
+        "2. Presiona Ctrl+V para pegar la captura de pantalla\n");
     QString shareText = generateShareText(text);
     QUrl url("https://t.me/share/url");
     QUrlQuery query;
@@ -230,7 +230,7 @@ void SocialShare::shareToTelegram(const QString &text, const QPixmap &image)
     url.setQuery(query);
     
     bool success = QDesktopServices::openUrl(url);
-    emit shareCompleted(Telegram, success, success ? "Opened Telegram" : "Failed to open Telegram");
+    emit shareCompleted(Telegram, success, success ? "Telegram abierto" : "No se pudo abrir Telegram");
 }
 
 void SocialShare::shareViaEmail(const QString &text, const QPixmap &image)
@@ -238,29 +238,29 @@ void SocialShare::shareViaEmail(const QString &text, const QPixmap &image)
     QString shareText = generateShareText(text);
     QUrl url("mailto:");
     QUrlQuery query;
-    query.addQueryItem("subject", QString("%1 Reading").arg(m_appName));
+    query.addQueryItem("subject", QString("Lectura de %1").arg(m_appName));
     query.addQueryItem("body", shareText);
     url.setQuery(query);
     
     bool success = QDesktopServices::openUrl(url);
-    emit shareCompleted(Email, success, success ? "Opened Email" : "Failed to open email client");
+    emit shareCompleted(Email, success, success ? "Correo abierto" : "No se pudo abrir el cliente de correo");
 }
 
 void SocialShare::shareToInstagram(const QString &text, const QPixmap &image)
 {
     Q_UNUSED(image);
 
-    QMessageBox::information(nullptr, "Share to Instagram",
-        "✓ Screenshot copied to clipboard\n\n"
-        "Instagram will now open.\n"
-        "1. Create a new post\n"
-        "2. Press Ctrl+V to paste the screenshot\n");
+    QMessageBox::information(nullptr, "Compartir en Instagram",
+        "✓ Captura de pantalla copiada al portapapeles\n\n"
+        "Instagram se abrirá ahora.\n"
+        "1. Crea una publicación nueva\n"
+        "2. Presiona Ctrl+V para pegar la captura de pantalla\n");
 
     QString shareText = generateShareText(text);
     QUrl url("https://www.instagram.com");
     //QUrl url("https://www.instagram.com/create/post");
     bool success = QDesktopServices::openUrl(url);
-    emit shareCompleted(Instagram, success, success ? "Opened Instagram" : "Failed to open Instagram");
+    emit shareCompleted(Instagram, success, success ? "Instagram abierto" : "No se pudo abrir Instagram");
 }
 
 
@@ -276,29 +276,29 @@ void SocialShare::onCopyToClipboard(const QString &text, const QPixmap &image)
         clipboard->setImage(image.toImage());
     }
     
-    QString message = text.isEmpty() && image.isNull() ? "Nothing to copy" : "Copied to clipboard";
+    QString message = text.isEmpty() && image.isNull() ? "No hay nada que copiar" : "Copiado al portapapeles";
     emit shareCompleted(CopyToClipboard, true, message);
 }
 
 void SocialShare::onSaveToFile(const QString &text, const QPixmap &image)
 {
     if (image.isNull()) {
-        emit shareCompleted(SaveToFile, false, "No image to save");
+        emit shareCompleted(SaveToFile, false, "No hay imagen que guardar");
         return;
     }
     
     QString fileName = QFileDialog::getSaveFileName(nullptr, 
-        "Save Screenshot",
+        "Guardar captura de pantalla",
         generateFilename(),
-        "PNG Image (*.png);;All Files (*)");
+        "Imagen PNG (*.png);;Todos los archivos (*)");
     
     if (fileName.isEmpty()) {
-        emit shareCompleted(SaveToFile, false, "Save cancelled");
+        emit shareCompleted(SaveToFile, false, "Guardado cancelado");
         return;
     }
     
     bool success = image.save(fileName, "PNG");
-    QString message = success ? QString("Saved to %1").arg(fileName) : "Failed to save";
+    QString message = success ? QString("Guardado en %1").arg(fileName) : "No se pudo guardar";
     emit shareCompleted(SaveToFile, success, message);
 }
 
@@ -308,5 +308,5 @@ void SocialShare::onOpenFolder(const QPixmap &image)
     
     QUrl folderUrl = QUrl::fromLocalFile(m_screenshotDir);
     bool success = QDesktopServices::openUrl(folderUrl);
-    emit shareCompleted(OpenFolder, success, success ? "Opened folder" : "Failed to open folder");
+    emit shareCompleted(OpenFolder, success, success ? "Carpeta abierta" : "No se pudo abrir la carpeta");
 }

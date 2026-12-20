@@ -74,7 +74,7 @@ DockControls::DockControls(TarotScene* scene, QWidget *parent)
     allowReversed->setToolTip("Al marcar esta casilla se mostrarán también las cartas invertidas");
     swapEightEleven = new QCheckBox("Intercambiar VIII y XI", this);
     swapEightEleven->setToolTip("En algunos mazos, como el de Marsella, estas dos cartas van intercambiadas.\n"
-                                "By checking this checkbox you will get the correct card meanings displayed");
+                                "Al marcar esta casilla se mostrarán los significados correctos de las cartas");
     //
     QLabel* zoomLabel = new QLabel("Nivel de zoom:", this);
     zoomSlider = new QSlider(Qt::Horizontal, this);
@@ -94,10 +94,10 @@ DockControls::DockControls(TarotScene* scene, QWidget *parent)
 
     // Create action buttons
     shuffleButton = new QPushButton("Barajar mazo", this);
-    shuffleButton->setToolTip("Pulsa este botón, concéntrate en tu pregunta y mueve el cursor del ratón para reunir el azar.\n"
-                              "This is the digital equivalent of physically shuffling the cards.\n"
-                              "Optionally you may wish to first 'Display Full Deck' and move around\n"
-                              "the cursor to infuse the cards with entropy. When done, 'Stop Shuffling' and 'Deal Cards'");
+    shuffleButton->setToolTip("Presiona este botón, concéntrate en tu pregunta y mueve el cursor del ratón para reunir el azar.\n"
+                              "Este es el equivalente digital de barajar físicamente las cartas.\n"
+                              "Opcionalmente, puedes primero 'Mostrar mazo completo' y mover el cursor\n"
+                              "para infundir entropía a las cartas. Al terminar, 'Detener barajado' y 'Tirar cartas'");
     dealButton = new QPushButton("Tirar cartas", this);
 
     clearButton = new QPushButton("Limpiar cartas", this);

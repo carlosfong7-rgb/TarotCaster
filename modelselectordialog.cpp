@@ -64,7 +64,7 @@ ModelSelectorDialog::ModelSelectorDialog(QWidget *parent)
 
     //QLabel *infoLabel = new QLabel(tr("Note: Works best with Mistral, OpenAI (ChatGPT), and Ollama (local) models."));
     //infoLabel->setToolTip("");
-    QLabel *infoLabel = new QLabel(tr("Nota: Funciona con cualquier modelo de API compatible con OpenAI. Pasá el cursor para ver detalles.\\n"
+    QLabel *infoLabel = new QLabel(tr("Nota: Funciona con cualquier modelo de API compatible con OpenAI. Pasa el cursor para ver detalles.\\n"
                                       "DEBES reiniciar TarotCaster después de configurar tu primer modelo."));
     infoLabel->setToolTip(tr(
         "<b>✅ Totalmente compatible (formato OpenAI):</b><br>"

@@ -17,7 +17,7 @@ DonationDialog::DonationDialog(QWidget *parent)
 
 void DonationDialog::setupUI()
 {
-    setWindowTitle(tr("Support %1").arg(QApplication::applicationName()));
+    setWindowTitle(tr("Apoya %1").arg(QApplication::applicationName()));
     setMinimumSize(500, 500);
     setMaximumSize(800, 600);
 
@@ -59,10 +59,10 @@ void DonationDialog::setupFooter()
     QLabel *benefitsLabel = new QLabel(
         "<div style='background-color: #f8f9fa; padding: 15px; border-radius: 8px;'>"
         "<p style='margin: 0; font-size: 14px; color: #2c3e50; font-weight: bold; line-height: 1.5;'>"
-        "✨ Your support enables:<br>"
-        "• New features and improvements<br>"
-        "• Bug fixes and maintenance<br>"
-        "• Future updates and compatibility"
+        "✨ Tu apoyo permite:<br>"
+        "• Nuevas funciones y mejoras<br>"
+        "• Corrección de errores y mantenimiento<br>"
+        "• Actualizaciones futuras y compatibilidad"
         "</p></div>"
     );
     benefitsLabel->setTextFormat(Qt::RichText);
@@ -93,7 +93,7 @@ QWidget* DonationDialog::createDonationPlatform(const QString &title, const QStr
     platformLayout->addWidget(linkLabel, 1);
 
     // Copy button
-    QPushButton *copyButton = new QPushButton(tr("Copy"));
+    QPushButton *copyButton = new QPushButton(tr("Copiar"));
     copyButton->setFixedSize(60, 25);
     copyButton->setProperty("donationUrl", url);
     connect(copyButton, &QPushButton::clicked, this, &DonationDialog::onCopyClicked);
@@ -109,7 +109,7 @@ void DonationDialog::onCopyClicked()
     if (button) {
         QString url = button->property("donationUrl").toString();
         copyToClipboard(url);
-        QMessageBox::information(this, tr("Success"), tr("URL copied to clipboard!"));
+        QMessageBox::information(this, tr("Éxito"), tr("¡URL copiada al portapapeles!"));
     }
 }
 
@@ -122,14 +122,14 @@ QString DonationDialog::getHeaderContent() const
 {
     return QString(
         "<div style='text-align: center; color: #2c3e50;'>"
-        "<h2 style='color: #2c3e50; margin-bottom: 15px;'>❤️ Support %1</h2>"
+        "<h2 style='color: #2c3e50; margin-bottom: 15px;'>❤️ Apoya %1</h2>"
         "<p style='font-size: 14px; line-height: 1.5; margin-bottom: 15px;'>"
-        "If you find <strong>%1</strong> useful and you enjoy using it, "
-        "please consider supporting its development. Your donation "
-        "helps maintain and improve this application.</p>"
+        "Si encuentras <strong>%1</strong> útil y disfrutas usándolo, "
+        "considera apoyar su desarrollo. Tu donación "
+        "ayuda a mantener y mejorar esta aplicación.</p>"
         "<p style='font-size: 14px; line-height: 1.5;'>"
-        "Every contribution, no matter how small, makes a difference "
-        "and is greatly appreciated!</p>"
+        "Cada contribución, por pequeña que sea, marca la diferencia "
+        "¡y es muy agradecida!</p>"
         "</div>"
     ).arg(QApplication::applicationName());
 }

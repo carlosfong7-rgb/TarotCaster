@@ -240,8 +240,8 @@ MainWindow::MainWindow(QWidget *parent)
         double current = settings.value("ui/scaleFactor", 1.0).toDouble();
 
         double factor = QInputDialog::getDouble(
-            this, tr("UI Scale"),
-            tr("Scale factor (e.g. 0.9, 1.0, 1.1, 1.25):"),
+            this, tr("Escala de la interfaz"),
+            tr("Factor de escala (por ejemplo, 0.9, 1.0, 1.1, 1.25):"),
             current,          // initial value
             0.5,              // min
             3.0,              // max
@@ -256,18 +256,18 @@ MainWindow::MainWindow(QWidget *parent)
         settings.sync();
 
         QMessageBox msg(this);
-        msg.setWindowTitle(tr("Restart Required"));
+        msg.setWindowTitle(tr("Reinicio requerido"));
         msg.setIcon(QMessageBox::Information);
-        msg.setText(tr("Please restart the application to apply the new scale."));
+        msg.setText(tr("Reinicia la aplicación para aplicar la nueva escala."));
         msg.setInformativeText(tr(
-            "If the new scale makes the app unusable, delete the settings file:\n\n%1\n\n"
-            "Note: this will reset all user-defined settings.")
+            "Si la nueva escala hace que la aplicación deje de ser usable, borra el archivo de configuración:\n\n%1\n\n"
+            "Nota: esto restablecerá todos los ajustes personalizados.")
             .arg(QSettings().fileName()));
 
 
-        QPushButton *copyBtn   = msg.addButton(tr("Copy Command"), QMessageBox::ActionRole);
-        QPushButton *cancelBtn = msg.addButton(tr("Cancel"), QMessageBox::RejectRole);
-        QPushButton *okBtn     = msg.addButton(tr("OK"), QMessageBox::AcceptRole);
+        QPushButton *copyBtn   = msg.addButton(tr("Copiar comando"), QMessageBox::ActionRole);
+        QPushButton *cancelBtn = msg.addButton(tr("Cancelar"), QMessageBox::RejectRole);
+        QPushButton *okBtn     = msg.addButton(tr("Aceptar"), QMessageBox::AcceptRole);
 
         for (;;) {
             msg.exec();
@@ -282,8 +282,8 @@ MainWindow::MainWindow(QWidget *parent)
             QGuiApplication::clipboard()->setText(cmd);
 
             msg.setInformativeText(tr(
-                "Command copied to clipboard:\n\n%1\n\n"
-                "If the new scale makes the app unusable, delete the settings file above.")
+                "Comando copiado al portapapeles:\n\n%1\n\n"
+                "Si la nueva escala hace que la aplicación deje de ser usable, borra el archivo de configuración anterior.")
                 .arg(cmd));
         }
 
@@ -300,9 +300,9 @@ MainWindow::MainWindow(QWidget *parent)
         QSettings settings;
 
         QMessageBox box(this);
-        box.setWindowTitle(tr("Font Size"));
+        box.setWindowTitle(tr("Tamaño de fuente"));
         box.setIcon(QMessageBox::NoIcon);
-        box.setText(tr("Point size (e.g. 9, 10, 12, 14):"));
+        box.setText(tr("Tamaño en puntos (por ejemplo, 9, 10, 12, 14):"));
 
         QSpinBox *spin = new QSpinBox(&box);
         spin->setRange(6, 32);
@@ -316,7 +316,7 @@ MainWindow::MainWindow(QWidget *parent)
         if (auto *grid = qobject_cast<QGridLayout*>(box.layout())) grid->addWidget(spin, 1, 1);
         QPushButton *okBtn     = box.addButton(QMessageBox::Ok);
         QPushButton *cancelBtn = box.addButton(QMessageBox::Cancel);
-        QPushButton *defaultBtn = box.addButton(tr("Default"), QMessageBox::ResetRole);
+        QPushButton *defaultBtn = box.addButton(tr("Predeterminado"), QMessageBox::ResetRole);
         box.setDefaultButton(okBtn);
 
         box.exec();
@@ -345,8 +345,8 @@ MainWindow::MainWindow(QWidget *parent)
     settingsMenu->addSeparator();
     QAction* resetAction = settingsMenu->addAction("&Restablecer ajustes");
     connect(resetAction, &QAction::triggered, this, [this]() {
-        if (QMessageBox::question(this, tr("Reset Settings"),
-                tr("Delete all settings and restart?")) == QMessageBox::Yes) {
+        if (QMessageBox::question(this, tr("Restablecer ajustes"),
+                tr("¿Borrar todos los ajustes y reiniciar?")) == QMessageBox::Yes) {
             QSettings s;
             s.clear();
             s.sync();
@@ -386,7 +386,7 @@ MainWindow::MainWindow(QWidget *parent)
     QMenu *helpMenu = menuBar()->addMenu("Ay&uda");
     helpMenu->addAction("Acerca &de", this, &MainWindow::onShowAbout);
     helpMenu->addAction("&Instrucciones", this, &MainWindow::onShowInstructions);
-    helpMenu->addAction("&Spreads", this, &MainWindow::onShowSpreads);
+    helpMenu->addAction("&Tiradas", this, &MainWindow::onShowSpreads);
     helpMenu->addAction("Cómo añadir &más mazos", this, &MainWindow::onShowAddDecks);
     helpMenu->addAction("Cómo añadir tiradas &personalizadas", this, &MainWindow::onShowAddCustomSpreads);
     helpMenu->addAction("Tiradas &personalizadas", this, &MainWindow::onShowCustomSpreads);
@@ -942,7 +942,7 @@ void MainWindow::onLoadReading() {
 void MainWindow::onOpenPreferences()
 {
     // We'll implement this later
-    QMessageBox::information(this, "Settings", "Preferences dialog will be implemented soon.");
+    QMessageBox::information(this, "Ajustes", "El diálogo de preferencias se implementará pronto.");
 }
 
 void MainWindow::onShowAbout()
@@ -981,7 +981,7 @@ void MainWindow::onCreateCustomSpreadClicked()
 {
     // Check if tarotScene is valid
     if (!tarotScene) {
-        QMessageBox::critical(this, "Error", "Tarot scene is not initialized");
+        QMessageBox::critical(this, "Error", "La escena de tarot no está inicializada");
         return;
     }
     tarotScene->clearScene();
@@ -1043,11 +1043,11 @@ void MainWindow::orderDeck()
 {
     QMessageBox::StandardButton reply = QMessageBox::information(
         this,
-        "Deck Preparation Assistant",
-        QString("This will help you assign names to your Tarot card images that are compatible with TarotCaster expected format.\n\n"
-                "Please place a COPY of your unordered deck in:\n%1\n\n"
-                "Supported formats: PNG, JPG\n\n"
-                "Click OK to proceed or Cancel to exit and copy your deck first.")
+        "Asistente de preparación del mazo",
+        QString("Esto te ayudará a asignar nombres a las imágenes de tus cartas de tarot compatibles con el formato esperado por TarotCaster.\n\n"
+                "Coloca una COPIA de tu mazo desordenado en:\n%1\n\n"
+                "Formatos compatibles: PNG, JPG\n\n"
+                "Haz clic en Aceptar para continuar o en Cancelar para salir y copiar tu mazo primero.")
             .arg(getUserDecksDirPath() + "/"),
         QMessageBox::Ok | QMessageBox::Cancel,
         QMessageBox::Ok
@@ -1057,7 +1057,7 @@ void MainWindow::orderDeck()
         return;  // User canceled
     }
 
-    QString deckPath = QFileDialog::getExistingDirectory(this, "Select Deck Directory",
+    QString deckPath = QFileDialog::getExistingDirectory(this, "Seleccionar directorio del mazo",
                                                          getUserDecksDirPath());
     if (deckPath.isEmpty()) return;
 
@@ -1132,7 +1132,7 @@ void MainWindow::configureAIModels()
            mistralApi->loadActiveModel();
 
            // Optional: Show status message
-           statusBar()->showMessage(tr("Active model changed to: %1").arg(modelName), 3000);
+           statusBar()->showMessage(tr("Modelo activo cambiado a: %1").arg(modelName), 3000);
        });
 
        dlg.exec();  // Just show the dialog, no need to process results
@@ -1148,24 +1148,24 @@ void MainWindow::onSetQuestion() {
     // Create dialog and widgets only once
     if (!questionDialog) {
         questionDialog = new QDialog(this);
-        questionDialog->setWindowTitle("Set Your Question");
+        questionDialog->setWindowTitle("Define tu pregunta");
         questionDialog->resize(500, 300);
 
         QVBoxLayout *mainLayout = new QVBoxLayout(questionDialog);
 
         // Question group
-        QGroupBox *questionGroup = new QGroupBox("Your Question", questionDialog);
+        QGroupBox *questionGroup = new QGroupBox("Tu pregunta", questionDialog);
         QVBoxLayout *questionLayout = new QVBoxLayout(questionGroup);
 
         // Create question input
         //questionInput = new QTextEdit(questionDialog);
-        questionInput->setToolTip("Your question will be forwarded to the AI for interpretation");
-        questionInput->setPlaceholderText("Enter your question for the reading...");
+        questionInput->setToolTip("Tu pregunta se enviará a la IA para su interpretación");
+        questionInput->setPlaceholderText("Escribe tu pregunta para la lectura...");
         questionInput->setMaximumHeight(100);
 
         // Create buttons
-        QPushButton* setQuestionButton = new QPushButton("Set Question", questionDialog);
-        QPushButton* clearQuestionButton = new QPushButton("Clear", questionDialog);
+        QPushButton* setQuestionButton = new QPushButton("Definir pregunta", questionDialog);
+        QPushButton* clearQuestionButton = new QPushButton("Borrar", questionDialog);
 
         // Connect buttons
         connect(setQuestionButton, &QPushButton::clicked, this, [this]() {
@@ -1174,22 +1174,22 @@ void MainWindow::onSetQuestion() {
             if (question.isEmpty()) return;
             currentQuestion = question;
             mistralApi->setQuery(question);
-            openQuestionDialogButton->setToolTip("Pose a question to be forwarded to AI\n\n"
-                                          "Current question:\n\n"
+            openQuestionDialogButton->setToolTip("Plantea una pregunta que se enviará a la IA\n\n"
+                                          "Pregunta actual:\n\n"
                                           + question);
 
 
 
 
-            QMessageBox::information(this, "Question Set", "Your question has been set.\n"
-                                                           "Now deal the cards and request ai for interpretation.");
+            QMessageBox::information(this, "Pregunta definida", "Tu pregunta ha sido definida.\n"
+                                                           "Ahora tira las cartas y solicita a la IA una interpretación.");
         });
         connect(clearQuestionButton, &QPushButton::clicked, this, [this]() {
             questionInput->clear();
             currentQuestion.clear();
         });
 
-        QPushButton* closeQuestionDialogButton = new QPushButton("Close", questionDialog);
+        QPushButton* closeQuestionDialogButton = new QPushButton("Cerrar", questionDialog);
         connect(closeQuestionDialogButton, &QPushButton::clicked, this, [this](){
             questionDialog->hide();
         });
@@ -1224,24 +1224,24 @@ void MainWindow::createSymlink()
 #ifdef FLATPAK_BUILD
     QString msg = "";
     QMessageBox msgBox;
-    msgBox.setWindowTitle("Flatpak Permission Required");
+    msgBox.setWindowTitle("Permiso de Flatpak requerido");
     msgBox.setText(QString(
-                       "%1 is running as a Flatpak and may not have access to your home directory.\n\n"
-                       "To create a symlink, you may need to grant home directory access first.\n\n"
-                       "Option 1 - Terminal:\n"
-                       "  Grant access:\n"
+                       "%1 se está ejecutando como Flatpak y puede no tener acceso a tu directorio personal.\n\n"
+                       "Para crear un enlace simbólico, primero puede que necesites otorgar acceso al directorio personal.\n\n"
+                       "Opción 1 - Terminal:\n"
+                       "  Otorgar acceso:\n"
                        "    flatpak override --user --filesystem=home io.github.alamahant.%1\n\n"
-                       "  Revoke access later:\n"
+                       "  Revocar acceso después:\n"
                        "    flatpak override --user --nofilesystem=home io.github.alamahant.%1\n\n"
-                       "Option 2 - Flatseal:\n"
-                       "  Install Flatseal from Flathub and grant 'Home' access to %1.\n\n"
-                       "If you have already granted permissions, you can continue."
+                       "Opción 2 - Flatseal:\n"
+                       "  Instala Flatseal desde Flathub y otorga acceso a 'Home' a %1.\n\n"
+                       "Si ya otorgaste permisos, puedes continuar."
                        ).arg(QApplication::applicationName()));
 
     msgBox.setIcon(QMessageBox::Information);
 
-    QPushButton *continueButton = msgBox.addButton("Continue", QMessageBox::AcceptRole);
-    QPushButton *cancelButton = msgBox.addButton("Cancel", QMessageBox::RejectRole);
+    QPushButton *continueButton = msgBox.addButton("Continuar", QMessageBox::AcceptRole);
+    QPushButton *cancelButton = msgBox.addButton("Cancelar", QMessageBox::RejectRole);
     msgBox.setDefaultButton(cancelButton);
 
     msgBox.exec();
@@ -1254,7 +1254,7 @@ void MainWindow::createSymlink()
     // Open dialog to select destination folder
     QString destinationDir = QFileDialog::getExistingDirectory(
                 this,
-                "Select Destination Folder for Symlink",
+                "Seleccionar carpeta de destino para el enlace simbólico",
                 QDir::homePath(),
                 QFileDialog::ShowDirsOnly
                 );
@@ -1269,8 +1269,8 @@ void MainWindow::createSymlink()
     if (QFile::exists(symlinkPath) || QFileInfo(symlinkPath).isSymLink()) {
         QMessageBox::StandardButton reply = QMessageBox::question(
                     this,
-                    "Symlink Exists",
-                    QString("A file or symlink already exists at:\n%1\n\nOverwrite?").arg(symlinkPath),
+                    "El enlace simbólico ya existe",
+                    QString("Ya existe un archivo o enlace simbólico en:\n%1\n\n¿Sobrescribir?").arg(symlinkPath),
                     QMessageBox::Yes | QMessageBox::No
                     );
 
@@ -1280,7 +1280,7 @@ void MainWindow::createSymlink()
 
         // Remove existing file/symlink
         if (!QFile::remove(symlinkPath)) {
-            QMessageBox::warning(this, "Error", "Could not remove existing file/symlink");
+            QMessageBox::warning(this, "Error", "No se pudo eliminar el archivo o enlace simbólico existente");
             return;
         }
     }
@@ -1290,18 +1290,18 @@ void MainWindow::createSymlink()
 
     if (!QFile::exists(targetPath)) {
         QMessageBox::warning(this, "Error",
-                             QString("Target directory does not exist:\n%1").arg(targetPath));
+                             QString("El directorio de destino no existe:\n%1").arg(targetPath));
         return;
     }
 
     if (QFile::link(targetPath, symlinkPath)) {
         QMessageBox::information(
                     this,
-                    "Symlink Created",
-                    QString("Symlink created successfully!\n\n"
-                            "Name: %3\n"
-                            "Location: %1\n\n"
-                            "Now you can access %3 data from:\n%2")
+                    "Enlace simbólico creado",
+                    QString("¡Enlace simbólico creado correctamente!\n\n"
+                            "Nombre: %3\n"
+                            "Ubicación: %1\n\n"
+                            "Ahora puedes acceder a los datos de %3 desde:\n%2")
                     .arg(destinationDir)
                     .arg(symlinkPath)
                     .arg(QApplication::applicationName())
@@ -1310,13 +1310,13 @@ void MainWindow::createSymlink()
         QMessageBox::warning(
                     this,
                     "Error",
-                    QString("Failed to create symlink.\n\n"
-                            "Destination: %1\n"
-                            "Target: %2\n\n"
-                            "Possible reasons:\n"
-                            "• Insufficient permissions\n"
-                            "• Invalid destination path\n"
-                            "• Filesystem doesn't support symlinks")
+                    QString("No se pudo crear el enlace simbólico.\n\n"
+                            "Destino: %1\n"
+                            "Origen: %2\n\n"
+                            "Posibles causas:\n"
+                            "• Permisos insuficientes\n"
+                            "• Ruta de destino no válida\n"
+                            "• El sistema de archivos no admite enlaces simbólicos")
                     .arg(symlinkPath)
                     .arg(targetPath)
                     );
@@ -1466,19 +1466,19 @@ void MainWindow::onShowInOtherDeck()
 
     // Create non-modal dialog
     QDialog* dialog = new QDialog(this);
-    dialog->setWindowTitle("Show in Other Deck");
+    dialog->setWindowTitle("Mostrar en otro mazo");
     dialog->setMinimumSize(300, 120);
     dialog->setModal(false);
     dialog->setAttribute(Qt::WA_DeleteOnClose);
 
     QVBoxLayout* layout = new QVBoxLayout(dialog);
 
-    QLabel* label = new QLabel("Select a different deck from the dropdown, then click Show:");
+    QLabel* label = new QLabel("Selecciona otro mazo del menú desplegable y luego haz clic en Mostrar:");
     layout->addWidget(label);
 
     QHBoxLayout* buttonLayout = new QHBoxLayout();
-    QPushButton* showButton = new QPushButton("Show");
-    QPushButton* cancelButton = new QPushButton("Cancel");
+    QPushButton* showButton = new QPushButton("Mostrar");
+    QPushButton* cancelButton = new QPushButton("Cancelar");
     buttonLayout->addWidget(showButton);
     buttonLayout->addWidget(cancelButton);
     layout->addLayout(buttonLayout);
@@ -1510,7 +1510,7 @@ void MainWindow::setupShareButton()
     // Create the share button
     QPushButton *shareButton = new QPushButton(this);
     shareButton->setIcon(QIcon(":/resources/icons-white/share-2.svg"));
-    shareButton->setToolTip("Share this spread");
+    shareButton->setToolTip("Compartir esta tirada");
     shareButton->setFlat(true);
     shareButton->setFixedSize(32, 32);
 
@@ -1555,10 +1555,10 @@ void MainWindow::onShareClicked()
     watermarkPainter.setPen(QPen(QColor(255, 255, 255, 180), 2));
     watermarkPainter.setFont(QFont("Arial", 20, QFont::Bold));
     watermarkPainter.drawText(screenshot.rect(), Qt::AlignBottom | Qt::AlignRight,
-                              "  Created with TarotCaster  ");
+                              "  Creado con TarotCaster  ");
     watermarkPainter.end();
     // Build the text once
-    QString shareText = QString("My %1 reading with the %2 deck!\n")
+    QString shareText = QString("Mi lectura de %1 con el mazo %2!\n")
                         .arg(g_currentSpreadName)
                         .arg(g_currentDeckName);
 
