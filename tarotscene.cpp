@@ -212,7 +212,7 @@ QString TarotScene::generateReadingPrompt() const {
             //QString cardName = cardNames.value(currentCards[0].number, "Unknown Card");
             QString cardName = getCardName(currentCards[0].number);
 
-            QString orientation = currentCards[0].reversed ? "Reversed" : "Upright";
+            QString orientation = currentCards[0].reversed ? "Invertida" : "Derecha";
             prompt += QString("Card: %1 (%2)\n")
                           .arg(cardName)
                           .arg(orientation);
@@ -232,7 +232,7 @@ QString TarotScene::generateReadingPrompt() const {
             //QString cardName = cardNames.value(currentCards[i].number, "Unknown Card");
             QString cardName = getCardName(currentCards[i].number);
 
-            QString orientation = currentCards[i].reversed ? "Reversed" : "Upright";
+            QString orientation = currentCards[i].reversed ? "Invertida" : "Derecha";
 
             prompt += QString("Position %1 (%2): %3 (%4)\n")
                           .arg(i + 1)
@@ -259,7 +259,7 @@ QString TarotScene::generateReadingPrompt() const {
             //QString cardName = cardNames.value(currentCards[i].number, "Unknown Card");
             QString cardName = getCardName(currentCards[i].number);
 
-            QString orientation = currentCards[i].reversed ? "Reversed" : "Upright";
+            QString orientation = currentCards[i].reversed ? "Invertida" : "Derecha";
 
             prompt += QString("Position %1 (%2): %3 (%4)\n")
                           .arg(i + 1)
@@ -288,7 +288,7 @@ QString TarotScene::generateReadingPrompt() const {
         for (int i = 0; i < currentCards.size() && i < 10; i++) {
             //QString cardName = cardNames.value(currentCards[i].number, "Unknown Card");
             QString cardName = getCardName(currentCards[i].number);
-            QString orientation = currentCards[i].reversed ? "Reversed" : "Upright";
+            QString orientation = currentCards[i].reversed ? "Invertida" : "Derecha";
 
             prompt += QString("Position %1 (%2): %3 (%4)\n")
                           .arg(i + 1)
@@ -320,7 +320,7 @@ QString TarotScene::generateReadingPrompt() const {
             //QString cardName = cardNames.value(currentCards[i].number, "Unknown Card");
             QString cardName = getCardName(currentCards[i].number);
 
-            QString orientation = currentCards[i].reversed ? "Reversed" : "Upright";
+            QString orientation = currentCards[i].reversed ? "Invertida" : "Derecha";
             prompt += QString("%1: %2 (%3)\n")
                           .arg(positions[i])
                           .arg(cardName)
@@ -361,7 +361,7 @@ QString TarotScene::generateReadingPrompt() const {
                 //QString cardName = cardNames.value(currentCards[i].number, "Unknown Card");
                 QString cardName = getCardName(currentCards[i].number);
 
-                QString orientation = currentCards[i].reversed ? "Reversed" : "Upright";
+                QString orientation = currentCards[i].reversed ? "Invertida" : "Derecha";
 
                 // Get position details
                 const CustomSpreadPosition& pos = selectedSpread->positions[i];
@@ -390,7 +390,7 @@ QString TarotScene::generateReadingPrompt() const {
                 //QString cardName = cardNames.value(currentCards[i].number, "Unknown Card");
                 QString cardName = getCardName(currentCards[i].number);
 
-                QString orientation = currentCards[i].reversed ? "Reversed" : "Upright";
+                QString orientation = currentCards[i].reversed ? "Invertida" : "Derecha";
 
                 prompt += QString("Position %1: %2 (%3)\n")
                               .arg(i + 1)

@@ -5,6 +5,17 @@
 
 QRandomGenerator DockControls::randomGen;
 
+namespace {
+QString deckDisplayName(const QString& deckName)
+{
+    if (deckName == "OriginalRiderWaite")
+        return "Rider-Waite original";
+    if (deckName == "OriginalRiderWaite (Usuario)")
+        return "Rider-Waite original (Usuario)";
+    return deckName;
+}
+}
+
 DockControls::DockControls(TarotScene* scene, QWidget *parent)
     : QWidget{parent},
       #ifdef GENTOO_BUILD
@@ -29,7 +40,7 @@ DockControls::DockControls(TarotScene* scene, QWidget *parent)
 
     loadAvailableDecks();
     //
-    int index = deckSelector->findText("OriginalRiderWaite");
+    int index = findDeckIndex("OriginalRiderWaite");
     if (index >= 0) {
         deckSelector->setCurrentIndex(index);
     }
@@ -302,17 +313,16 @@ void DockControls::loadAvailableDecks() {
 
     // Add system decks to selector
     foreach (const QString &deckName, systemDeckDirs) {
-        deckSelector->addItem(deckName, systemDecksPath + "/" + deckName);
+        deckSelector->addItem(deckDisplayName(deckName), systemDecksPath + "/" + deckName);
     }
 
     // Add user decks to selector
     foreach (const QString &deckName, userDeckDirs) {
         // Check if this deck name already exists in system decks
         if (systemDeckDirs.contains(deckName)) {
-            // Add with a "(User)" suffix to distinguish
-            deckSelector->addItem(deckName + " (Usuario)", getUserDecksDirPath() + "/" + deckName);
+            deckSelector->addItem(deckDisplayName(deckName) + " (Usuario)", getUserDecksDirPath() + "/" + deckName);
         } else {
-            deckSelector->addItem(deckName, getUserDecksDirPath() + "/" + deckName);
+            deckSelector->addItem(deckDisplayName(deckName), getUserDecksDirPath() + "/" + deckName);
         }
     }
 
@@ -328,6 +338,14 @@ QSlider *DockControls::getZoomSlider() const
 
 
 
+
+int DockControls::findDeckIndex(const QString& deckName) const
+{
+    int index = deckSelector->findText(deckName);
+    if (index != -1)
+        return index;
+    return deckSelector->findText(deckDisplayName(deckName));
+}
 
 void DockControls::onDeckSelected(const QString& deckName) {
 

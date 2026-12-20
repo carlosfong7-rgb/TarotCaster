@@ -856,18 +856,18 @@ void MainWindow::onLoadReading() {
     // ========== DECK SWITCHING ==========
     if (json.contains("deckName")) {
         QString savedDeckName = json["deckName"].toString();
-        int deckIndex = dockControls->getDeckSelector()->findText(savedDeckName);
+        int deckIndex = dockControls->findDeckIndex(savedDeckName);
 
         if (deckIndex != -1) {
             // Saved deck exists in combobox
-            if (dockControls->getDeckSelector()->currentText() != savedDeckName) {
+            if (dockControls->getDeckSelector()->currentIndex() != deckIndex) {
                 QMessageBox::StandardButton reply = QMessageBox::question(
                     this,
                     "Cambiar mazo",
                     QString("Esta lectura se guardó usando el mazo:\n\n\"%1\"\n\n"
                             "El mazo actualmente seleccionado es:\n\n\"%2\"\n\n"
                             "¿Cambiar al mazo guardado antes de cargar?")
-                        .arg(savedDeckName)
+                        .arg(dockControls->getDeckSelector()->itemText(deckIndex))
                         .arg(dockControls->getDeckSelector()->currentText()),
                     QMessageBox::Yes | QMessageBox::No
                 );
@@ -1375,18 +1375,18 @@ void MainWindow::loadReading(const QString& filename) {
     // ========== DECK SWITCHING ==========
     if (json.contains("deckName")) {
         QString savedDeckName = json["deckName"].toString();
-        int deckIndex = dockControls->getDeckSelector()->findText(savedDeckName);
+        int deckIndex = dockControls->findDeckIndex(savedDeckName);
 
         if (deckIndex != -1) {
             // Saved deck exists in combobox
-            if (dockControls->getDeckSelector()->currentText() != savedDeckName) {
+            if (dockControls->getDeckSelector()->currentIndex() != deckIndex) {
                 QMessageBox::StandardButton reply = QMessageBox::question(
                     this,
                     "Cambiar mazo",
                     QString("Esta lectura se guardó usando el mazo:\n\n\"%1\"\n\n"
                             "El mazo actualmente seleccionado es:\n\n\"%2\"\n\n"
                             "¿Cambiar al mazo guardado antes de cargar?")
-                        .arg(savedDeckName)
+                        .arg(dockControls->getDeckSelector()->itemText(deckIndex))
                         .arg(dockControls->getDeckSelector()->currentText()),
                     QMessageBox::Yes | QMessageBox::No
                 );

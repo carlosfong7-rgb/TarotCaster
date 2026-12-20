@@ -22,6 +22,7 @@ public:
     ~DockControls();
     // Getters for the controls
     QComboBox* getDeckSelector() const { return deckSelector; }
+    int findDeckIndex(const QString& deckName) const;
     QComboBox* getSpreadSelector() const { return spreadSelector; }
     QPushButton* getShuffleButton() const { return shuffleButton; }
     QPushButton* getDealButton() const { return dealButton; }
