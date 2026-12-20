@@ -607,15 +607,15 @@ void MainWindow::onDealClicked() {
     QString currentSpread = dockControls->spreadSelector->currentText();
 
     // Check for built-in spreads first
-    if (currentSpread == "Single Card") {
+    if (currentSpread == "Una carta") {
         tarotScene->displaySingleCard();
-    } else if (currentSpread == "Three Card") {
+    } else if (currentSpread == "Tres cartas") {
         tarotScene->displayThreeCardSpread();
-    } else if (currentSpread == "Horseshoe") {
+    } else if (currentSpread == "Herradura") {
         tarotScene->displayHorseshoeSpread();
-    } else if (currentSpread == "ZodiacSpread") {
+    } else if (currentSpread == "Rueda zodiacal") {
         tarotScene->displayZodiacSpread();
-    } else if (currentSpread == "Celtic Cross") {
+    } else if (currentSpread == "Cruz celta") {
         tarotScene->displayCelticCross();
     } else {
         // Check if it's a custom spread by trying to display it through our method
@@ -780,25 +780,25 @@ void MainWindow::onSaveReading() {
     QString spreadTypeStr;
     switch (tarotScene->getCurrentSpreadType()) {
         case TarotScene::CelticCross:
-            spreadTypeStr = "Celtic Cross";
+            spreadTypeStr = "Cruz celta";
             break;
         case TarotScene::ThreeCard:
-            spreadTypeStr = "Three Card";
+            spreadTypeStr = "Tres cartas";
             break;
         case TarotScene::SingleCard:
-            spreadTypeStr = "Single Card";
+            spreadTypeStr = "Una carta";
             break;
         case TarotScene::Horseshoe:
-            spreadTypeStr = "Horseshoe Spread";
+            spreadTypeStr = "Tirada de herradura";
             break;
         case TarotScene::ZodiacSpread:
-            spreadTypeStr = "Zodiac Spread";
+            spreadTypeStr = "Tirada zodiacal";
             break;
         case TarotScene::Custom:
             spreadTypeStr = currentCustomSpreadName;
             break;
         default:
-            spreadTypeStr = "Unknown";
+            spreadTypeStr = "Desconocida";
             break;
     }
 

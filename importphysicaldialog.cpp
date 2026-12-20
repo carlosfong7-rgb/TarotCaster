@@ -170,15 +170,15 @@ void ImportPhysicalDialog::loadSpreadPositions()
 
     // Default spreads and their positions
     if (!isCustom) {
-        if (spreadName == "Single Card") {
+        if (spreadName == "Una carta") {
             m_positionNames = {"The Card"};
             m_spreadType = 1; // SingleCard
         }
-        else if (spreadName == "Three Card") {
+        else if (spreadName == "Tres cartas") {
             m_positionNames = {"Past", "Present", "Future"};
             m_spreadType = 2; // ThreeCard
         }
-        else if (spreadName == "Celtic Cross") {
+        else if (spreadName == "Cruz celta") {
             m_positionNames = {
                 "Present (center of the cross)",
                 "Challenge (crossing the present)",
@@ -193,7 +193,7 @@ void ImportPhysicalDialog::loadSpreadPositions()
             };
             m_spreadType = 4; // CelticCross
         }
-        else if (spreadName == "Horseshoe") {
+        else if (spreadName == "Herradura") {
             m_positionNames = {
                 "Past",
                 "Present",
@@ -205,7 +205,7 @@ void ImportPhysicalDialog::loadSpreadPositions()
             };
             m_spreadType = 3; // Horseshoe
         }
-        else if (spreadName == "ZodiacSpread") {
+        else if (spreadName == "Rueda zodiacal") {
             m_positionNames = {
                 "Aries (1st House): Self, identity, appearance, beginnings",
                 "Taurus (2nd House): Possessions, values, resources, self-worth",
@@ -431,18 +431,18 @@ void ImportPhysicalDialog::onSaveClicked()
             spreadTypeStr = g_currentSpreadName;  // Custom spread name
         } else {
             // Default spread names
-            if (g_currentSpreadName == "Single Card") {
-                spreadTypeStr = "Single Card";
-            } else if (g_currentSpreadName == "Three Card") {
-                spreadTypeStr = "Three Card";
-            } else if (g_currentSpreadName == "Celtic Cross") {
-                spreadTypeStr = "Celtic Cross";
-            } else if (g_currentSpreadName == "Horseshoe") {
-                spreadTypeStr = "Horseshoe Spread";
-            } else if (g_currentSpreadName == "ZodiacSpread") {
-                spreadTypeStr = "Zodiac Spread";
+            if (g_currentSpreadName == "Una carta") {
+                spreadTypeStr = "Una carta";
+            } else if (g_currentSpreadName == "Tres cartas") {
+                spreadTypeStr = "Tres cartas";
+            } else if (g_currentSpreadName == "Cruz celta") {
+                spreadTypeStr = "Cruz celta";
+            } else if (g_currentSpreadName == "Herradura") {
+                spreadTypeStr = "Tirada de herradura";
+            } else if (g_currentSpreadName == "Rueda zodiacal") {
+                spreadTypeStr = "Tirada zodiacal";
             } else {
-                spreadTypeStr = "Unknown";
+                spreadTypeStr = "Desconocida";
             }
         }
 

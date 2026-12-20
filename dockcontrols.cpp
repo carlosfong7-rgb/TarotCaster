@@ -45,11 +45,11 @@ DockControls::DockControls(QWidget *parent)
     //QVBoxLayout* spreadLayout = new QVBoxLayout(spreadGroup);
     QLabel* spreadLabel = new QLabel("Selección de tirada", this);
     spreadSelector = new QComboBox(this);
-    spreadSelector->addItem("Single Card");
-    spreadSelector->addItem("Three Card");
-    spreadSelector->addItem("Celtic Cross");
-    spreadSelector->addItem("Horseshoe");
-    spreadSelector->addItem("ZodiacSpread");
+    spreadSelector->addItem("Una carta");
+    spreadSelector->addItem("Tres cartas");
+    spreadSelector->addItem("Cruz celta");
+    spreadSelector->addItem("Herradura");
+    spreadSelector->addItem("Rueda zodiacal");
     //add custom spreads
     if (tarotScene) {
         QVector<TarotScene::CustomSpread> customSpreads = tarotScene->getCustomSpreads();
@@ -148,15 +148,15 @@ DockControls::DockControls(QWidget *parent)
         g_isCustomSpread = (spreadSelector->currentData().toString() == "custom");
 
         if (!g_isCustomSpread) {
-            if (spreadName == "Single Card") {
+            if (spreadName == "Una carta") {
                 g_currentSpreadType = 1;
-            } else if (spreadName == "Three Card") {
+            } else if (spreadName == "Tres cartas") {
                 g_currentSpreadType = 2;
-            } else if (spreadName == "Celtic Cross") {
+            } else if (spreadName == "Cruz celta") {
                 g_currentSpreadType = 4;
-            } else if (spreadName == "Horseshoe") {
+            } else if (spreadName == "Herradura") {
                 g_currentSpreadType = 3;
-            } else if (spreadName == "ZodiacSpread") {
+            } else if (spreadName == "Rueda zodiacal") {
                 g_currentSpreadType = 5;
             }
         } else {
