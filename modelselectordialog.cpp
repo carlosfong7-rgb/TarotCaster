@@ -64,8 +64,7 @@ ModelSelectorDialog::ModelSelectorDialog(QWidget *parent)
 
     //QLabel *infoLabel = new QLabel(tr("Note: Works best with Mistral, OpenAI (ChatGPT), and Ollama (local) models."));
     //infoLabel->setToolTip("");
-    QLabel *infoLabel = new QLabel(tr("Nota: Funciona con cualquier modelo de API compatible con OpenAI. Pasá el cursor para ver detalles.
-"
+    QLabel *infoLabel = new QLabel(tr("Nota: Funciona con cualquier modelo de API compatible con OpenAI. Pasá el cursor para ver detalles.\\n"
                                       "DEBES reiniciar TarotCaster después de configurar tu primer modelo."));
     infoLabel->setToolTip(tr(
         "<b>✅ Totalmente compatible (formato OpenAI):</b><br>"
@@ -275,14 +274,12 @@ void ModelSelectorDialog::showEditDialog(Model *model)
     tempSpin->setRange(0.0, 2.0);
     tempSpin->setSingleStep(0.1);
     tempSpin->setValue(0.7);
-    tempSpin->setToolTip(tr("Controla la aleatoriedad: los valores bajos son más deterministas y los altos más creativos
-"
+    tempSpin->setToolTip(tr("Controla la aleatoriedad: los valores bajos son más deterministas y los altos más creativos\\n"
                             "Mantén 0.70 para obtener los mejores resultados"));
     QSpinBox *maxTokensSpin = new QSpinBox(&dialog);
     maxTokensSpin->setRange(1, 100000);
     maxTokensSpin->setValue(4096);
-    maxTokensSpin->setToolTip(tr("Número máximo de tokens en la respuesta
-"
+    maxTokensSpin->setToolTip(tr("Número máximo de tokens en la respuesta\\n"
                                  "Mantén 4096 para Mistral"));
     // If editing, populate fields
     if (model) {

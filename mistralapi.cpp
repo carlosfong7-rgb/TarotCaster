@@ -29,9 +29,7 @@ void MistralAPI::generateReading(const QString& prompt)
             QMessageBox msgBox;
             msgBox.setWindowTitle("Modelo de IA no configurado");
             msgBox.setText("No se encontró un modelo de IA activo ni una clave de API.");
-            msgBox.setInformativeText("Configura un modelo de IA en Ajustes → Configurar modelos de IA.
-
-"
+            msgBox.setInformativeText("Configura un modelo de IA en Ajustes → Configurar modelos de IA.\\n\\n"
                                       "Proveedores compatibles: Mistral, OpenAI, Groq, Ollama (local) y cualquier API compatible con OpenAI.");
             msgBox.setIcon(QMessageBox::Information);
             msgBox.addButton(QMessageBox::Ok);
