@@ -42,7 +42,7 @@ HelpDialog::HelpDialog(DialogType type, QWidget *parent)
         "a:hover { color: #ffd700; }"
         );
     // Create close button
-    closeButton = new QPushButton("Close", this);
+    closeButton = new QPushButton("Cerrar", this);
     connect(closeButton, &QPushButton::clicked, this, &QDialog::accept);
 
     // Add widgets to layout
@@ -115,127 +115,127 @@ void HelpDialog::setupAbout()
 
 void HelpDialog::setupInstructions()
 {
-    setWindowTitle("TaroCaster Instructions");
-    titleLabel->setText("How to Use TaroCaster");
+    setWindowTitle("Instrucciones de TarotCaster");
+    titleLabel->setText("Cómo usar TarotCaster");
 
     QString instructionsText = R"(
-        <h2 align="center">Getting Started with TaroCaster</h2>
+        <h2 align="center">Primeros pasos con TarotCaster</h2>
         <hr>
-        <h3>Basic Usage</h3>
+        <h3>Uso básico</h3>
         <ol>
-            <li><strong>Select a Deck</strong> - Choose from available tarot decks in the dropdown menu.</li>
-            <li><strong>Choose a Spread</strong> - Select the type of reading you want to perform.</li>
-            <li><strong>Shuffle</strong> - Click the Shuffle button to randomize the cards.</li>
-            <li><strong>Deal Cards</strong> - Click Deal Cards to lay out your spread.</li>
-            <li><strong>Get Reading</strong> - Click Get Reading to receive an AI interpretation.</li>
+            <li><strong>Seleccionar un mazo</strong> - Elegir entre los mazos de tarot disponibles en el menú desplegable.</li>
+            <li><strong>Elegir una tirada</strong> - Seleccionar el tipo de lectura que querés realizar.</li>
+            <li><strong>Barajar</strong> - Hacé clic en el botón Barajar para aleatorizar las cartas.</li>
+            <li><strong>Tirar cartas</strong> - Hacé clic en Tirar cartas para disponer la tirada.</li>
+            <li><strong>Obtener lectura</strong> - Hacé clic en Obtener lectura para recibir una interpretación de la IA.</li>
         </ol>
 
-        <h3>Interactive Shuffling</h3>
-        <p>TaroCaster's unique shuffling system creates a personal connection with your reading:</p>
+        <h3>Barajado interactivo</h3>
+        <p>El sistema de barajado único de TarotCaster crea una conexión personal con tu lectura:</p>
         <ol>
-            <li>When you press "Shuffle", your cursor changes to a crosshair</li>
-            <li>Move your cursor around the screen to gather entropy and infuse your energy</li>
-            <li>This movement creates a unique shuffling pattern based on your personal interaction</li>
-            <li>When ready, press "Stop Shuffling" to complete the process</li>
-            <li>Then "Deal Cards" to lay out your spread</li>
+            <li>Cuando presionás "Barajar", el cursor cambia a una mira</li>
+            <li>Mové el cursor por la pantalla para reunir entropía e infundir tu energía</li>
+            <li>Este movimiento crea un patrón de barajado único según tu interacción personal</li>
+            <li>Cuando estés listo, presioná "Detener barajado" para completar el proceso</li>
+            <li>Después, "Tirar cartas" para disponer la tirada</li>
         </ol>
-        <p>This interactive approach creates a stronger connection between you and your reading,
-        similar to physically shuffling a deck of cards.</p>
+        <p>Este enfoque interactivo crea una conexión más fuerte entre vos y tu lectura,
+        similar a barajar físicamente un mazo de cartas.</p>
 
-        <h3>Import Physical Spread (Tools Menu)</h3>
+        <h3>Importar tirada física (menú Herramientas)</h3>
         <ol>
-            <li><strong>Prepare your physical spread</strong>
+            <li><strong>Prepará tu tirada física</strong>
                 <ul>
-                    <li>Lay out your physical tarot cards in the desired spread position</li>
-                    <li>Note which card (00-77) goes in each position</li>
-                    <li>Note whether each card is upright or reversed</li>
+                    <li>Disponé tus cartas de tarot físicas en la posición deseada de la tirada</li>
+                    <li>Anotá qué carta (00-77) va en cada posición</li>
+                    <li>Anotá si cada carta está derecha o invertida</li>
                 </ul>
             </li>
-            <li><strong>Open the Import Dialog</strong>
+            <li><strong>Abrir el diálogo de importación</strong>
                 <ul>
-                    <li>From the main menu bar, go to <strong>Tools → Import Physical Cards</strong></li>
-                    <li>Ensure you have already selected the target Deck and Spread from the main window before opening this dialog</li>
+                    <li>Desde la barra de menú principal, entrá en <strong>Herramientas → Importar tirada física</strong></li>
+                    <li>Asegurate de haber seleccionado el mazo y la tirada de destino desde la ventana principal antes de abrir este diálogo</li>
                 </ul>
             </li>
-            <li><strong>Assign cards to positions</strong>
+            <li><strong>Asignar cartas a posiciones</strong>
                 <ul>
-                    <li><strong>Left Panel (Available Cards):</strong> Select a card from the list (00-77 with card names)</li>
-                    <li><strong>Right Panel (Spread Positions):</strong> Click a position to select it</li>
-                    <li>Check <strong>"Reversed"</strong> if the physical card is reversed</li>
-                    <li>Click <strong>"Assign Card to Position"</strong> to assign the selected card to the chosen position</li>
+                    <li><strong>Panel izquierdo (Cartas disponibles):</strong> Seleccioná una carta de la lista (00-77 con nombres de cartas)</li>
+                    <li><strong>Panel derecho (Posiciones de la tirada):</strong> Hacé clic en una posición para seleccionarla</li>
+                    <li>Marcá <strong>"Invertida"</strong> si la carta física está invertida</li>
+                    <li>Hacé clic en <strong>"Asignar carta a la posición"</strong> para asignar la carta seleccionada a la posición elegida</li>
                 </ul>
             </li>
-            <li><strong>Verify assignments</strong>
+            <li><strong>Verificar asignaciones</strong>
                 <ul>
-                    <li>The right panel updates to show which card is assigned to each position</li>
-                    <li>You cannot assign the same card number to multiple positions</li>
+                    <li>El panel derecho se actualiza para mostrar qué carta está asignada a cada posición</li>
+                    <li>No podés asignar el mismo número de carta a varias posiciones</li>
                 </ul>
             </li>
-            <li><strong>Complete all positions</strong>
+            <li><strong>Completar todas las posiciones</strong>
                 <ul>
-                    <li>Every spread position must have a card assigned</li>
-                    <li>The "Save" button will warn you if any position is incomplete</li>
+                    <li>Cada posición de la tirada debe tener una carta asignada</li>
+                    <li>El botón "Guardar" te avisará si alguna posición está incompleta</li>
                 </ul>
             </li>
-            <li><strong>Save the imported reading</strong>
+            <li><strong>Guardar la lectura importada</strong>
                 <ul>
-                    <li>Click <strong>"Save"</strong> at the bottom of the dialog</li>
-                    <li>Choose a location and filename (defaults to .tarot extension)</li>
-                    <li>The reading is saved as a standard .tarot file</li>
+                    <li>Hacé clic en <strong>"Guardar"</strong> al final del diálogo</li>
+                    <li>Elegí una ubicación y un nombre de archivo (usa por defecto la extensión .tarot)</li>
+                    <li>La lectura se guarda como un archivo .tarot estándar</li>
                 </ul>
             </li>
-            <li><strong>Journal entry</strong>
+            <li><strong>Entrada en el diario</strong>
                 <ul>
-                    <li>An entry is automatically created in the Journal for this imported reading</li>
-                    <li>The entry includes spread type, deck name, and file path</li>
+                    <li>Se crea automáticamente una entrada en el Diario para esta lectura importada</li>
+                    <li>La entrada incluye el tipo de tirada, el nombre del mazo y la ruta del archivo</li>
                 </ul>
             </li>
         </ol>
 
-        <h3>AI Interpretation</h3>
-        <p>TaroCaster uses Mistral AI's powerful language models to provide insightful tarot interpretations.
-        To use this feature, you'll need a free Mistral API key:</p>
+        <h3>Interpretación con IA</h3>
+        <p>TarotCaster usa modelos de lenguaje de Mistral AI para ofrecer interpretaciones de tarot.
+        Para usar esta función con Mistral, necesitás una clave de API gratuita:</p>
         <ol>
-            <li>Visit <a href="https://console.mistral.ai/">https://console.mistral.ai/</a> to create a free account</li>
-            <li>Generate an API key in your Mistral AI dashboard</li>
-            <li>Enter the key in TaroCaster via Edit → Mistral API Key</li>
+            <li>Visitá <a href="https://console.mistral.ai/">https://console.mistral.ai/</a> para crear una cuenta gratuita</li>
+            <li>Generá una clave de API en tu panel de Mistral AI</li>
+            <li>Introducila en TarotCaster desde Ajustes → Configurar modelos de IA...</li>
         </ol>
-        <p>The free tier provides sufficient access for personal tarot readings.</p>
+        <p>El plan gratuito ofrece acceso suficiente para lecturas de tarot personales.</p>
 
-        <h3>Options</h3>
+        <h3>Opciones</h3>
         <ul>
-            <li><strong>Allow Reversed Cards</strong> - When checked, cards may appear upside-down, adding additional meanings.</li>
-            <li><strong>Save/Load</strong> - Use the File menu to save readings for later reference.</li>
-            <li><strong>API Key</strong> - Set your Mistral AI API key in Edit menu to enable AI interpretations.</li>
+            <li><strong>Permitir cartas invertidas</strong> - Al marcar esta opción, las cartas pueden aparecer boca abajo, agregando significados adicionales.</li>
+            <li><strong>Guardar/cargar</strong> - Usá el menú Archivo para guardar lecturas y consultarlas después.</li>
+            <li><strong>Clave de API</strong> - Configurá tu clave de Mistral AI en Ajustes → Configurar modelos de IA para habilitar las interpretaciones.</li>
         </ul>
 
-        <h3>Tips for Better Readings</h3>
+        <h3>Consejos para mejores lecturas</h3>
         <ul>
-            <li>Focus on a specific question or situation before shuffling.</li>
-            <li>Take time to reflect on each card before requesting an interpretation.</li>
-            <li>Remember that tarot is a tool for reflection and insight, not absolute prediction.</li>
+            <li>Concentrate en una pregunta o situación específica antes de barajar.</li>
+            <li>Dedica tiempo a reflexionar sobre cada carta antes de solicitar una interpretación.</li>
+            <li>Recordá que el tarot es una herramienta de reflexión y conocimiento, no una predicción absoluta.</li>
         </ul>
 
-        <h3>Multi-Provider AI Model Selector</h3>
-        <p>TaroCaster now supports multiple AI providers for flexible tarot interpretations:</p>
+        <h3>Selector de modelos de IA multiproveedor</h3>
+        <p>TarotCaster ahora admite varios proveedores de IA para interpretaciones de tarot flexibles:</p>
         <ol>
-            <li><strong>Configure Models:</strong> Go to Settings → Configure AI Models</li>
-            <li><strong>Add Provider:</strong> Click "Add" and enter:
+            <li><strong>Configurar modelos:</strong> Entrá en Ajustes → Configurar modelos de IA...</li>
+            <li><strong>Añadir proveedor:</strong> Hacé clic en "Añadir" e introducí:
                 <ul>
-                    <li>Friendly Name (e.g., "My Mistral")</li>
-                    <li>Provider name (Mistral, OpenAI, Groq, Ollama)</li>
-                    <li>Endpoint URL (pre-filled for common providers)</li>
-                    <li>API Key (required for cloud providers, optional for Ollama)</li>
-                    <li>Model Name (e.g., mistral-medium, gpt-4, llama3)</li>
-                    <li>Temperature and Max Tokens (adjustable)</li>
+                    <li>Nombre descriptivo (por ejemplo, "Mi Mistral")</li>
+                    <li>Nombre del proveedor (Mistral, OpenAI, Groq, Ollama)</li>
+                    <li>URL del endpoint (precargada para proveedores comunes)</li>
+                    <li>Clave de API (obligatoria para proveedores en la nube; opcional para Ollama)</li>
+                    <li>Nombre del modelo (por ejemplo, mistral-medium, gpt-4, llama3)</li>
+                    <li>Temperatura y tokens máximos (ajustables)</li>
                 </ul>
             </li>
-            <li><strong>Set Active:</strong> Select a model and click "Set Active"</li>
-            <li><strong>Check Status:</strong> Settings → Check AI Model Status shows:
+            <li><strong>Establecer activo:</strong> Seleccioná un modelo y hacé clic en "Establecer activo"</li>
+            <li><strong>Verificar estado:</strong> Ajustes → Verificar el estado del modelo de IA muestra:
                 <ul>
-                    <li>Currently active model details</li>
-                    <li>API key status (green if set, red if missing)</li>
-                    <li>Warnings for cloud providers missing keys</li>
+                    <li>Detalles del modelo actualmente activo</li>
+                    <li>Estado de la clave de API (verde si está configurada, rojo si falta)</li>
+                    <li>Advertencias para proveedores en la nube sin clave</li>
                 </ul>
             </li>
         </ol>
