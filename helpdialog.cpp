@@ -124,19 +124,19 @@ void HelpDialog::setupInstructions()
         <h3>Uso básico</h3>
         <ol>
             <li><strong>Seleccionar un mazo</strong> - Elegir entre los mazos de tarot disponibles en el menú desplegable.</li>
-            <li><strong>Elegir una tirada</strong> - Seleccionar el tipo de lectura que querés realizar.</li>
-            <li><strong>Barajar</strong> - Hacé clic en el botón Barajar para aleatorizar las cartas.</li>
-            <li><strong>Tirar cartas</strong> - Hacé clic en Tirar cartas para disponer la tirada.</li>
-            <li><strong>Obtener lectura</strong> - Hacé clic en Obtener lectura para recibir una interpretación de la IA.</li>
+            <li><strong>Elegir una tirada</strong> - Seleccionar el tipo de lectura que quieres realizar.</li>
+            <li><strong>Barajar</strong> - Haz clic en el botón Barajar para aleatorizar las cartas.</li>
+            <li><strong>Tirar cartas</strong> - Haz clic en Tirar cartas para disponer la tirada.</li>
+            <li><strong>Obtener lectura</strong> - Haz clic en Obtener lectura para recibir una interpretación de la IA.</li>
         </ol>
 
         <h3>Barajado interactivo</h3>
         <p>El sistema de barajado único de TarotCaster crea una conexión personal con tu lectura:</p>
         <ol>
-            <li>Cuando presionás "Barajar", el cursor cambia a una mira</li>
-            <li>Mové el cursor por la pantalla para reunir entropía e infundir tu energía</li>
+            <li>Cuando presionas "Barajar", el cursor cambia a una mira</li>
+            <li>Mueve el cursor por la pantalla para reunir entropía e infundir tu energía</li>
             <li>Este movimiento crea un patrón de barajado único según tu interacción personal</li>
-            <li>Cuando estés listo, presioná "Detener barajado" para completar el proceso</li>
+            <li>Cuando estés listo, presiona "Detener barajado" para completar el proceso</li>
             <li>Después, "Tirar cartas" para disponer la tirada</li>
         </ol>
         <p>Este enfoque interactivo crea una conexión más fuerte entre vos y tu lectura,
@@ -146,29 +146,29 @@ void HelpDialog::setupInstructions()
         <ol>
             <li><strong>Prepará tu tirada física</strong>
                 <ul>
-                    <li>Disponé tus cartas de tarot físicas en la posición deseada de la tirada</li>
-                    <li>Anotá qué carta (00-77) va en cada posición</li>
-                    <li>Anotá si cada carta está derecha o invertida</li>
+                    <li>Coloca tus cartas de tarot físicas en la posición deseada de la tirada</li>
+                    <li>Anota qué carta (00-77) va en cada posición</li>
+                    <li>Anota si cada carta está derecha o invertida</li>
                 </ul>
             </li>
             <li><strong>Abrir el diálogo de importación</strong>
                 <ul>
-                    <li>Desde la barra de menú principal, entrá en <strong>Herramientas → Importar tirada física</strong></li>
-                    <li>Asegurate de haber seleccionado el mazo y la tirada de destino desde la ventana principal antes de abrir este diálogo</li>
+                    <li>Desde la barra de menú principal, entra en <strong>Herramientas → Importar tirada física</strong></li>
+                    <li>Asegúrate de haber seleccionado el mazo y la tirada de destino desde la ventana principal antes de abrir este diálogo</li>
                 </ul>
             </li>
             <li><strong>Asignar cartas a posiciones</strong>
                 <ul>
-                    <li><strong>Panel izquierdo (Cartas disponibles):</strong> Seleccioná una carta de la lista (00-77 con nombres de cartas)</li>
-                    <li><strong>Panel derecho (Posiciones de la tirada):</strong> Hacé clic en una posición para seleccionarla</li>
-                    <li>Marcá <strong>"Invertida"</strong> si la carta física está invertida</li>
-                    <li>Hacé clic en <strong>"Asignar carta a la posición"</strong> para asignar la carta seleccionada a la posición elegida</li>
+                    <li><strong>Panel izquierdo (Cartas disponibles):</strong> Selecciona una carta de la lista (00-77 con nombres de cartas)</li>
+                    <li><strong>Panel derecho (Posiciones de la tirada):</strong> Haz clic en una posición para seleccionarla</li>
+                    <li>Marca <strong>"Invertida"</strong> si la carta física está invertida</li>
+                    <li>Haz clic en <strong>"Asignar carta a la posición"</strong> para asignar la carta seleccionada a la posición elegida</li>
                 </ul>
             </li>
             <li><strong>Verificar asignaciones</strong>
                 <ul>
                     <li>El panel derecho se actualiza para mostrar qué carta está asignada a cada posición</li>
-                    <li>No podés asignar el mismo número de carta a varias posiciones</li>
+                    <li>No puedes asignar el mismo número de carta a varias posiciones</li>
                 </ul>
             </li>
             <li><strong>Completar todas las posiciones</strong>
@@ -179,8 +179,8 @@ void HelpDialog::setupInstructions()
             </li>
             <li><strong>Guardar la lectura importada</strong>
                 <ul>
-                    <li>Hacé clic en <strong>"Guardar"</strong> al final del diálogo</li>
-                    <li>Elegí una ubicación y un nombre de archivo (usa por defecto la extensión .tarot)</li>
+                    <li>Haz clic en <strong>"Guardar"</strong> al final del diálogo</li>
+                    <li>Elige una ubicación y un nombre de archivo (usa por defecto la extensión .tarot)</li>
                     <li>La lectura se guarda como un archivo .tarot estándar</li>
                 </ul>
             </li>
@@ -194,33 +194,33 @@ void HelpDialog::setupInstructions()
 
         <h3>Interpretación con IA</h3>
         <p>TarotCaster usa modelos de lenguaje de Mistral AI para ofrecer interpretaciones de tarot.
-        Para usar esta función con Mistral, necesitás una clave de API gratuita:</p>
+        Para usar esta función con Mistral, necesitas una clave de API gratuita:</p>
         <ol>
             <li>Visitá <a href="https://console.mistral.ai/">https://console.mistral.ai/</a> para crear una cuenta gratuita</li>
             <li>Generá una clave de API en tu panel de Mistral AI</li>
-            <li>Introducila en TarotCaster desde Ajustes → Configurar modelos de IA...</li>
+            <li>Introduce la en TarotCaster desde Ajustes → Configurar modelos de IA...</li>
         </ol>
         <p>El plan gratuito ofrece acceso suficiente para lecturas de tarot personales.</p>
 
         <h3>Opciones</h3>
         <ul>
             <li><strong>Permitir cartas invertidas</strong> - Al marcar esta opción, las cartas pueden aparecer boca abajo, agregando significados adicionales.</li>
-            <li><strong>Guardar/cargar</strong> - Usá el menú Archivo para guardar lecturas y consultarlas después.</li>
-            <li><strong>Clave de API</strong> - Configurá tu clave de Mistral AI en Ajustes → Configurar modelos de IA para habilitar las interpretaciones.</li>
+            <li><strong>Guardar/cargar</strong> - Usa el menú Archivo para guardar lecturas y consultarlas después.</li>
+            <li><strong>Clave de API</strong> - Configura tu clave de Mistral AI en Ajustes → Configurar modelos de IA para habilitar las interpretaciones.</li>
         </ul>
 
         <h3>Consejos para mejores lecturas</h3>
         <ul>
             <li>Concentrate en una pregunta o situación específica antes de barajar.</li>
             <li>Dedica tiempo a reflexionar sobre cada carta antes de solicitar una interpretación.</li>
-            <li>Recordá que el tarot es una herramienta de reflexión y conocimiento, no una predicción absoluta.</li>
+            <li>Recuerda que el tarot es una herramienta de reflexión y conocimiento, no una predicción absoluta.</li>
         </ul>
 
         <h3>Selector de modelos de IA multiproveedor</h3>
         <p>TarotCaster ahora admite varios proveedores de IA para interpretaciones de tarot flexibles:</p>
         <ol>
-            <li><strong>Configurar modelos:</strong> Entrá en Ajustes → Configurar modelos de IA...</li>
-            <li><strong>Añadir proveedor:</strong> Hacé clic en "Añadir" e introducí:
+            <li><strong>Configurar modelos:</strong> Entra en Ajustes → Configurar modelos de IA...</li>
+            <li><strong>Añadir proveedor:</strong> Haz clic en "Añadir" e introduce:
                 <ul>
                     <li>Nombre descriptivo (por ejemplo, "Mi Mistral")</li>
                     <li>Nombre del proveedor (Mistral, OpenAI, Groq, Ollama)</li>
@@ -230,7 +230,7 @@ void HelpDialog::setupInstructions()
                     <li>Temperatura y tokens máximos (ajustables)</li>
                 </ul>
             </li>
-            <li><strong>Establecer activo:</strong> Seleccioná un modelo y hacé clic en "Establecer activo"</li>
+            <li><strong>Establecer activo:</strong> Selecciona un modelo y haz clic en "Establecer activo"</li>
             <li><strong>Verificar estado:</strong> Ajustes → Verificar el estado del modelo de IA muestra:
                 <ul>
                     <li>Detalles del modelo actualmente activo</li>

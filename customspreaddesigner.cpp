@@ -58,14 +58,14 @@ void CustomSpreadDesigner::setupUI()
     QLabel* instructionsLabel = new QLabel(this);
     instructionsLabel->setText(
         "Instrucciones:\n"
-        "- Hacé clic en 'Agregar carta' para agregar una nueva posición.\n"
-        "- Hacé clic en una posición de la lista 'Posiciones definidas' para ver o editar\n"
+        "- Haz clic en 'Agregar carta' para agregar una nueva posición.\n"
+        "- Haz clic en una posición de la lista 'Posiciones definidas' para ver o editar\n"
         " su nombre y significancia.\n"
-        "- Completá el nombre y la significancia antes de agregar la siguiente carta\n"
+        "- Completa el nombre y la significancia antes de agregar la siguiente carta\n"
         " o guardar.\n"
         "- Podés reorganizar las cartas en la escena arrastrándolas.\n"
         "- Podés seleccionar cartas en la escena haciendo clic en los elementos de 'Posiciones definidas'.\n"
-        "- Presioná 'Guardar tirada' cuando termines."
+        "- Presiona 'Guardar tirada' cuando termines."
     );
     instructionsLabel->setWordWrap(true);
     //instructionsLabel->setStyleSheet("color: #444; font-style: italic; font-size: 11pt;");
@@ -394,7 +394,7 @@ bool CustomSpreadDesigner::validateSpread()
     }
 
     if (m_positions.isEmpty()) {
-        QMessageBox::warning(this, "Error de validación", "Agregá al menos una posición a la tirada.");
+        QMessageBox::warning(this, "Error de validación", "Agrega al menos una posición a la tirada.");
         return false;
     }
 
@@ -501,7 +501,7 @@ void CustomSpreadDesigner::manageCustomSpreads()
             QMessageBox::StandardButton confirm = QMessageBox::question(
                 &dialog,
                 "Confirmar eliminación",
-                QString("¿Estás seguro de que querés eliminar la tirada '%1'?").arg(spreadName),
+                QString("¿Estás seguro de que quieres eliminar la tirada '%1'?").arg(spreadName),
                 QMessageBox::Yes | QMessageBox::No
                 );
 

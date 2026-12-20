@@ -341,7 +341,7 @@ void ImportPhysicalDialog::onAssignClicked()
     for (const auto& card : m_assignedCards) {
         if (card.number == cardNumber && card.position != m_currentSelectedPosition) {
             QMessageBox::warning(this, "Carta duplicada",
-                QString("La carta %1 ya está asignada a la posición %2.\nEliminála primero o elegí otra carta.")
+                QString("La carta %1 ya está asignada a la posición %2.\nEliminala primero o elige otra carta.")
                 .arg(cardNumber).arg(card.position));
             return;
         }

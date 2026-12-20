@@ -210,7 +210,7 @@ void ModelSelectorDialog::onDeleteClicked()
 
     QString name = current->text();
     int ret = QMessageBox::question(this, tr("Eliminar modelo"),
-                                    tr("¿Estás seguro de que querés eliminar el modelo '%1'?").arg(name),
+                                    tr("¿Estás seguro de que quieres eliminar el modelo '%1'?").arg(name),
                                     QMessageBox::Yes | QMessageBox::No);
     if (ret != QMessageBox::Yes) return;
 
