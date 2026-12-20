@@ -571,22 +571,22 @@ QVector<TarotScene::CustomSpread> TarotScene::defaultSpanishSpreads() const
     };
 
     addSpread(
-        "El Mensaje del Día",
-        "Tirada clásica de una sola carta: respuesta directa, consejo del día o mensaje central.",
+        "Tirada de una carta",
+        "Tirada clásica de una sola carta: respuesta directa a una pregunta o orientación general.",
         {center},
-        {"El Mensaje"},
-        {"La respuesta directa a tu pregunta o el consejo central del día."}
+        {"La carta"},
+        {"La respuesta directa a tu pregunta o la orientación central."}
     );
 
     addSpread(
-        "El Hilo del Tiempo",
+        "Tirada de tres cartas",
         "Tirada clásica de tres cartas: pasado, presente y futuro. Se lee de izquierda a derecha.",
         {
             QPointF(center.x() - cardWidth - horizontalSpacing, center.y()),
             center,
             QPointF(center.x() + cardWidth + horizontalSpacing, center.y())
         },
-        {"El Pasado", "El Presente", "El Futuro"},
+        {"Pasado", "Presente", "Futuro"},
         {
             "Lo que dio origen a la situación actual.",
             "Dónde te encuentras ahora mismo.",
@@ -595,12 +595,12 @@ QVector<TarotScene::CustomSpread> TarotScene::defaultSpanishSpreads() const
     );
 
     addSpread(
-        "Cruz Celta Ancestral",
+        "Cruz celta",
         "Tirada clásica de diez cartas. Primero se lee la cruz y después el bastón de la derecha.",
         getCelticCrossPositions(),
         {
-            "El Presente", "El Desafío", "La Base", "El Pasado", "La Corona",
-            "El Futuro", "Tú Mismo", "El Entorno", "Esperanzas y Temores", "El Resultado"
+            "Presente", "Desafío", "Base", "Pasado", "Corona",
+            "Futuro", "Tú mismo", "Entorno", "Esperanzas y temores", "Resultado"
         },
         {
             "La situación actual y el centro del asunto.",
@@ -617,12 +617,12 @@ QVector<TarotScene::CustomSpread> TarotScene::defaultSpanishSpreads() const
     );
 
     addSpread(
-        "Herradura del Camino",
+        "Herradura",
         "Tirada de siete cartas en forma de herradura, para examinar un problema y su solución.",
         getHorseshoePositions(),
         {
-            "El Pasado", "El Presente", "Influencias Ocultas", "Obstáculos",
-            "Influencias Externas", "Consejo", "El Resultado"
+            "Pasado", "Presente", "Influencias ocultas", "Obstáculos",
+            "Influencias externas", "Consejo", "Resultado"
         },
         {
             "Lo que llevó a la situación actual.",
@@ -636,7 +636,7 @@ QVector<TarotScene::CustomSpread> TarotScene::defaultSpanishSpreads() const
     );
 
     addSpread(
-        "La Rueda del Zodiaco",
+        "Rueda zodiacal",
         "Tirada de doce cartas en círculo, una por cada casa astrológica.",
         getZodiacPositions(),
         {
@@ -699,39 +699,85 @@ QVector<TarotScene::CustomSpread> TarotScene::getCustomSpreads() const
         }
     }
 
-    if (!spreads.isEmpty()) {
-        return spreads;
-    }
+    bool saveSpreads = false;
+    if (spreads.isEmpty()) {
+        spreads = defaultSpanishSpreads();
+        saveSpreads = true;
+    } else {
+        const QHash<QString, QString> legacySpreadNames = {
+            {"El Mensaje del Día", "Tirada de una carta"},
+            {"El Hilo del Tiempo", "Tirada de tres cartas"},
+            {"Cruz Celta Ancestral", "Cruz celta"},
+            {"Herradura del Camino", "Herradura"},
+            {"La Rueda del Zodiaco", "Rueda zodiacal"}
+        };
+        const QHash<QString, QString> legacyPositionNames = {
+            {"El Mensaje", "La carta"},
+            {"El Pasado", "Pasado"},
+            {"El Presente", "Presente"},
+            {"El Futuro", "Futuro"},
+            {"El Desafío", "Desafío"},
+            {"La Base", "Base"},
+            {"La Corona", "Corona"},
+            {"Tú Mismo", "Tú mismo"},
+            {"El Entorno", "Entorno"},
+            {"Esperanzas y Temores", "Esperanzas y temores"},
+            {"El Resultado", "Resultado"},
+            {"Influencias Ocultas", "Influencias ocultas"},
+            {"Influencias Externas", "Influencias externas"}
+        };
 
-    spreads = defaultSpanishSpreads();
-    QDir().mkpath(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation));
-    QJsonArray spreadsArray;
-    for (const auto& spread : spreads) {
-        QJsonObject spreadObj;
-        spreadObj["name"] = spread.name;
-        spreadObj["description"] = spread.description;
-        QJsonArray positionsArray;
-        for (const auto& pos : spread.positions) {
-            QJsonObject posObj;
-            posObj["number"] = pos.number;
-            posObj["name"] = pos.name;
-            posObj["significance"] = pos.significance;
-            posObj["x"] = pos.x;
-            posObj["y"] = pos.y;
-            positionsArray.append(posObj);
+        for (auto& spread : spreads) {
+            auto spreadIt = legacySpreadNames.constFind(spread.name);
+            if (spreadIt == legacySpreadNames.constEnd())
+                continue;
+
+            spread.name = spreadIt.value();
+            if (spread.description == "Tirada clásica de una sola carta: respuesta directa, consejo del día o mensaje central.")
+                spread.description = "Tirada clásica de una sola carta: respuesta directa a una pregunta o orientación general.";
+
+            for (auto& pos : spread.positions) {
+                auto posIt = legacyPositionNames.constFind(pos.name);
+                if (posIt != legacyPositionNames.constEnd())
+                    pos.name = posIt.value();
+                if (pos.significance == "La respuesta directa a tu pregunta o el consejo central del día.")
+                    pos.significance = "La respuesta directa a tu pregunta o la orientación central.";
+            }
+            saveSpreads = true;
         }
-        spreadObj["positions"] = positionsArray;
-        spreadsArray.append(spreadObj);
     }
 
-    QFile output(path);
-    if (output.open(QIODevice::WriteOnly)) {
-        output.write(QJsonDocument(spreadsArray).toJson(QJsonDocument::Indented));
-        output.close();
+    if (saveSpreads) {
+        QDir().mkpath(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation));
+        QJsonArray spreadsArray;
+        for (const auto& spread : spreads) {
+            QJsonObject spreadObj;
+            spreadObj["name"] = spread.name;
+            spreadObj["description"] = spread.description;
+            QJsonArray positionsArray;
+            for (const auto& pos : spread.positions) {
+                QJsonObject posObj;
+                posObj["number"] = pos.number;
+                posObj["name"] = pos.name;
+                posObj["significance"] = pos.significance;
+                posObj["x"] = pos.x;
+                posObj["y"] = pos.y;
+                positionsArray.append(posObj);
+            }
+            spreadObj["positions"] = positionsArray;
+            spreadsArray.append(spreadObj);
+        }
+
+        QFile output(path);
+        if (output.open(QIODevice::WriteOnly)) {
+            output.write(QJsonDocument(spreadsArray).toJson(QJsonDocument::Indented));
+            output.close();
+        }
     }
 
     return spreads;
 }
+
 
 bool TarotScene::displayCustomSpread(const QString& spreadName)
 {

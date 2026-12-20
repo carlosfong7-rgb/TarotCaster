@@ -115,7 +115,7 @@ const QMap<QString, QString> tarotNames = {
     {"77", "Rey de Oros"}
 };
 
-QString g_currentSpreadName = "El Mensaje del Día";
+QString g_currentSpreadName = "Tirada de una carta";
 bool g_isCustomSpread = true;
 QString g_currentDeckName = "Rider-Waite original";
 int g_currentSpreadType = -1;  // optional, for JSON

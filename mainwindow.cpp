@@ -607,15 +607,16 @@ void MainWindow::onDealClicked() {
     QString currentSpread = dockControls->spreadSelector->currentText();
 
     // Check for built-in spreads first
-    if (currentSpread == "Una carta") {
+    const bool isCustomSpread = dockControls->getSpreadSelector()->currentData().toString() == "custom";
+    if (!isCustomSpread && currentSpread == "Una carta") {
         tarotScene->displaySingleCard();
-    } else if (currentSpread == "Tres cartas") {
+    } else if (!isCustomSpread && currentSpread == "Tres cartas") {
         tarotScene->displayThreeCardSpread();
-    } else if (currentSpread == "Herradura") {
+    } else if (!isCustomSpread && currentSpread == "Herradura") {
         tarotScene->displayHorseshoeSpread();
-    } else if (currentSpread == "Rueda zodiacal") {
+    } else if (!isCustomSpread && currentSpread == "Rueda zodiacal") {
         tarotScene->displayZodiacSpread();
-    } else if (currentSpread == "Cruz celta") {
+    } else if (!isCustomSpread && currentSpread == "Cruz celta") {
         tarotScene->displayCelticCross();
     } else {
         // Check if it's a custom spread by trying to display it through our method

@@ -91,7 +91,7 @@ void HelpDialog::setupAbout()
     <p>Funciones:</p>
     <ul>
         <li>Variedad de mazos de tarot (Rider-Waite, Marseille, Visconti, Sola Busca)</li>
-        <li>Diferentes disposiciones de tiradas (1 carta, 3 cartas, Cruz Celta, Herradura, Personalizada)</li>
+        <li>Diferentes disposiciones de tiradas (Tirada de una carta, Tirada de tres cartas, Cruz celta, Herradura, Rueda zodiacal y personalizadas)</li>
         <li>Interpretaciones de lecturas con IA (Mistral, OpenAI, Groq, Ollama)</li>
         <li>Guardar y cargar lecturas en formato JSON</li>
         <li>Diseñador de tiradas personalizadas con arrastrar y soltar</li>
@@ -255,12 +255,12 @@ void HelpDialog::setupSpreads()
         <h2 align="center">Disposiciones de tiradas de tarot</h2>
         <hr>
 
-        <h3>Una carta</h3>
+        <h3>Tirada de una carta</h3>
         <p>La tirada más sencilla: se saca una sola carta para responder una pregunta específica o proporcionar una idea para el día.</p>
         <p><strong>Posición:</strong> Una carta que representa la respuesta o la idea.</p>
         <p>Esta tirada es ideal para orientación diaria, preguntas rápidas o cuando necesitas una respuesta directa sin la complejidad de varias cartas interactuando.</p>
 
-        <h3>Tres cartas</h3>
+        <h3>Tirada de tres cartas</h3>
         <p>Una tirada versátil que puede representar pasado-presente-futuro, mente-cuerpo-espíritu o situación-acción-resultado.</p>
         <p><strong>Disposición:</strong> Tres cartas en fila horizontal, leídas de izquierda a derecha.</p>
         <p><strong>Posiciones:</strong></p>
@@ -271,10 +271,10 @@ void HelpDialog::setupSpreads()
         </ol>
         <p>Esta tirada es excelente para obtener perspectiva sobre el desarrollo de una situación a lo largo del tiempo o para entender diferentes aspectos de una pregunta.</p>
 
-        <h3>Cruz Celta</h3>
+        <h3>Cruz celta</h3>
         <p>Una tirada completa de 10 cartas que ofrece una visión detallada de una situación. Esta tirada clásica presenta un panorama completo de las influencias que rodean tu pregunta.</p>
         <p><strong>Disposición:</strong> Las primeras seis cartas forman una cruz, y las cartas 7-10 están en una línea vertical a la derecha.</p>
-        <img src="qrc:/images/celtic_cross.svg" alt="Disposición de Cruz Celta" style="display: block; margin: 0 auto; max-width: 80%;">
+        <img src="qrc:/images/celtic_cross.svg" alt="Disposición de Cruz celta" style="display: block; margin: 0 auto; max-width: 80%;">
         <p><strong>Posiciones:</strong></p>
         <ol>
             <li><strong>Presente</strong> - El centro de la cruz, que representa tu situación actual o el problema central.</li>
@@ -283,12 +283,12 @@ void HelpDialog::setupSpreads()
             <li><strong>Pasado Reciente</strong> - A la izquierda del centro, muestra eventos o influencias recientes que aún afectan la situación pero están comenzando a desvanecerse.</li>
             <li><strong>Corona</strong> - Sobre el centro, representa tus esperanzas, metas o el mejor resultado posible según las circunstancias actuales.</li>
             <li><strong>Futuro Próximo</strong> - A la derecha del centro, muestra influencias o eventos próximos que pronto entrarán en juego.</li>
-            <li><strong>Tú Mismo</strong> - La carta inferior del bastón (línea vertical a la derecha), que representa tu actitud, enfoque o cómo te ves en esta situación.</li>
+            <li><strong>Tú mismo</strong> - La carta inferior del bastón (línea vertical a la derecha), que representa tu actitud, enfoque o cómo te ves en esta situación.</li>
             <li><strong>Entorno</strong> - Segunda desde abajo en el bastón, muestra influencias externas, actitudes de otras personas o el entorno que rodea la pregunta.</li>
-            <li><strong>Esperanzas/Temores</strong> - Tercera desde abajo en el bastón, revela tus expectativas, lo que esperas o lo que temes que pueda ocurrir.</li>
+            <li><strong>Esperanzas y temores</strong> - Tercera desde abajo en el bastón, revela tus expectativas, lo que esperas o lo que temes que pueda ocurrir.</li>
             <li><strong>Resultado</strong> - La carta superior del bastón, muestra el resultado final o la culminación de todas las energías de la tirada si se mantiene el curso actual.</li>
         </ol>
-        <p>La Cruz Celta ofrece una visión completa de tu situación, examinándola desde múltiples ángulos y periodos de tiempo. Es especialmente útil para preguntas complejas con muchos factores en juego.</p>
+        <p>La cruz celta ofrece una visión completa de tu situación, examinándola desde múltiples ángulos y periodos de tiempo. Es especialmente útil para preguntas complejas con muchos factores en juego.</p>
 
         <h3>Herradura</h3>
         <p>Una tirada de 7 cartas en forma de herradura, centrada en un problema específico y su solución.</p>
@@ -298,18 +298,18 @@ void HelpDialog::setupSpreads()
         <ol>
             <li><strong>Pasado</strong> - Posición inferior izquierda, que muestra lo que llevó a la situación actual. Esta carta revela los orígenes de tu pregunta o problema.</li>
             <li><strong>Presente</strong> - Segunda posición, subiendo, que representa la situación actual y las circunstancias inmediatas que estás tratando.</li>
-            <li><strong>Influencias Ocultas</strong> - Tercera posición, que revela factores de los que quizá no seas consciente y que están afectando la situación. Pueden ser motivaciones subconscientes o fuerzas externas que actúan entre bastidores.</li>
+            <li><strong>Influencias ocultas</strong> - Tercera posición, que revela factores de los que quizá no seas consciente y que están afectando la situación. Pueden ser motivaciones subconscientes o fuerzas externas que actúan entre bastidores.</li>
             <li><strong>Obstáculos</strong> - Posición superior central (ápice de la herradura), que muestra los desafíos o barreras principales que necesitas superar. A menudo es la carta más importante de la tirada.</li>
-            <li><strong>Influencias Externas</strong> - Quinta posición, bajando, que representa factores externos, la opinión de otras personas o condiciones ambientales que afectan tu situación.</li>
+            <li><strong>Influencias externas</strong> - Quinta posición, bajando, que representa factores externos, la opinión de otras personas o condiciones ambientales que afectan tu situación.</li>
             <li><strong>Consejo</strong> - Sexta posición, que ofrece orientación o sugiere acciones para ayudar a resolver la situación. Esta carta ofrece pasos prácticos a considerar.</li>
             <li><strong>Resultado</strong> - Posición inferior derecha, que muestra el resultado probable si sigues el camino indicado por la tirada. Esta carta revela una posible resolución.</li>
         </ol>
-        <p>La tirada de Herradura es especialmente efectiva para resolver problemas, ya que identifica claramente los obstáculos y ofrece consejos específicos para avanzar.</p>
+        <p>La tirada de herradura es especialmente efectiva para resolver problemas, ya que identifica claramente los obstáculos y ofrece consejos específicos para avanzar.</p>
 
-        <h3>Tirada Zodiacal</h3>
+        <h3>Rueda zodiacal</h3>
         <p>Una tirada de 12 cartas, donde cada posición representa una casa del zodiaco, proporcionando información sobre diferentes áreas de la vida.</p>
         <p><strong>Disposición:</strong> Las cartas se disponen en círculo, comenzando en la posición de las 9 en punto (que representa la casa 1) y avanzando en sentido horario alrededor del círculo.</p>
-        <img src="qrc:/images/zodiac.svg" alt="Disposición Zodiacal" style="display: block; margin: 0 auto; max-width: 80%;">
+        <img src="qrc:/images/zodiac.svg" alt="Disposición de Rueda zodiacal" style="display: block; margin: 0 auto; max-width: 80%;">
         <p><strong>Posiciones y significados de las casas:</strong></p>
         <ol>
             <li><strong>Casa 1 (Aries)</strong> - Yo, identidad, apariencia, comienzos. Esta carta refleja tu enfoque personal hacia la vida y cómo te presentas al mundo.</li>
@@ -325,7 +325,7 @@ void HelpDialog::setupSpreads()
             <li><strong>Casa 11 (Acuario)</strong> - Amigos, grupos, esperanzas, causas humanitarias. Esta carta muestra tus conexiones sociales y tus ideales para el futuro.</li>
             <li><strong>Casa 12 (Piscis)</strong> - Inconsciente, espiritualidad, enemigos ocultos, autosabotaje. Esta posición revela tu camino espiritual y patrones inconscientes.</li>
         </ol>
-        <p>Desde una perspectiva de tarot, la tirada Zodiacal ofrece una lectura de vida completa, que toca todas las áreas importantes de la existencia. A diferencia de otras tiradas que se centran en una pregunta específica, esta tirada da una visión general de tus circunstancias vitales actuales y tu potencial.</p>
+        <p>Desde una perspectiva de tarot, la rueda zodiacal ofrece una lectura de vida completa, que toca todas las áreas importantes de la existencia. A diferencia de otras tiradas que se centran en una pregunta específica, esta tirada da una visión general de tus circunstancias vitales actuales y tu potencial.</p>
         <p>Cada posición de casa combina la energía de su signo zodiacal correspondiente con el significado de la carta de tarot que cae ahí. Por ejemplo, una carta de Fuerza en la Casa 10 sugeriría éxito profesional mediante paciencia y fortaleza interior, mientras que la Torre en la Casa 4 podría indicar cambios drásticos en tu vida hogareña o en tu base emocional.</p>
         <p>Esta tirada es ideal para lecturas anuales, exploración del camino de la vida o cuando buscas orientación en múltiples áreas de la vida simultáneamente.</p>
     )";
@@ -570,7 +570,7 @@ void HelpDialog::setupChangelogHelp()
         <h4>Escalado dinámico de cartas</h4>
         <ul>
             <li><strong>Según resolución:</strong> las cartas ahora se escalan dinámicamente: 10% del ancho de la pantalla y 15% del alto, en lugar de usar 150x225 píxeles fijo.</li>
-            <li><strong>Tiradas adaptables:</strong> Cruz Celta, Herradura y Zodiaco ajustan automáticamente el espaciado y las posiciones según el tamaño de las cartas.</li>
+            <li><strong>Tiradas adaptables:</strong> Cruz celta, Herradura y Rueda zodiacal ajustan automáticamente el espaciado y las posiciones según el tamaño de las cartas.</li>
             <li><strong>Vista de mazo completa:</strong> el número de cartas por fila se calcula según el ancho de la pantalla (6 a 10 cartas).</li>
             <li><strong>Renderizado nítido:</strong> opciones de renderizado optimizados para imágenes claras en todas las pantallas.</li>
         </ul>
