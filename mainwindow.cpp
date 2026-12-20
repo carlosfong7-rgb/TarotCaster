@@ -501,7 +501,7 @@ void MainWindow::createDocks() {
     });
     rightLayout->addWidget(openJournalButton);
 
-    // Cambiar mazo button
+    // Switch Deck button
     switchDeckButton = new QPushButton("Cambiar mazo", this);
     switchDeckButton->setToolTip("Ver tu tirada con otro mazo");
     connect(switchDeckButton, &QPushButton::clicked,
