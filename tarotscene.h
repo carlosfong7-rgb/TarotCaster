@@ -218,6 +218,7 @@ private:
     QVector<QPointF> getCelticCrossPositions() const;
     QVector<QPointF> getHorseshoePositions() const;
     QVector<QPointF> getZodiacPositions() const;
+    QVector<CustomSpread> defaultSpanishSpreads() const;
 public:
     void showExtraCardPopup(int cardNumber, bool reversed);
 private:

@@ -18,7 +18,7 @@ class DockControls : public QWidget
 {
     Q_OBJECT
 public:
-    explicit DockControls(QWidget *parent = nullptr);
+    explicit DockControls(TarotScene* scene, QWidget *parent = nullptr);
     ~DockControls();
     // Getters for the controls
     QComboBox* getDeckSelector() const { return deckSelector; }
@@ -67,7 +67,7 @@ public:
 
 private:
     void loadAvailableDecks();
-    TarotScene* tarotScene;
+    TarotScene* tarotScene = nullptr;
 
 private:
     QSlider* zoomSlider;

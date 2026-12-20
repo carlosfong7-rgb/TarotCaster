@@ -544,46 +544,190 @@ bool TarotScene::saveCustomSpread(const TarotScene::CustomSpread& spread)
 }
 
 
-QVector<TarotScene::CustomSpread> TarotScene::getCustomSpreads() const
+QVector<TarotScene::CustomSpread> TarotScene::defaultSpanishSpreads() const
 {
     QVector<CustomSpread> spreads;
+    QPointF center = sceneRect().center();
+    qreal cardWidth = getCardWidth();
+    qreal horizontalSpacing = getHorizontalSpacing();
 
-    // Load spreads from file
-    QFile file(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + "/custom_spreads.json");
-    if (!file.exists() || !file.open(QIODevice::ReadOnly)) {
+    auto addSpread = [&](const QString& name, const QString& description,
+                         const QVector<QPointF>& points,
+                         const QStringList& names,
+                         const QStringList& significances) {
+        CustomSpread spread;
+        spread.name = name;
+        spread.description = description;
+        for (int i = 0; i < points.size(); ++i) {
+            CustomSpreadPosition pos;
+            pos.number = i + 1;
+            pos.name = names.value(i);
+            pos.significance = significances.value(i);
+            pos.x = points[i].x();
+            pos.y = points[i].y();
+            spread.positions.append(pos);
+        }
+        spreads.append(spread);
+    };
+
+    addSpread(
+        "El Mensaje del Día",
+        "Tirada clásica de una sola carta: respuesta directa, consejo del día o mensaje central.",
+        {center},
+        {"El Mensaje"},
+        {"La respuesta directa a tu pregunta o el consejo central del día."}
+    );
+
+    addSpread(
+        "El Hilo del Tiempo",
+        "Tirada clásica de tres cartas: pasado, presente y futuro. Se lee de izquierda a derecha.",
+        {
+            QPointF(center.x() - cardWidth - horizontalSpacing, center.y()),
+            center,
+            QPointF(center.x() + cardWidth + horizontalSpacing, center.y())
+        },
+        {"El Pasado", "El Presente", "El Futuro"},
+        {
+            "Lo que dio origen a la situación actual.",
+            "Dónde te encuentras ahora mismo.",
+            "Hacia donde se dirige la situación."
+        }
+    );
+
+    addSpread(
+        "Cruz Celta Ancestral",
+        "Tirada clásica de diez cartas. Primero se lee la cruz y después el bastón de la derecha.",
+        getCelticCrossPositions(),
+        {
+            "El Presente", "El Desafío", "La Base", "El Pasado", "La Corona",
+            "El Futuro", "Tú Mismo", "El Entorno", "Esperanzas y Temores", "El Resultado"
+        },
+        {
+            "La situación actual y el centro del asunto.",
+            "La fuerza u obstáculo que cruza la situación.",
+            "Las raíces y los cimientos de la situación.",
+            "Lo que ha llevado a la situación actual.",
+            "Metas, ideales y lo que se puede alcanzar.",
+            "La dirección inmediata de la situación.",
+            "Tu actitud, tus deseos y cómo te presentas.",
+            "Influencias externas, personas y circunstancias.",
+            "Lo que deseas o temes en el fondo.",
+            "El desenlace probable si se mantiene el rumbo."
+        }
+    );
+
+    addSpread(
+        "Herradura del Camino",
+        "Tirada de siete cartas en forma de herradura, para examinar un problema y su solución.",
+        getHorseshoePositions(),
+        {
+            "El Pasado", "El Presente", "Influencias Ocultas", "Obstáculos",
+            "Influencias Externas", "Consejo", "El Resultado"
+        },
+        {
+            "Lo que llevó a la situación actual.",
+            "La situación actual.",
+            "Factores que no son evidentes.",
+            "Dificultades que pueden aparecer.",
+            "Personas o circunstancias externas.",
+            "Orientación para avanzar.",
+            "El desenlace probable."
+        }
+    );
+
+    addSpread(
+        "La Rueda del Zodiaco",
+        "Tirada de doce cartas en círculo, una por cada casa astrológica.",
+        getZodiacPositions(),
+        {
+            "Aries (Casa 1)", "Tauro (Casa 2)", "Géminis (Casa 3)", "Cáncer (Casa 4)",
+            "Leo (Casa 5)", "Virgo (Casa 6)", "Libra (Casa 7)", "Escorpio (Casa 8)",
+            "Sagitario (Casa 9)", "Capricornio (Casa 10)", "Acuario (Casa 11)", "Piscis (Casa 12)"
+        },
+        {
+            "Yo, identidad, apariencia y comienzos.",
+            "Recursos, valores y seguridad material.",
+            "Comunicación, hermanos, viajes cortos y aprendizaje.",
+            "Hogar, familia, raíces y base emocional.",
+            "Creatividad, romance, hijos y placer.",
+            "Salud, rutina diaria, servicio y trabajo.",
+            "Pareja, matrimonio, acuerdos y socios.",
+            "Transformación, recursos compartidos e intimidad.",
+            "Estudios superiores, filosofía y viajes largos.",
+            "Carrera, imagen pública y logros.",
+            "Amistades, grupos, esperanzas e ideales.",
+            "Mundo interior, secretos y espiritualidad."
+        }
+    );
+
+    return spreads;
+}
+
+QVector<TarotScene::CustomSpread> TarotScene::getCustomSpreads() const
+{
+    QString path = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + "/custom_spreads.json";
+    QVector<CustomSpread> spreads;
+    QFile file(path);
+
+    if (file.exists() && file.open(QIODevice::ReadOnly)) {
+        QJsonDocument doc = QJsonDocument::fromJson(file.readAll());
+        file.close();
+        if (doc.isArray()) {
+            QJsonArray spreadsArray = doc.array();
+            for (const auto& spreadValue : spreadsArray) {
+                if (spreadValue.isObject()) {
+                    QJsonObject spreadObj = spreadValue.toObject();
+                    CustomSpread spread;
+                    spread.name = spreadObj["name"].toString();
+                    spread.description = spreadObj["description"].toString();
+                    QJsonArray positionsArray = spreadObj["positions"].toArray();
+                    for (const auto& posValue : positionsArray) {
+                        if (posValue.isObject()) {
+                            QJsonObject posObj = posValue.toObject();
+                            CustomSpreadPosition pos;
+                            pos.number = posObj["number"].toInt();
+                            pos.name = posObj["name"].toString();
+                            pos.significance = posObj["significance"].toString();
+                            pos.x = posObj["x"].toDouble();
+                            pos.y = posObj["y"].toDouble();
+                            spread.positions.append(pos);
+                        }
+                    }
+                    spreads.append(spread);
+                }
+            }
+        }
+    }
+
+    if (!spreads.isEmpty()) {
         return spreads;
     }
 
-    QJsonDocument doc = QJsonDocument::fromJson(file.readAll());
-    if (doc.isArray()) {
-        QJsonArray spreadsArray = doc.array();
-        for (const auto& spreadValue : spreadsArray) {
-            if (spreadValue.isObject()) {
-                QJsonObject spreadObj = spreadValue.toObject();
-
-                CustomSpread spread;
-                spread.name = spreadObj["name"].toString();
-                spread.description = spreadObj["description"].toString();
-
-                QJsonArray positionsArray = spreadObj["positions"].toArray();
-                for (const auto& posValue : positionsArray) {
-                    if (posValue.isObject()) {
-                        QJsonObject posObj = posValue.toObject();
-
-                        CustomSpreadPosition pos;
-                        pos.number = posObj["number"].toInt();
-                        pos.name = posObj["name"].toString();
-                        pos.significance = posObj["significance"].toString();
-                        pos.x = posObj["x"].toDouble();
-                        pos.y = posObj["y"].toDouble();
-
-                        spread.positions.append(pos);
-                    }
-                }
-
-                spreads.append(spread);
-            }
+    spreads = defaultSpanishSpreads();
+    QDir().mkpath(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation));
+    QJsonArray spreadsArray;
+    for (const auto& spread : spreads) {
+        QJsonObject spreadObj;
+        spreadObj["name"] = spread.name;
+        spreadObj["description"] = spread.description;
+        QJsonArray positionsArray;
+        for (const auto& pos : spread.positions) {
+            QJsonObject posObj;
+            posObj["number"] = pos.number;
+            posObj["name"] = pos.name;
+            posObj["significance"] = pos.significance;
+            posObj["x"] = pos.x;
+            posObj["y"] = pos.y;
+            positionsArray.append(posObj);
         }
+        spreadObj["positions"] = positionsArray;
+        spreadsArray.append(spreadObj);
+    }
+
+    QFile output(path);
+    if (output.open(QIODevice::WriteOnly)) {
+        output.write(QJsonDocument(spreadsArray).toJson(QJsonDocument::Indented));
+        output.close();
     }
 
     return spreads;

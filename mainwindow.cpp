@@ -457,7 +457,7 @@ void MainWindow::createDocks() {
     leftDock->setTitleBarWidget(leftDockTitle);
 
     // Content
-    dockControls = new DockControls(this);
+    dockControls = new DockControls(tarotScene, this);
     leftDock->setWidget(dockControls);
 
     addDockWidget(Qt::LeftDockWidgetArea, leftDock);

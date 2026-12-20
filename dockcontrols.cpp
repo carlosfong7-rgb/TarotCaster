@@ -5,13 +5,14 @@
 
 QRandomGenerator DockControls::randomGen;
 
-DockControls::DockControls(QWidget *parent)
+DockControls::DockControls(TarotScene* scene, QWidget *parent)
     : QWidget{parent},
       #ifdef GENTOO_BUILD
-      cardLoader("/usr/share/tarotcaster/decks/OriginalRiderWaite") // Initialize here
+      cardLoader("/usr/share/tarotcaster/decks/OriginalRiderWaite"),
       #else
-      cardLoader(QApplication::applicationDirPath() + "/decks/OriginalRiderWaite") // Initialize here
+      cardLoader(QApplication::applicationDirPath() + "/decks/OriginalRiderWaite"),
       #endif
+      tarotScene(scene)
 {
 
     generateSeed();
@@ -45,11 +46,6 @@ DockControls::DockControls(QWidget *parent)
     //QVBoxLayout* spreadLayout = new QVBoxLayout(spreadGroup);
     QLabel* spreadLabel = new QLabel("Selección de tirada", this);
     spreadSelector = new QComboBox(this);
-    spreadSelector->addItem("Una carta");
-    spreadSelector->addItem("Tres cartas");
-    spreadSelector->addItem("Cruz celta");
-    spreadSelector->addItem("Herradura");
-    spreadSelector->addItem("Rueda zodiacal");
     //add custom spreads
     if (tarotScene) {
         QVector<TarotScene::CustomSpread> customSpreads = tarotScene->getCustomSpreads();
@@ -59,6 +55,12 @@ DockControls::DockControls(QWidget *parent)
     } else {
     }
 
+    if (spreadSelector->count() > 0) {
+        spreadSelector->setCurrentIndex(0);
+        g_currentSpreadName = spreadSelector->currentText();
+        g_isCustomSpread = true;
+        g_currentSpreadType = -1;
+    }
 
     //
     layout->addWidget(spreadLabel);
