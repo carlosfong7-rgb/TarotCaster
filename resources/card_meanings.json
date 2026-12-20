@@ -34,7 +34,7 @@
                     "Behaving inappropriately"
                 ]
             }, 
-            "name": "The Fool", 
+            "name": "El Loco",
             "rank": 0, 
             "suit": "major"
         }, 
@@ -66,7 +66,7 @@
                     "Taking shortcuts"
                 ]
             }, 
-            "name": "The Magician", 
+            "name": "El Mago",
             "rank": 1, 
             "suit": "major"
         }, 
@@ -101,7 +101,7 @@
                     "Refusing to become involved, even when involvement is appropriate"
                 ]
             }, 
-            "name": "The Papess/High Priestess", 
+            "name": "La Papisa / La Suma Sacerdotisa",
             "rank": 2, 
             "suit": "major"
         }, 
@@ -137,7 +137,7 @@
                     "Being overcome by addictive behavior"
                 ]
             }, 
-            "name": "The Empress", 
+            "name": "La Emperatriz",
             "rank": 3, 
             "suit": "major"
         }, 
@@ -170,7 +170,7 @@
                     "Using overt force to achieve your goals and maintain order"
                 ]
             }, 
-            "name": "The Emperor", 
+            "name": "El Emperador",
             "rank": 4, 
             "suit": "major"
         }, 
@@ -205,7 +205,7 @@
                     "Restricting access to spiritual truths or the gods"
                 ]
             }, 
-            "name": "The Pope/Hierophant", 
+            "name": "El Papa / El Hierofante",
             "rank": 5, 
             "suit": "major"
         }, 
@@ -238,7 +238,7 @@
                     "Ill-informed decisions"
                 ]
             }, 
-            "name": "The Lovers", 
+            "name": "Los Enamorados",
             "rank": 6, 
             "suit": "major"
         }, 
@@ -270,7 +270,7 @@
                     "Failing to rein in impulsive behavior"
                 ]
             }, 
-            "name": "The Chariot", 
+            "name": "El Carro",
             "rank": 7, 
             "suit": "major"
         }, 
@@ -301,7 +301,7 @@
                     "Failing to take a stand when necessary"
                 ]
             }, 
-            "name": "Strength", 
+            "name": "La Fuerza",
             "rank": 8, 
             "suit": "major"
         }, 
@@ -333,7 +333,7 @@
                     "Hiding your skills and talents out of fear of unworthiness"
                 ]
             }, 
-            "name": "The Hermit", 
+            "name": "El Ermitaño",
             "rank": 9, 
             "suit": "major"
         }, 
@@ -366,7 +366,7 @@
                     "Fighting the natural course of events"
                 ]
             }, 
-            "name": "The Wheel", 
+            "name": "La Rueda de la Fortuna",
             "rank": 10, 
             "suit": "major"
         }, 
@@ -399,7 +399,7 @@
                     "Playing favorites"
                 ]
             }, 
-            "name": "Justice", 
+            "name": "La Justicia",
             "rank": 11, 
             "suit": "major"
         }, 
@@ -432,7 +432,7 @@
                     "Profiting at the expense of others"
                 ]
             }, 
-            "name": "The Hanged Man", 
+            "name": "El Colgado",
             "rank": 12, 
             "suit": "major"
         }, 
@@ -465,7 +465,7 @@
                     "Failing to take good care of yourself"
                 ]
             }, 
-            "name": "Death", 
+            "name": "La Muerte",
             "rank": 13, 
             "suit": "major"
         }, 
@@ -500,7 +500,7 @@
                     "Breaking alliances"
                 ]
             }, 
-            "name": "Temperance", 
+            "name": "La Templanza",
             "rank": 14, 
             "suit": "major"
         }, 
@@ -534,7 +534,7 @@
                     "Attributing your own dark impulses to outside forces or other people"
                 ]
             }, 
-            "name": "The Devil", 
+            "name": "El Diablo",
             "rank": 15, 
             "suit": "major"
         }, 
@@ -569,7 +569,7 @@
                     "Maliciously engaging in destructive behavior"
                 ]
             }, 
-            "name": "The Tower", 
+            "name": "La Torre",
             "rank": 16, 
             "suit": "major"
         }, 
@@ -605,7 +605,7 @@
                     "Spreading pessimism and stinginess of spirit"
                 ]
             }, 
-            "name": "The Star", 
+            "name": "La Estrella",
             "rank": 17, 
             "suit": "major"
         }, 
@@ -638,7 +638,7 @@
                     "Failing to appreciate life's mysteries"
                 ]
             }, 
-            "name": "The Moon", 
+            "name": "La Luna",
             "rank": 18, 
             "suit": "major"
         }, 
@@ -670,7 +670,7 @@
                     "Overstating your abilities or misrepresenting your achievements"
                 ]
             }, 
-            "name": "The Sun", 
+            "name": "El Sol",
             "rank": 19, 
             "suit": "major"
         }, 
@@ -704,7 +704,7 @@
                     "Rejecting an opportunity to reinvent yourself"
                 ]
             }, 
-            "name": "Judgement", 
+            "name": "El Juicio",
             "rank": 20, 
             "suit": "major"
         }, 
@@ -737,7 +737,7 @@
                     "Failing to see the divine reflected in those around you"
                 ]
             }, 
-            "name": "The World", 
+            "name": "El Mundo",
             "rank": 21, 
             "suit": "major"
         }, 
@@ -773,7 +773,7 @@
                     "Failing to take a stand"
                 ]
             }, 
-            "name": "ace of wands", 
+            "name": "As de Bastos",
             "rank": 1, 
             "suit": "wands"
         }, 
@@ -805,7 +805,7 @@
                     "Disregarding the input of others"
                 ]
             }, 
-            "name": "two of wands", 
+            "name": "Dos de Bastos",
             "rank": 2, 
             "suit": "wands"
         }, 
@@ -837,7 +837,7 @@
                     "Failing to finish what you start"
                 ]
             }, 
-            "name": "three of wands", 
+            "name": "Tres de Bastos",
             "rank": 3, 
             "suit": "wands"
         }, 
@@ -869,7 +869,7 @@
                     "Refusing to do your part"
                 ]
             }, 
-            "name": "four of wands", 
+            "name": "Cuatro de Bastos",
             "rank": 4, 
             "suit": "wands"
         }, 
@@ -900,7 +900,7 @@
                     "Disrupting progress with an endless stream of pointless objections"
                 ]
             }, 
-            "name": "five of wands", 
+            "name": "Cinco de Bastos",
             "rank": 5, 
             "suit": "wands"
         }, 
@@ -935,7 +935,7 @@
                     "Envying the achievements of others"
                 ]
             }, 
-            "name": "six of wands", 
+            "name": "Seis de Bastos",
             "rank": 6, 
             "suit": "wands"
         }, 
@@ -966,7 +966,7 @@
                     "Refusing to stand up for yourself and your beliefs"
                 ]
             }, 
-            "name": "seven of wands", 
+            "name": "Siete de Bastos",
             "rank": 7, 
             "suit": "wands"
         }, 
@@ -1000,7 +1000,7 @@
                     "Refusing to re-evaluate a schedule or program, even when it's clearly no longer appropriate"
                 ]
             }, 
-            "name": "eight of wands", 
+            "name": "Ocho de Bastos",
             "rank": 8, 
             "suit": "wands"
         }, 
@@ -1036,7 +1036,7 @@
                     "Beating a dead horse"
                 ]
             }, 
-            "name": "nine of wands", 
+            "name": "Nueve de Bastos",
             "rank": 9, 
             "suit": "wands"
         }, 
@@ -1067,7 +1067,7 @@
                     "Over-extending yourself on a regular basis"
                 ]
             }, 
-            "name": "ten of wands", 
+            "name": "Diez de Bastos",
             "rank": 10, 
             "suit": "wands"
         }, 
@@ -1098,7 +1098,7 @@
                     "Being so eager to \"do it yourself\" that you hinder your own progress"
                 ]
             }, 
-            "name": "page of wands", 
+            "name": "Paje de Bastos",
             "rank": "page", 
             "suit": "wands"
         }, 
@@ -1131,7 +1131,7 @@
                     "Beginning many projects without finishing any"
                 ]
             }, 
-            "name": "knight of wands", 
+            "name": "Caballero de Bastos",
             "rank": "knight", 
             "suit": "wands"
         }, 
@@ -1160,7 +1160,7 @@
                     "Disrupting group activities as a means of feeding your own ego"
                 ]
             }, 
-            "name": "queen of wands", 
+            "name": "Reina de Bastos",
             "rank": "queen", 
             "suit": "wands"
         }, 
@@ -1189,7 +1189,7 @@
                     "Lording it over others"
                 ]
             }, 
-            "name": "king of wands", 
+            "name": "Rey de Bastos",
             "rank": "king", 
             "suit": "wands"
         }, 
@@ -1223,7 +1223,7 @@
                     "Indulging in hysteria or obsession"
                 ]
             }, 
-            "name": "ace of cups", 
+            "name": "As de Copas",
             "rank": 1, 
             "suit": "cups"
         }, 
@@ -1258,7 +1258,7 @@
                     "Deceiving yourself about your true orientation"
                 ]
             }, 
-            "name": "two of cups", 
+            "name": "Dos de Copas",
             "rank": 2, 
             "suit": "cups"
         }, 
@@ -1288,7 +1288,7 @@
                     "Partying to a dangerous or unhealthy extent"
                 ]
             }, 
-            "name": "three of cups", 
+            "name": "Tres de Copas",
             "rank": 3, 
             "suit": "cups"
         }, 
@@ -1321,7 +1321,7 @@
                     "Feeling everything should stay \"just like it is\""
                 ]
             }, 
-            "name": "four of cups", 
+            "name": "Cuatro de Copas",
             "rank": 4, 
             "suit": "cups"
         }, 
@@ -1358,7 +1358,7 @@
                     "Allowing fear of failure to limit your efforts"
                 ]
             }, 
-            "name": "five of cups", 
+            "name": "Cinco de Copas",
             "rank": 5, 
             "suit": "cups"
         }, 
@@ -1391,7 +1391,7 @@
                     "Refusing to share a burden"
                 ]
             }, 
-            "name": "six of cups", 
+            "name": "Seis de Copas",
             "rank": 6, 
             "suit": "cups"
         }, 
@@ -1422,7 +1422,7 @@
                     "Being controlled by fear"
                 ]
             }, 
-            "name": "seven of cups", 
+            "name": "Siete de Copas",
             "rank": 7, 
             "suit": "cups"
         }, 
@@ -1459,7 +1459,7 @@
                     "Threatening to quit as a strategy to get your way"
                 ]
             }, 
-            "name": "eight of cups", 
+            "name": "Ocho de Copas",
             "rank": 8, 
             "suit": "cups"
         }, 
@@ -1492,7 +1492,7 @@
                     "Never being satisfied, no matter how much you have"
                 ]
             }, 
-            "name": "nine of cups", 
+            "name": "Nueve de Copas",
             "rank": 9, 
             "suit": "cups"
         }, 
@@ -1522,7 +1522,7 @@
                     "Envying the achievements and happiness of others"
                 ]
             }, 
-            "name": "ten of cups", 
+            "name": "Diez de Copas",
             "rank": 10, 
             "suit": "cups"
         }, 
@@ -1555,7 +1555,7 @@
                     "Pretending to more romantic or spiritual experience than you possess"
                 ]
             }, 
-            "name": "page of cups", 
+            "name": "Paje de Copas",
             "rank": "page", 
             "suit": "cups"
         }, 
@@ -1586,7 +1586,7 @@
                     "Hiding or ignoring intuitive insights"
                 ]
             }, 
-            "name": "knight of cups", 
+            "name": "Caballero de Copas",
             "rank": "knight", 
             "suit": "cups"
         }, 
@@ -1617,7 +1617,7 @@
                     "Wallowing in emotionalism, sentiment, or self-pity"
                 ]
             }, 
-            "name": "queen of cups", 
+            "name": "Reina de Copas",
             "rank": "queen", 
             "suit": "cups"
         }, 
@@ -1647,7 +1647,7 @@
                     "Using emotional or spiritual leverage to exercise unhealthy control over others"
                 ]
             }, 
-            "name": "king of cups", 
+            "name": "Rey de Copas",
             "rank": "king", 
             "suit": "cups"
         }, 
@@ -1681,7 +1681,7 @@
                     "Making decisions without thinking through consequences"
                 ]
             }, 
-            "name": "ace of swords", 
+            "name": "As de Espadas",
             "rank": 1, 
             "suit": "swords"
         }, 
@@ -1713,7 +1713,7 @@
                     "Preventing others from getting the information they need to make good decisions"
                 ]
             }, 
-            "name": "two of swords", 
+            "name": "Dos de Espadas",
             "rank": 2, 
             "suit": "swords"
         }, 
@@ -1745,7 +1745,7 @@
                     "Wearing your heart on your sleeve while carrying a chip on your shoulder"
                 ]
             }, 
-            "name": "three of swords", 
+            "name": "Tres de Espadas",
             "rank": 3, 
             "suit": "swords"
         }, 
@@ -1775,7 +1775,7 @@
                     "Allowing chaos and whimsy to dominate your thoughts"
                 ]
             }, 
-            "name": "four of swords", 
+            "name": "Cuatro de Espadas",
             "rank": 4, 
             "suit": "swords"
         }, 
@@ -1810,7 +1810,7 @@
                     "Gloating over victory"
                 ]
             }, 
-            "name": "five of swords", 
+            "name": "Cinco de Espadas",
             "rank": 5, 
             "suit": "swords"
         }, 
@@ -1843,7 +1843,7 @@
                     "Believing the whole world should be like your small corner of it"
                 ]
             }, 
-            "name": "six of swords", 
+            "name": "Seis de Espadas",
             "rank": 6, 
             "suit": "swords"
         }, 
@@ -1874,7 +1874,7 @@
                     "Failing to examine your own motives and prejudices"
                 ]
             }, 
-            "name": "seven of swords", 
+            "name": "Siete de Espadas",
             "rank": 7, 
             "suit": "swords"
         }, 
@@ -1910,7 +1910,7 @@
                     "Failing to look for a way out"
                 ]
             }, 
-            "name": "eight of swords", 
+            "name": "Ocho de Espadas",
             "rank": 8, 
             "suit": "swords"
         }, 
@@ -1944,7 +1944,7 @@
                     "Debating irreversible decisions"
                 ]
             }, 
-            "name": "nine of swords", 
+            "name": "Nueve de Espadas",
             "rank": 9, 
             "suit": "swords"
         }, 
@@ -1979,7 +1979,7 @@
                     "Deeply unhealthy thoughts"
                 ]
             }, 
-            "name": "ten of swords", 
+            "name": "Diez de Espadas",
             "rank": 10, 
             "suit": "swords"
         }, 
@@ -2012,7 +2012,7 @@
                     "Rejecting the wise counsel of experienced teachers"
                 ]
             }, 
-            "name": "page of swords", 
+            "name": "Paje de Espadas",
             "rank": "page", 
             "suit": "swords"
         }, 
@@ -2050,7 +2050,7 @@
                     "Distorting evidence"
                 ]
             }, 
-            "name": "knight of swords", 
+            "name": "Caballero de Espadas",
             "rank": "knight", 
             "suit": "swords"
         }, 
@@ -2087,7 +2087,7 @@
                     "Failing to use the talent you've been given"
                 ]
             }, 
-            "name": "queen of swords", 
+            "name": "Reina de Espadas",
             "rank": "queen", 
             "suit": "swords"
         }, 
@@ -2120,7 +2120,7 @@
                     "Wishing in vain you could take back what's been said"
                 ]
             }, 
-            "name": "king of swords", 
+            "name": "Rey de Espadas",
             "rank": "king", 
             "suit": "swords"
         }, 
@@ -2152,7 +2152,7 @@
                     "Taking what you want without concern for the needs of others"
                 ]
             }, 
-            "name": "ace of coins", 
+            "name": "As de Oros",
             "rank": 1, 
             "suit": "coins"
         }, 
@@ -2185,7 +2185,7 @@
                     "Engaging in behavior with no regard for how your body or bankbook will be impacted"
                 ]
             }, 
-            "name": "two of coins", 
+            "name": "Dos de Oros",
             "rank": 2, 
             "suit": "coins"
         }, 
@@ -2219,7 +2219,7 @@
                     "Failing to abide by a clearly-outlined agreement with yourself or others"
                 ]
             }, 
-            "name": "three of coins", 
+            "name": "Tres de Oros",
             "rank": 3, 
             "suit": "coins"
         }, 
@@ -2252,7 +2252,7 @@
                     "Failing to be a good manager of the blessings you've been given"
                 ]
             }, 
-            "name": "four of coins", 
+            "name": "Cuatro de Oros",
             "rank": 4, 
             "suit": "coins"
         }, 
@@ -2286,7 +2286,7 @@
                     "Wallowing in misery"
                 ]
             }, 
-            "name": "five of coins", 
+            "name": "Cinco de Oros",
             "rank": 5, 
             "suit": "coins"
         }, 
@@ -2320,7 +2320,7 @@
                     "Ignoring obligations and commitments"
                 ]
             }, 
-            "name": "six of coins", 
+            "name": "Seis de Oros",
             "rank": 6, 
             "suit": "coins"
         }, 
@@ -2353,7 +2353,7 @@
                     "Refusing to take part in a project, then whining about the quality of the outcome"
                 ]
             }, 
-            "name": "seven of coins", 
+            "name": "Siete de Oros",
             "rank": 7, 
             "suit": "coins"
         }, 
@@ -2388,7 +2388,7 @@
                     "Rejecting opportunities to learn more about your craft"
                 ]
             }, 
-            "name": "eight of coins", 
+            "name": "Ocho de Oros",
             "rank": 8, 
             "suit": "coins"
         }, 
@@ -2419,7 +2419,7 @@
                     "Always craving more"
                 ]
             }, 
-            "name": "nine of coins", 
+            "name": "Nueve de Oros",
             "rank": 9, 
             "suit": "coins"
         }, 
@@ -2451,7 +2451,7 @@
                     "Always asking, \"What's in it for me?\""
                 ]
             }, 
-            "name": "ten of coins", 
+            "name": "Diez de Oros",
             "rank": 10, 
             "suit": "coins"
         }, 
@@ -2484,7 +2484,7 @@
                     "Using wealth or beauty as an excuse for not having to learn and grow"
                 ]
             }, 
-            "name": "page of coins", 
+            "name": "Paje de Oros",
             "rank": "page", 
             "suit": "coins"
         }, 
@@ -2520,7 +2520,7 @@
                     "Copying another's work and claiming it as your own"
                 ]
             }, 
-            "name": "knight of coins", 
+            "name": "Caballero de Oros",
             "rank": "knight", 
             "suit": "coins"
         }, 
@@ -2552,7 +2552,7 @@
                     "Allowing a feeling of entitlement to distort your gratitude for what you're given"
                 ]
             }, 
-            "name": "queen of coins", 
+            "name": "Reina de Oros",
             "rank": "queen", 
             "suit": "coins"
         }, 
@@ -2585,7 +2585,7 @@
                     "Bossing others around, especially when you're not empowered to do so"
                 ]
             }, 
-            "name": "king of coins", 
+            "name": "Rey de Oros",
             "rank": "king", 
             "suit": "coins"
         }

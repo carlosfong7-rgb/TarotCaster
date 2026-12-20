@@ -109,27 +109,27 @@ MainWindow::MainWindow(QWidget *parent)
 
 
 
-    QMenu* fileMenu = menuBar()->addMenu("&File");
-    QAction* saveAction = fileMenu->addAction("&Save Reading", this, &MainWindow::onSaveReading);
+    QMenu* fileMenu = menuBar()->addMenu("&Archivo");
+    QAction* saveAction = fileMenu->addAction("&Guardar lectura", this, &MainWindow::onSaveReading);
     saveAction->setShortcut(QKeySequence::Save);
-    QAction* loadAction = fileMenu->addAction("&Load Reading", this, &MainWindow::onLoadReading);
+    QAction* loadAction = fileMenu->addAction("&Cargar lectura", this, &MainWindow::onLoadReading);
     loadAction->setShortcut(QKeySequence::Open);
 
 
     fileMenu->addSeparator();
 
-    QAction *openFolderAction = fileMenu->addAction("&Open Data Directory");
+    QAction *openFolderAction = fileMenu->addAction("A&brir directorio de datos");
     connect(openFolderAction, &QAction::triggered, this, &MainWindow::openFolder);
     ;
 
     fileMenu->addSeparator();
 #ifndef Q_OS_WIN
-    QAction *createSymlinkAction = fileMenu->addAction("Create Shortcut to TarotCaster Data");
+    QAction *createSymlinkAction = fileMenu->addAction("Crear acceso directo a los datos de TarotCaster");
     connect(createSymlinkAction, &QAction::triggered, this, &MainWindow::createSymlink);
     fileMenu->addSeparator();
 #endif
 
-    rssAction = fileMenu->addAction("&RSS Notifications");
+    rssAction = fileMenu->addAction("Notificaciones &RSS");
     rssAction->setShortcut(QKeySequence("Ctrl+R"));
     rssAction->setIcon(QIcon(":/resources/icons-white/rss.svg"));
     connect(rssAction, &QAction::triggered, this, [this]{
@@ -138,33 +138,33 @@ MainWindow::MainWindow(QWidget *parent)
     fileMenu->addAction(rssAction);
     fileMenu->addSeparator();
 
-    fileMenu->addAction("&Exit", this, &QWidget::close, QKeySequence::Quit);
+    fileMenu->addAction("&Salir", this, &QWidget::close, QKeySequence::Quit);
 
     //view menu
     // Create View menu
-    QMenu* viewMenu = menuBar()->addMenu("&View");
+    QMenu* viewMenu = menuBar()->addMenu("&Ver");
 
     // Add toggle actions for dock widgets
-    QAction* toggleLeftDockAction = viewMenu->addAction("&Left Panel");
+    QAction* toggleLeftDockAction = viewMenu->addAction("Panel &izquierdo");
     toggleLeftDockAction->setCheckable(true);
     toggleLeftDockAction->setChecked(true); // Visible by default
     toggleLeftDockAction->setShortcut(QKeySequence("Ctrl+L")); // Optional shortcut
     connect(toggleLeftDockAction, &QAction::toggled, leftDock, &QDockWidget::setVisible);
 
-    QAction* toggleRightDockAction = viewMenu->addAction("&Right Panel");
+    QAction* toggleRightDockAction = viewMenu->addAction("Panel &derecho");
     toggleRightDockAction->setCheckable(true);
     toggleRightDockAction->setChecked(true); // Visible by default
     toggleRightDockAction->setShortcut(QKeySequence("Ctrl+R")); // Optional shortcut
     connect(toggleRightDockAction, &QAction::toggled, rightDock, &QDockWidget::setVisible);
 
    // Settings Menu
-    QMenu *settingsMenu = menuBar()->addMenu("&Settings");
+    QMenu *settingsMenu = menuBar()->addMenu("&Ajustes");
 
     //
-    QAction *aiModelsAction = settingsMenu->addAction("Configure AI &Models...", this, &MainWindow::configureAIModels);
+    QAction *aiModelsAction = settingsMenu->addAction("Configurar &modelos de IA...", this, &MainWindow::configureAIModels);
     settingsMenu->addSeparator();
 
-    QAction *checkModelAction = settingsMenu->addAction("Check AI Model &Status", this, [this]() {
+    QAction *checkModelAction = settingsMenu->addAction("Verificar el &estado del modelo de IA", this, [this]() {
         if (!activeModelLoaded) {
             QMessageBox msgBox(this);
             msgBox.setWindowTitle("AI Model Not Configured");
@@ -225,14 +225,14 @@ MainWindow::MainWindow(QWidget *parent)
     checkModelAction->setIcon(QIcon::fromTheme("dialog-information"));
     settingsMenu->addSeparator();
 
-    QAction* aiModelInfoAction = new QAction("AI Model Info Guide", this);
+    QAction* aiModelInfoAction = new QAction("Guía de información del modelo de IA", this);
     connect(aiModelInfoAction, &QAction::triggered, this, &MainWindow::showAIConfigGuide);
     settingsMenu->addAction(aiModelInfoAction);
     //
 
     settingsMenu->addSeparator();
     //
-    QAction* scaleAction = settingsMenu->addAction("Set &Scale...");
+    QAction* scaleAction = settingsMenu->addAction("Definir &escala...");
     scaleAction->setShortcut(QKeySequence("Ctrl+Shift+S"));
     connect(scaleAction, &QAction::triggered, this, [this]() {
         QSettings settings;
@@ -294,7 +294,7 @@ MainWindow::MainWindow(QWidget *parent)
     });
 
     settingsMenu->addSeparator();
-    QAction* fontAction = settingsMenu->addAction("Set &Font Size...");
+    QAction* fontAction = settingsMenu->addAction("Definir tamaño de la &fuente...");
     fontAction->setShortcut(QKeySequence("Ctrl+Shift+F"));
     connect(fontAction, &QAction::triggered, this, [this]() {
         QSettings settings;
@@ -343,7 +343,7 @@ MainWindow::MainWindow(QWidget *parent)
 
     //
     settingsMenu->addSeparator();
-    QAction* resetAction = settingsMenu->addAction("&Reset Settings");
+    QAction* resetAction = settingsMenu->addAction("&Restablecer ajustes");
     connect(resetAction, &QAction::triggered, this, [this]() {
         if (QMessageBox::question(this, tr("Reset Settings"),
                 tr("Delete all settings and restart?")) == QMessageBox::Yes) {
@@ -360,38 +360,38 @@ MainWindow::MainWindow(QWidget *parent)
     //settingsMenu->addAction("&Preferences", this, &MainWindow::onOpenPreferences);
 
     // Tools Menu (create if it doesn't exist)
-    QMenu* toolsMenu = menuBar()->addMenu("&Tools");
+    QMenu* toolsMenu = menuBar()->addMenu("&Herramientas");
 
     // Add custom spread designer action
-    QAction* createSpreadAction = toolsMenu->addAction("&Custom Spread Designer");
+    QAction* createSpreadAction = toolsMenu->addAction("&Diseñador de tiradas personalizadas");
     connect(createSpreadAction, &QAction::triggered, this, &MainWindow::onCreateCustomSpreadClicked);
     toolsMenu->addSeparator();
     // ImportDeck
-    QAction* importDeckAction = toolsMenu->addAction("&Import Deck");
+    QAction* importDeckAction = toolsMenu->addAction("&Importar mazo");
     connect(importDeckAction, &QAction::triggered, this, &MainWindow::orderDeck);
     toolsMenu->addSeparator();
 
     //import physical spread
-    QAction* importSpreadAction = toolsMenu->addAction("Import Physicaal Spread");
+    QAction* importSpreadAction = toolsMenu->addAction("Importar tirada física");
     connect(importSpreadAction, &QAction::triggered, this, &MainWindow::onImportPhysicalSpread);
 
     toolsMenu->addSeparator();
-    QAction* shuffleAction = new QAction("&Shuffle Deck", this);
+    QAction* shuffleAction = new QAction("&Barajar mazo", this);
     shuffleAction->setShortcut(QKeySequence("Ctrl+Shift+H"));
     connect(shuffleAction, &QAction::triggered, this, [this]{
         dockControls->getShuffleButton()->click();
     });
     toolsMenu->addAction(shuffleAction);
     // Help Menu
-    QMenu *helpMenu = menuBar()->addMenu("&Help");
-    helpMenu->addAction("&About", this, &MainWindow::onShowAbout);
-    helpMenu->addAction("&Instructions", this, &MainWindow::onShowInstructions);
+    QMenu *helpMenu = menuBar()->addMenu("Ay&uda");
+    helpMenu->addAction("Acerca &de", this, &MainWindow::onShowAbout);
+    helpMenu->addAction("&Instrucciones", this, &MainWindow::onShowInstructions);
     helpMenu->addAction("&Spreads", this, &MainWindow::onShowSpreads);
-    helpMenu->addAction("&How to Add Additional Decks", this, &MainWindow::onShowAddDecks);
-    helpMenu->addAction("&How to Add Custom Spreads", this, &MainWindow::onShowAddCustomSpreads);
-    helpMenu->addAction("&Custom Spreads", this, &MainWindow::onShowCustomSpreads);
-    helpMenu->addAction("&ChangeLog", this, &MainWindow::onShowChangelog);
-    QAction *supportAction = helpMenu->addAction(tr("Support Us"));
+    helpMenu->addAction("Cómo añadir &más mazos", this, &MainWindow::onShowAddDecks);
+    helpMenu->addAction("Cómo añadir tiradas &personalizadas", this, &MainWindow::onShowAddCustomSpreads);
+    helpMenu->addAction("Tiradas &personalizadas", this, &MainWindow::onShowCustomSpreads);
+    helpMenu->addAction("&Registro de cambios", this, &MainWindow::onShowChangelog);
+    QAction *supportAction = helpMenu->addAction(tr("Apóyanos"));
         connect(supportAction, &QAction::triggered, this, [this]() {
             DonationDialog supportusDialog(this);
             supportusDialog.setObjectName("donationDialog");
@@ -450,7 +450,7 @@ void MainWindow::createDocks() {
     leftDock->setAllowedAreas(Qt::LeftDockWidgetArea);
 
     // Custom title bar
-    QLabel *leftDockTitle = new QLabel("Decks and Spreads", leftDock);
+    QLabel *leftDockTitle = new QLabel("Mazos y tiradas", leftDock);
     //leftDockTitle->setFont(qApp->font());
     leftDockTitle->setAlignment(Qt::AlignCenter);
     leftDockTitle->setStyleSheet("QLabel { color: gold; background: transparent; padding: 4px; }");
@@ -472,7 +472,7 @@ void MainWindow::createDocks() {
     rightDock->setAllowedAreas(Qt::RightDockWidgetArea);
 
     // Custom title bar
-    QLabel *rightDockTitle = new QLabel("Card Meanings", rightDock);
+    QLabel *rightDockTitle = new QLabel("Significados de las cartas", rightDock);
     //rightDockTitle->setFont(qApp->font());
     rightDockTitle->setAlignment(Qt::AlignCenter);
     rightDockTitle->setStyleSheet("QLabel { color: gold; background: transparent; padding: 4px; }");
@@ -482,19 +482,19 @@ void MainWindow::createDocks() {
     QWidget *rightDockWidget = new QWidget(this);
     QVBoxLayout *rightLayout = new QVBoxLayout(rightDockWidget);
 
-    displayFullDeckButton = new QPushButton("Display Full Deck", this);
+    displayFullDeckButton = new QPushButton("Mostrar mazo completo", this);
     rightLayout->addWidget(displayFullDeckButton);
 
     // Set a Question button
-    openQuestionDialogButton = new QPushButton("Set a Question", this);
-    openQuestionDialogButton->setToolTip("Pose a question to be forwarded to AI");
+    openQuestionDialogButton = new QPushButton("Definir una pregunta", this);
+    openQuestionDialogButton->setToolTip("Plantea una pregunta que se enviará a la IA");
     connect(openQuestionDialogButton, &QPushButton::clicked,
             this, &MainWindow::onSetQuestion);
     rightLayout->addWidget(openQuestionDialogButton);
 
     // Journal button
-    openJournalButton = new QPushButton("Journal", this);
-    openJournalButton->setToolTip("Open the journal");
+    openJournalButton = new QPushButton("Diario", this);
+    openJournalButton->setToolTip("Abrir el diario");
     connect(openJournalButton, &QPushButton::clicked, this, [this]() {
         journalDialog->refreshForDate(QDate::currentDate());
         journalDialog->show();
@@ -502,19 +502,19 @@ void MainWindow::createDocks() {
     rightLayout->addWidget(openJournalButton);
 
     // Switch Deck button
-    switchDeckButton = new QPushButton("Switch Deck", this);
-    switchDeckButton->setToolTip("See your spread in different deck");
+    switchDeckButton = new QPushButton("Cambiar mazo", this);
+    switchDeckButton->setToolTip("Ver tu tirada con otro mazo");
     connect(switchDeckButton, &QPushButton::clicked,
             this, &MainWindow::onShowInOtherDeck);
     rightLayout->addWidget(switchDeckButton);
 
     // Extra Card button
-    oneMoreButton = new QPushButton("Extra Card", this);
+    oneMoreButton = new QPushButton("Carta extra", this);
     oneMoreButton->setToolTip(
-        "Extra Card OR Significator Assigner\n\n"
-        "Keep open while using - minimize/maximize via title bar.\n"
-        "• Draw extra card → just open (If you need final or explanatory cards)\n"
-        "• Set significator → use dropdown before dealing\n\n"
+        "Carta extra o asignadora de significadora\n\n"
+        "Mantén abierta mientras la usas: minimiza o maximiza desde la barra de título.\n"
+        "• Robar carta extra → solo se abre (para cartas finales o aclaratorias)\n"
+        "• Definir significadora → usa el desplegable antes de tirar\n\n"
         "Use * button to set window title (e.g., 'Clarifies The Moon' or 'Significator')"
         );
     connect(oneMoreButton, &QPushButton::clicked, this, [this]() {
@@ -530,7 +530,7 @@ void MainWindow::createDocks() {
 
     //
 
-    clearButton = new QPushButton("Clear Cards", this);
+    clearButton = new QPushButton("Limpiar cartas", this);
 
     rightLayout->addWidget(clearButton);
     //
@@ -678,7 +678,7 @@ void MainWindow::onGetReadingClicked() {
 
 
     // Show loading message
-    dockControls->readingDisplay->setText("Generating reading...");
+    dockControls->readingDisplay->setText("Generando lectura...");
 
     // Generate the reading
     mistralApi->generateReading(prompt);

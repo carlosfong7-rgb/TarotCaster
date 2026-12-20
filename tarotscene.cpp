@@ -750,13 +750,13 @@ bool TarotScene::deleteCustomSpread(const QString& spreadName)
 QString TarotScene::getCardName(int cardNumber) const
 {
     // Default lookup
-    QString name = cardNames.value(cardNumber, "Unknown Card");
+    QString name = cardNames.value(cardNumber, "Carta desconocida");
 
     // Apply swaps if enabled
     if (swapEightEleven) {
         switch(cardNumber) {
-        case 11:  return "Strength";
-        case 8: return "Justice";
+        case 11:  return "La Fuerza";
+        case 8: return "La Justicia";
         default: return name;
         }
     }
@@ -973,7 +973,7 @@ void TarotScene::showExtraCardPopup(int cardNumber, bool reversed) {
     // Set initial window title
     QString cardName = getCardName(cardNumber);
     QString orientation = reversed ? "(R)" : QString();
-    popup->setWindowTitle("One More Card");
+    popup->setWindowTitle("Una carta más");
 
     QVBoxLayout* mainLayout = new QVBoxLayout(popup);
     mainLayout->setSpacing(5);
