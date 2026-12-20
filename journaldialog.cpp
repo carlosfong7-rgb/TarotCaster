@@ -25,7 +25,7 @@ JournalDialog::JournalDialog(QWidget* parent)
 
 void JournalDialog::setupUI()
 {
-    setWindowTitle("Journal");
+    setWindowTitle("Diario");
     setMinimumSize(800, 600);
 
     QVBoxLayout* mainLayout = new QVBoxLayout(this);
@@ -65,7 +65,7 @@ void JournalDialog::setupUI()
     entriesLayout->setContentsMargins(0, 0, 0, 0);
 
     // Past Entries label
-    QLabel* entriesLabel = new QLabel("Past Entries:", this);
+    QLabel* entriesLabel = new QLabel("Entradas anteriores:", this);
     entriesLabel->setStyleSheet("color: #ffd700; font-weight: bold; margin-top: 10px;");
     entriesLayout->addWidget(entriesLabel);
 
@@ -81,30 +81,30 @@ void JournalDialog::setupUI()
     entriesLayout->addWidget(m_entriesDisplay);
 
     // Add entry section
-    QLabel* newEntryLabel = new QLabel("Add Entry for Selected Date:", this);
+    QLabel* newEntryLabel = new QLabel("Agregar entrada para la fecha seleccionada:", this);
     newEntryLabel->setStyleSheet("color: #ffd700; font-weight: bold; margin-top: 10px;");
     entriesLayout->addWidget(newEntryLabel);
 
     m_notesEdit = new QTextEdit(this);
     m_notesEdit->setMaximumHeight(100);
-    m_notesEdit->setPlaceholderText("Write your journal notes here...");
+    m_notesEdit->setPlaceholderText("Escribí aquí las notas de tu diario...");
     m_notesEdit->setStyleSheet("QTextEdit { background-color: #111; color: #ccc; border: 1px solid #333; border-radius: 4px; padding: 8px; }");
     entriesLayout->addWidget(m_notesEdit);
 
     // Buttons
     QHBoxLayout* buttonLayout = new QHBoxLayout();
-    m_saveButton = new QPushButton("Save Entry", this);
+    m_saveButton = new QPushButton("Guardar entrada", this);
     m_saveButton->setFixedHeight(32);
     m_saveButton->setStyleSheet("QPushButton { background-color: #3a6ea5; border-radius: 4px; }");
     connect(m_saveButton, &QPushButton::clicked, this, &JournalDialog::onSaveEntry);
 
-    m_deleteButton = new QPushButton("Delete Entry", this);
+    m_deleteButton = new QPushButton("Eliminar entrada", this);
     m_deleteButton->setFixedHeight(32);
     m_deleteButton->setStyleSheet("QPushButton { background-color: #3a6ea5; border-radius: 4px; }");
     connect(m_deleteButton, &QPushButton::clicked, this, &JournalDialog::onDeleteEntry);
 
 
-    m_closeButton = new QPushButton("Close", this);
+    m_closeButton = new QPushButton("Cerrar", this);
     m_closeButton->setFixedHeight(32);
     m_closeButton->setStyleSheet("QPushButton { background-color: #3a3a3a; border-radius: 4px; }");
     connect(m_closeButton, &QPushButton::clicked, this, &QDialog::accept);
@@ -148,7 +148,7 @@ void JournalDialog::loadEntriesForDate(const QDate& date)
 void JournalDialog::displayEntries(const QVector<JournalEntry>& entries)
 {
     if (entries.isEmpty()) {
-        m_entriesDisplay->setText("No entries for this date.");
+        m_entriesDisplay->setText("No hay entradas para esta fecha.");
         return;
     }
 
@@ -188,7 +188,7 @@ void JournalDialog::displayEntries(const QVector<JournalEntry>& entries)
                 "text-decoration: none; "
                 "border-radius: 4px; "
                 "font-size: 12px;"
-                "'>🔮 Load Reading</a>").arg(encodedPath);
+                "'>🔮 Cargar lectura</a>").arg(encodedPath);
         }
 
         html += "</td></td>";
@@ -253,8 +253,8 @@ void JournalDialog::onDeleteEntry()
 
     QMessageBox::StandardButton reply = QMessageBox::question(
         this,
-        "Delete Entry",
-        "Delete all journal entries for " + m_currentDate.toString("yyyy-MM-dd") + "?",
+        "Eliminar entrada",
+        "Eliminar todas las entradas del diario para " + m_currentDate.toString("yyyy-MM-dd") + "?",
         QMessageBox::Yes | QMessageBox::No
     );
 

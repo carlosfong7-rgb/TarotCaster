@@ -167,12 +167,12 @@ MainWindow::MainWindow(QWidget *parent)
     QAction *checkModelAction = settingsMenu->addAction("Verificar el &estado del modelo de IA", this, [this]() {
         if (!activeModelLoaded) {
             QMessageBox msgBox(this);
-            msgBox.setWindowTitle("AI Model Not Configured");
-            msgBox.setText("No active AI model found. You need to configure a model to get chart interpretations.");
-            msgBox.setInformativeText("Would you like to configure one now?\n\n"
-                                      "Note: If you've been using Mistral, you can add it as a provider with your API key.");
+            msgBox.setWindowTitle("Modelo de IA no configurado");
+            msgBox.setText("No se encontró un modelo de IA activo. Necesitas configurar un modelo para obtener interpretaciones de las cartas.");
+            msgBox.setInformativeText("¿Querés configurarlo ahora?\n\n"
+                                      "Nota: Si usabas Mistral, puedes agregarlo como proveedor con tu clave de API.");
 
-            QPushButton *configureButton = msgBox.addButton("Configure Models", QMessageBox::ActionRole);
+            QPushButton *configureButton = msgBox.addButton("Configurar modelos", QMessageBox::ActionRole);
             QPushButton *closeButton = msgBox.addButton(QMessageBox::Close);
 
             msgBox.exec();
@@ -199,27 +199,27 @@ MainWindow::MainWindow(QWidget *parent)
 
             // Build status message
             QString statusMessage = QString(
-                "<b>Active Model:</b> %1<br><br>"
-                "<b>Provider:</b> %2<br>"
-                "<b>Model:</b> %3<br>"
+                "<b>Modelo activo:</b> %1<br><br>"
+                "<b>Proveedor:</b> %2<br>"
+                "<b>Modelo:</b> %3<br>"
                 "<b>Endpoint:</b> %4<br>"
-                "<b>Temperature:</b> %5<br>"
-                "<b>Max Tokens:</b> %6<br>"
-                "<b>API Key:</b> %7"
+                "<b>Temperatura:</b> %5<br>"
+                "<b>Tokens máximos:</b> %6<br>"
+                "<b>Clave de API:</b> %7"
             ).arg(activeModelName)
              .arg(provider)
              .arg(modelName)
              .arg(endpoint)
              .arg(temperature)
              .arg(maxTokens)
-             .arg(apiKey.isEmpty() ? "<font color='red'><b>MISSING</b></font>" : "<font color='green'><b>Configured</b></font>");
+             .arg(apiKey.isEmpty() ? "<font color='red'><b>FALTA</b></font>" : "<font color='green'><b>Configurada</b></font>");
 
             // Check if API key is missing for cloud providers (not local)
             if (apiKey.isEmpty() && !endpoint.contains("localhost") && !endpoint.contains("127.0.0.1")) {
-                statusMessage += "<br><br><font color='red'><b>WARNING:</b> This appears to be a cloud provider but no API key is set. Interpretations will fail.</font>";
+                statusMessage += "<br><br><font color='red'><b>ADVERTENCIA:</b> Parece un proveedor en la nube pero no hay ninguna clave de API configurada. Las interpretaciones fallarán.</font>";
             }
 
-            QMessageBox::information(this, "AI Model Status", statusMessage);
+            QMessageBox::information(this, "Estado del modelo de IA", statusMessage);
         }
     });
     checkModelAction->setIcon(QIcon::fromTheme("dialog-information"));
@@ -501,7 +501,7 @@ void MainWindow::createDocks() {
     });
     rightLayout->addWidget(openJournalButton);
 
-    // Switch Deck button
+    // Cambiar mazo button
     switchDeckButton = new QPushButton("Cambiar mazo", this);
     switchDeckButton->setToolTip("Ver tu tirada con otro mazo");
     connect(switchDeckButton, &QPushButton::clicked,
@@ -638,12 +638,12 @@ void MainWindow::onGetReadingClicked() {
     // Check if we have an API key
     if (!activeModelLoaded) {
         QMessageBox msgBox(this);
-        msgBox.setWindowTitle("AI Model Not Configured");
-        msgBox.setText("No active AI model found.");
-        msgBox.setInformativeText("Please configure an AI model in Settings → Configure AI Models before generating readings.\n\n"
-                                  "You can use Mistral (get your free key at mistral.ai), OpenAI, Groq, or local models like Ollama.");
+        msgBox.setWindowTitle("Modelo de IA no configurado");
+        msgBox.setText("No se encontró un modelo de IA activo.");
+        msgBox.setInformativeText("Configura un modelo de IA en Ajustes → Configurar modelos de IA antes de generar lecturas.\n\n"
+                                  "Puedes usar Mistral (obté tu clave gratuita en mistral.ai), OpenAI, Groq o modelos locales como Ollama.");
 
-        QPushButton *openSettingsButton = msgBox.addButton("Open Settings", QMessageBox::ActionRole);
+        QPushButton *openSettingsButton = msgBox.addButton("Abrir ajustes", QMessageBox::ActionRole);
         QPushButton *closeButton = msgBox.addButton(QMessageBox::Close);
 
         msgBox.exec();
@@ -658,10 +658,10 @@ void MainWindow::onGetReadingClicked() {
 
             // If still not loaded, show error
             if (!activeModelLoaded) {
-                dockControls->readingDisplay->setText("No AI model configured. Please configure one and try again.");
+                dockControls->readingDisplay->setText("No hay un modelo de IA configurado. Configura uno e inténtalo de nuevo.");
             }
         } else {
-            dockControls->readingDisplay->setText("AI model configuration is required to generate readings.");
+            dockControls->readingDisplay->setText("La configuración de un modelo de IA es necesaria para generar lecturas.");
         }
         return;
     }
@@ -700,12 +700,12 @@ void MainWindow::onApiError(const QString& errorMessage) {
 
 void MainWindow::onSaveReading() {
     if (tarotScene->getCurrentCards().isEmpty()) {
-        QMessageBox::warning(this, "Save Error", "No cards to save.");
+        QMessageBox::warning(this, "Error al guardar", "No hay cartas para guardar.");
         return;
     }
 
     if (!questionInput) {
-        QMessageBox::warning(this, "Save Error", "Please set a question first!");
+        QMessageBox::warning(this, "Error al guardar", "¡Primero establece una pregunta!");
         return;
     }
 
@@ -721,8 +721,8 @@ void MainWindow::onSaveReading() {
     QDir dir;
     if (!dir.exists(dataLocation)) {
         if (!dir.mkpath(dataLocation)) {
-            QMessageBox::warning(this, "Save Error",
-                                 "Could not create save directory: " + dataLocation);
+            QMessageBox::warning(this, "Error al guardar",
+                                 "No se pudo crear el directorio de guardado: " + dataLocation);
             return;
         }
     }
@@ -732,16 +732,16 @@ void MainWindow::onSaveReading() {
                               QDateTime::currentDateTime().toString("yyyy-MM-dd-HHmmss") +
                               ".tarot";
 
-    QString fileName = QFileDialog::getSaveFileName(this, "Save Reading",
+    QString fileName = QFileDialog::getSaveFileName(this, "Guardar lectura",
                                                     dataLocation + "/" + defaultFilename,
-                                                    "Tarot Readings (*.tarot)");
+                                                    "Lecturas de tarot (*.tarot)");
     if (fileName.isEmpty())
         return;
 
     QFile file(fileName);
     if (!file.open(QIODevice::WriteOnly)) {
-        QMessageBox::warning(this, "Save Error",
-                             "Could not open file for writing: " + file.errorString());
+        QMessageBox::warning(this, "Error al guardar",
+                             "No se pudo abrir el archivo para escribir: " + file.errorString());
         return;
     }
 
@@ -809,8 +809,8 @@ void MainWindow::onSaveReading() {
     JournalManager::instance().addEntry(spreadTypeStr, deckName, fileName, "");
     // =====================================
 
-    QMessageBox::information(this, "Save Successful",
-                             "Reading saved successfully to " + fileName);
+    QMessageBox::information(this, "Guardado correcto",
+                             "Lectura guardada correctamente en " + fileName);
 }
 
 
@@ -828,17 +828,17 @@ void MainWindow::onLoadReading() {
     QString loadDir = dir.exists() ? dataLocation : QDir::homePath();
 
 
-    QString fileName = QFileDialog::getOpenFileName(this, "Load Reading",
+    QString fileName = QFileDialog::getOpenFileName(this, "Cargar lectura",
                                                     loadDir,
-                                                    "Tarot Readings (*.tarot)");
+                                                    "Lecturas de tarot (*.tarot)");
     if (fileName.isEmpty()) {
         return;
     }
 
     QFile file(fileName);
     if (!file.open(QIODevice::ReadOnly)) {
-        QMessageBox::warning(this, "Load Error",
-                             "Could not open file for reading: " + file.errorString());
+        QMessageBox::warning(this, "Error al cargar",
+                             "No se pudo abrir el archivo para leer: " + file.errorString());
         return;
     }
 
@@ -847,7 +847,7 @@ void MainWindow::onLoadReading() {
 
     QJsonDocument doc = QJsonDocument::fromJson(data);
     if (doc.isNull() || !doc.isObject()) {
-        QMessageBox::warning(this, "Load Error", "Invalid file format.");
+        QMessageBox::warning(this, "Error al cargar", "Formato de archivo no válido.");
         return;
     }
 
@@ -863,10 +863,10 @@ void MainWindow::onLoadReading() {
             if (dockControls->getDeckSelector()->currentText() != savedDeckName) {
                 QMessageBox::StandardButton reply = QMessageBox::question(
                     this,
-                    "Switch Deck",
-                    QString("This reading was saved using the deck:\n\n\"%1\"\n\n"
-                            "Your currently selected deck is:\n\n\"%2\"\n\n"
-                            "Switch to the saved deck before loading?")
+                    "Cambiar mazo",
+                    QString("Esta lectura se guardó usando el mazo:\n\n\"%1\"\n\n"
+                            "El mazo actualmente seleccionado es:\n\n\"%2\"\n\n"
+                            "¿Cambiar al mazo guardado antes de cargar?")
                         .arg(savedDeckName)
                         .arg(dockControls->getDeckSelector()->currentText()),
                     QMessageBox::Yes | QMessageBox::No
@@ -883,10 +883,10 @@ void MainWindow::onLoadReading() {
             // Saved deck not found
             QMessageBox::warning(
                 this,
-                "Deck Not Found",
-                QString("This reading was saved using the deck:\n\n\"%1\"\n\n"
-                        "This deck is not available in your current deck list.\n"
-                        "Cards will be displayed using your current deck.")
+                "Mazo no encontrado",
+                QString("Esta lectura se guardó usando el mazo:\n\n\"%1\"\n\n"
+                        "Este mazo no está disponible en tu lista actual de mazos.\n"
+                        "Las cartas se mostrarán usando tu mazo actual.")
                     .arg(savedDeckName)
             );
         }
@@ -933,8 +933,8 @@ void MainWindow::onLoadReading() {
         questionInput->setText(json["query"].toString());
     }
 
-    QMessageBox::information(this, "Load Successful",
-                             "Reading loaded successfully from " + fileName);
+    QMessageBox::information(this, "Carga correcta",
+                             "Lectura cargada correctamente desde " + fileName);
 }
 
 
@@ -1355,8 +1355,8 @@ void MainWindow::loadReading(const QString& filename) {
 
     QFile file(fileName);
     if (!file.open(QIODevice::ReadOnly)) {
-        QMessageBox::warning(this, "Load Error",
-                             "Could not open file for reading: " + file.errorString());
+        QMessageBox::warning(this, "Error al cargar",
+                             "No se pudo abrir el archivo para leer: " + file.errorString());
         return;
     }
 
@@ -1365,7 +1365,7 @@ void MainWindow::loadReading(const QString& filename) {
 
     QJsonDocument doc = QJsonDocument::fromJson(data);
     if (doc.isNull() || !doc.isObject()) {
-        QMessageBox::warning(this, "Load Error", "Invalid file format.");
+        QMessageBox::warning(this, "Error al cargar", "Formato de archivo no válido.");
         return;
     }
 
@@ -1382,10 +1382,10 @@ void MainWindow::loadReading(const QString& filename) {
             if (dockControls->getDeckSelector()->currentText() != savedDeckName) {
                 QMessageBox::StandardButton reply = QMessageBox::question(
                     this,
-                    "Switch Deck",
-                    QString("This reading was saved using the deck:\n\n\"%1\"\n\n"
-                            "Your currently selected deck is:\n\n\"%2\"\n\n"
-                            "Switch to the saved deck before loading?")
+                    "Cambiar mazo",
+                    QString("Esta lectura se guardó usando el mazo:\n\n\"%1\"\n\n"
+                            "El mazo actualmente seleccionado es:\n\n\"%2\"\n\n"
+                            "¿Cambiar al mazo guardado antes de cargar?")
                         .arg(savedDeckName)
                         .arg(dockControls->getDeckSelector()->currentText()),
                     QMessageBox::Yes | QMessageBox::No
@@ -1402,10 +1402,10 @@ void MainWindow::loadReading(const QString& filename) {
             // Saved deck not found
             QMessageBox::warning(
                 this,
-                "Deck Not Found",
-                QString("This reading was saved using the deck:\n\n\"%1\"\n\n"
-                        "This deck is not available in your current deck list.\n"
-                        "Cards will be displayed using your current deck.")
+                "Mazo no encontrado",
+                QString("Esta lectura se guardó usando el mazo:\n\n\"%1\"\n\n"
+                        "Este mazo no está disponible en tu lista actual de mazos.\n"
+                        "Las cartas se mostrarán usando tu mazo actual.")
                     .arg(savedDeckName)
             );
         }
@@ -1453,14 +1453,14 @@ void MainWindow::loadReading(const QString& filename) {
         questionInput->setText(json["query"].toString());
     }
 
-    QMessageBox::information(this, "Load Successful",
-                             "Reading loaded successfully from " + fileName);
+    QMessageBox::information(this, "Carga correcta",
+                             "Lectura cargada correctamente desde " + fileName);
 }
 
 void MainWindow::onShowInOtherDeck()
 {
     if (tarotScene->getCurrentCards().isEmpty()) {
-        QMessageBox::warning(this, "No Spread", "No spread is currently displayed.");
+        QMessageBox::warning(this, "Sin tirada", "No hay ninguna tirada mostrada actualmente.");
         return;
     }
 
@@ -1578,7 +1578,7 @@ void MainWindow::onShareClicked()
 void MainWindow::showAIConfigGuide()
 {
     QDialog dialog(this);
-    dialog.setWindowTitle("AI Interpretation Guide");
+    dialog.setWindowTitle("Guía de interpretación de IA");
     dialog.resize(600, 500);
 
     QVBoxLayout *layout = new QVBoxLayout(&dialog);
@@ -1586,105 +1586,105 @@ void MainWindow::showAIConfigGuide()
     QTextEdit *textEdit = new QTextEdit(&dialog);
     textEdit->setReadOnly(true);
     textEdit->setHtml(
-        "<h2>AI-Powered I-Ching Interpretations</h2>"
+        "<h2>Interpretaciones de tarot con IA</h2>"
 
-        "<p>The app can use AI models to provide rich, contextual interpretations of your divinations. "
-        "You can connect to various AI providers by configuring them in the Model Selector.</p>"
+        "<p>La app puede usar modelos de IA para ofrecer interpretaciones ricas y contextuales de tus lecturas. "
+        "Puedes conectar varios proveedores de IA configurándolos en el Selector de modelos.</p>"
 
-        "<h3>Getting Started:</h3>"
+        "<h3>Primeros pasos:</h3>"
         "<ol>"
-        "<li><b>Open AI Model Selector:</b> Tools → AI Model Selector</li>"
-        "<li><b>Add a new model:</b> Click 'Add' and fill in the details</li>"
-        "<li><b>Set as active:</b> Select the model and click 'Set Active'</li>"
-        "<li><b>Get interpretations:</b> Complete a hexagram and click 'Get AI Interpretation'</li>"
+        "<li><b>Abrir el selector de modelos de IA:</b> Ajustes → Configurar modelos de IA...</li>"
+        "<li><b>Agregar un modelo nuevo:</b> Hacé clic en 'Añadir' y completá los datos</li>"
+        "<li><b>Establecer como activo:</b> Seleccioná el modelo y hacé clic en 'Establecer activo'</li>"
+        "<li><b>Obtener interpretaciones:</b> Completá una tirada y hacé clic en 'Obtener lectura'</li>"
         "</ol>"
 
-        "<h3>Compatible Providers (OpenAI-compatible API format):</h3>"
+        "<h3>Proveedores compatibles (formato de API compatible con OpenAI):</h3>"
         "<table width='100%' border='1' cellpadding='5'>"
-        "<tr><th>Provider</th><th>Endpoint</th><th>Example Model</th><th>API Key</th></tr>"
+        "<tr><th>Proveedor</th><th>Endpoint</th><th>Modelo de ejemplo</th><th>Clave de API</th></tr>"
 
         "<tr><td><b>Groq</b></td>"
         "<td><code>https://api.groq.com/openai/v1/chat/completions</code></td>"
         "<td><code>openai/gpt-oss-120b</code></td>"
-        "<td>gsk_... (free tier)</td></tr>"
+        "<td>Clave de API (plan gratuito)</td></tr>"
 
         "<tr><td><b>Mistral</b></td>"
         "<td><code>https://api.mistral.ai/v1/chat/completions</code></td>"
         "<td><code>mistral-medium</code></td>"
-        "<td>Free trial</td></tr>"
+        "<td>Prueba gratuita</td></tr>"
 
 
         "<tr><td><b>Gemini</b></td>"
         "<td><code>https://generativelanguage.googleapis.com/v1beta/openai/chat/completions</code></td>"
         "<td><code>gemini-3.5-flash</code></td>"
-        "<td>Free trial</td></tr>"
+        "<td>Prueba gratuita</td></tr>"
 
 
         "<tr><td><b>OpenAI</b></td>"
         "<td><code>https://api.openai.com/v1/chat/completions</code></td>"
         "<td><code>gpt-4</code> or <code>gpt-3.5-turbo</code></td>"
-        "<td>Paid access</td></tr>"
+        "<td>Acceso de pago</td></tr>"
 
         "<tr><td><b>Ollama (local)</b></td>"
         "<td><code>http://localhost:11434/v1/chat/completions</code></td>"
         "<td><code>llama3</code> or <code>mistral</code></td>"
-        "<td><i>None</i></td></tr>"
+        "<td><i>Ninguna</i></td></tr>"
 
         "<tr><td><b>Together AI</b></td>"
         "<td><code>https://api.together.xyz/v1/chat/completions</code></td>"
         "<td><code>mistralai/Mixtral-8x7B-Instruct</code></td>"
-        "<td>Required</td></tr>"
+        "<td>Obligatoria</td></tr>"
 
         "<tr><td><b>DeepSeek</b></td>"
         "<td><code>https://api.deepseek.com/v1/chat/completions</code></td>"
         "<td><code>deepseek-chat</code></td>"
-        "<td>Required</td></tr>"
+        "<td>Obligatoria</td></tr>"
         "</table>"
 
-        "<h3>Configuration Tips:</h3>"
+        "<h3>Consejos de configuración:</h3>"
         "<ul>"
-        "<li><b>Friendly Name:</b> Any name to identify this config (e.g., 'My Groq Llama')</li>"
-        "<li><b>Provider:</b> Just for reference (e.g., 'Groq', 'OpenAI')</li>"
-        "<li><b>Endpoint URL:</b> The full API URL from the table above</li>"
-        "<li><b>API Key:</b> Get from provider's website (except Ollama)</li>"
-        "<li><b>Model Name:</b> The specific model identifier from the provider</li>"
-        "<li><b>Temperature:</b> Keep at 0.7 for balanced interpretations</li>"
-        "<li><b>Max Tokens:</b> 4096 is usually sufficient</li>"
+        "<li><b>Nombre descriptivo:</b> Cualquier nombre para identificar esta configuración (por ejemplo, 'Mi Groq Llama')</li>"
+        "<li><b>Proveedor:</b> Solo como referencia (por ejemplo, 'Groq', 'OpenAI')</li>"
+        "<li><b>URL del endpoint:</b> La URL completa de la API de la tabla anterior</li>"
+        "<li><b>Clave de API:</b> Obtainla del sitio del proveedor (excepto Ollama)</li>"
+        "<li><b>Nombre del modelo:</b> El identificador del modelo que proporciona el proveedor</li>"
+        "<li><b>Temperatura:</b> Mantén 0.7 para interpretaciones equilibradas</li>"
+        "<li><b>Tokens máximos:</b> 4096 suele ser suficiente</li>"
         "</ul>"
 
-        "<h3>Finding Model Names and Endpoints:</h3>"
-        "<p>If you're unsure about which model to use or need the exact endpoint URL:</p>"
+        "<h3>Cómo encontrar nombres de modelos y endpoints:</h3>"
+        "<p>Si no estás seguro de qué modelo usar o necesitás la URL exacta del endpoint:</p>"
         "<ul>"
-        "<li><b>Ask AI assistants</b> like ChatGPT, Claude: "
-        "\"What's the API endpoint and available models for [Provider]?\"</li>"
-        "<li><b>Check provider documentation</b> - most have clear API reference pages</li>"
-        "<li><b>Search online:</b> '[Provider] API documentation'</li>"
+        "<li><b>Consultá a asistentes de IA</b> como ChatGPT, Claude: "
+        "\"¿Cuál es el endpoint de API y qué modelos están disponibles para [Provider]?\"</li>"
+        "<li><b>Consultá la documentación del proveedor</b> - la mayoría tiene páginas claras de referencia de API</li>"
+        "<li><b>Buscá en línea:</b> 'documentación de API de [Provider]'</li>"
         "</ul>"
 
-        "<h3>Recommended Settings by Provider:</h3>"
+        "<h3>Configuración recomendada por proveedor:</h3>"
         "<ul>"
-        "<li><b>Groq:</b> <code>openai/gpt-oss-120b</code> for best quality</li>"
-        "<li><b>Mistral:</b> <code>mistral-medium</code> works well</li>"
-        "<li><b>Gemini(Google):</b> <code>gemini-3.5-flash</code> works well</li>"
+        "<li><b>Groq:</b> <code>openai/gpt-oss-120b</code> para la mejor calidad</li>"
+        "<li><b>Mistral:</b> <code>mistral-medium</code> funciona bien</li>"
+        "<li><b>Gemini(Google):</b> <code>gemini-3.5-flash</code> funciona bien</li>"
 
-        "<li><b>OpenAI:</b> <code>gpt-4</code> best results, <code>gpt-3.5-turbo</code> faster/cheaper</li>"
-        "<li><b>Ollama:</b> Install Ollama first, then pull <code>llama3</code> or <code>mistral</code></li>"
+        "<li><b>OpenAI:</b> <code>gpt-4</code> para mejores resultados, <code>gpt-3.5-turbo</code> para más velocidad/ahorro</li>"
+        "<li><b>Ollama:</b> Instala Ollama primero y luego descargá <code>llama3</code> o <code>mistral</code></li>"
         "</ul>"
 
-        "<h3 style='color: #ff6b6b;'>Important Notes:</h3>"
+        "<h3 style='color: #ff6b6b;'>Notas importantes:</h3>"
         "<ul>"
-        "<li><b>API keys are stored locally</b> in your system's secure settings</li>"
-        "<li><b>Not compatible:</b> Claude (Anthropic) - different API formats</li>"
-        "<li><b>Restart app</b> after configuring your first model</li>"
-        "<li><b>Hexagram data and question</b> are sent to the configured AI service</li>"
+        "<li><b>Las claves de API se guardan localmente</b> en la configuración segura de tu sistema</li>"
+        "<li><b>No compatible:</b> Claude (Anthropic) - formatos de API diferentes</li>"
+        "<li><b>Reiniciá la app</b> después de configurar tu primer modelo</li>"
+        "<li><b>Los datos de la tirada y la pregunta</b> se envían al servicio de IA configurado</li>"
         "</ul>"
     );
 
     layout->addWidget(textEdit);
 
     QHBoxLayout *buttonLayout = new QHBoxLayout();
-    QPushButton *openConfigButton = new QPushButton("Open Model Selector", &dialog);
-    QPushButton *closeButton = new QPushButton("Close", &dialog);
+    QPushButton *openConfigButton = new QPushButton("Abrir selector de modelos", &dialog);
+    QPushButton *closeButton = new QPushButton("Cerrar", &dialog);
 
     buttonLayout->addStretch();
     buttonLayout->addWidget(openConfigButton);

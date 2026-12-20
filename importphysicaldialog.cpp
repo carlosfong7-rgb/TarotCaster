@@ -42,7 +42,7 @@ ImportPhysicalDialog::~ImportPhysicalDialog()
 
 void ImportPhysicalDialog::setupUI()
 {
-    setWindowTitle("Import Physical Cards");
+    setWindowTitle("Importar cartas físicas");
     setMinimumSize(800, 500);
     
     QVBoxLayout* mainLayout = new QVBoxLayout(this);
@@ -51,7 +51,7 @@ void ImportPhysicalDialog::setupUI()
     
     // Left side - Card list (00-77)
     QVBoxLayout* leftLayout = new QVBoxLayout();
-    QLabel* cardListLabel = new QLabel("Available Cards (00-77):", this);
+    QLabel* cardListLabel = new QLabel("Cartas disponibles (00-77):", this);
     leftLayout->addWidget(cardListLabel);
     m_cardListWidget = new QListWidget(this);
     leftLayout->addWidget(m_cardListWidget);
@@ -64,11 +64,11 @@ void ImportPhysicalDialog::setupUI()
     arrowLabel->setStyleSheet("font-size: 24px; font-weight: bold;");
     centerLayout->addWidget(arrowLabel);
     
-    m_assignButton = new QPushButton("Assign Card to Position", this);
+    m_assignButton = new QPushButton("Asignar carta a la posición", this);
     m_assignButton->setEnabled(false);
     centerLayout->addWidget(m_assignButton);
     
-    m_reversedCheckBox = new QCheckBox("Reversed", this);
+    m_reversedCheckBox = new QCheckBox("Invertida", this);
     m_reversedCheckBox->setEnabled(false);
     centerLayout->addWidget(m_reversedCheckBox);
     
@@ -77,11 +77,11 @@ void ImportPhysicalDialog::setupUI()
     
     // Right side - Position list
     QVBoxLayout* rightLayout = new QVBoxLayout();
-    QLabel* positionListLabel = new QLabel("Spread Positions:", this);
+    QLabel* positionListLabel = new QLabel("Posiciones de la tirada:", this);
     rightLayout->addWidget(positionListLabel);
     m_positionListWidget = new QListWidget(this);
     rightLayout->addWidget(m_positionListWidget);
-    m_selectedPositionLabel = new QLabel("No position selected", this);
+    m_selectedPositionLabel = new QLabel("Ninguna posición seleccionada", this);
     rightLayout->addWidget(m_selectedPositionLabel);
     contentLayout->addLayout(rightLayout, 1);
     
@@ -90,14 +90,14 @@ void ImportPhysicalDialog::setupUI()
     // Bottom buttons
     QHBoxLayout* buttonLayout = new QHBoxLayout();
     QLabel *instructionsLabel = new QLabel(this);
-    QString instructions = "Note: Open this dialog only after selecting the desired Deck and Spread.";
+    QString instructions = "Nota: Abrí este diálogo solo después de seleccioner el mazo y la tirada deseados.";
     instructionsLabel->setText(instructions);
     buttonLayout->addStretch();
 
     buttonLayout->addWidget(instructionsLabel);
     buttonLayout->addStretch();
-    m_saveButton = new QPushButton("Save", this);
-    m_cancelButton = new QPushButton("Cancel", this);
+    m_saveButton = new QPushButton("Guardar", this);
+    m_cancelButton = new QPushButton("Cancelar", this);
     buttonLayout->addWidget(m_saveButton);
     buttonLayout->addWidget(m_cancelButton);
     mainLayout->addLayout(buttonLayout);
@@ -112,7 +112,7 @@ void ImportPhysicalDialog::setupUI()
         int row = m_positionListWidget->currentRow();
         if (row >= 0 && row < m_positionNames.size()) {
             m_currentSelectedPosition = row;
-            m_selectedPositionLabel->setText(QString("Selected: %1").arg(m_positionNames[row]));
+            m_selectedPositionLabel->setText(QString("Seleccionado: %1").arg(m_positionNames[row]));
             m_reversedCheckBox->setEnabled(true);
             
             // Check if this position already has a card assigned
@@ -135,7 +135,7 @@ void ImportPhysicalDialog::setupUI()
             m_assignButton->setEnabled(hasCardSelected);
         } else {
             m_currentSelectedPosition = -1;
-            m_selectedPositionLabel->setText("No position selected");
+            m_selectedPositionLabel->setText("Ninguna posición seleccionada");
             m_reversedCheckBox->setEnabled(false);
             m_assignButton->setEnabled(false);
         }
@@ -150,7 +150,7 @@ void ImportPhysicalDialog::populateCardList()
 {
     for (int i = 0; i <= 77; i++) {
         QString key = QString("%1").arg(i, 2, 10, QChar('0'));
-        QString cardName = tarotNames.value(key, "Unknown Card");
+        QString cardName = tarotNames.value(key, "Carta desconocida");
         QString displayText = QString("%1: %2").arg(key).arg(cardName);
         QListWidgetItem* item = new QListWidgetItem(displayText);
         item->setData(Qt::UserRole, i);
@@ -224,7 +224,7 @@ void ImportPhysicalDialog::loadSpreadPositions()
         }
         else {
             // Unknown default spread
-            showErrorMessage(QString("Unknown spread: '%1'").arg(spreadName));
+            showErrorMessage(QString("Tirada desconocida: '%1'").arg(spreadName));
             reject();
             return;
         }
@@ -235,7 +235,7 @@ void ImportPhysicalDialog::loadSpreadPositions()
         
         QFile file(jsonPath);
         if (!file.open(QIODevice::ReadOnly)) {
-            showErrorMessage(QString("Cannot open custom_spreads.json - file not found.\nPath: %1").arg(jsonPath));
+            showErrorMessage(QString("No se pudo abrir custom_spreads.json: archivo no encontrado.\nRuta: %1").arg(jsonPath));
             reject();
             return;
         }
@@ -245,7 +245,7 @@ void ImportPhysicalDialog::loadSpreadPositions()
         
         QJsonDocument doc = QJsonDocument::fromJson(data);
         if (!doc.isArray()) {
-            showErrorMessage("custom_spreads.json is corrupted (not an array)");
+            showErrorMessage("custom_spreads.json está dañado (no es un arreglo)");
             reject();
             return;
         }
@@ -278,7 +278,7 @@ void ImportPhysicalDialog::loadSpreadPositions()
         }
         
         if (!found) {
-            showErrorMessage(QString("Cannot find custom spread: '%1' in custom_spreads.json").arg(spreadName));
+            showErrorMessage(QString("No se encontró la tirada personalizada: '%1' en custom_spreads.json").arg(spreadName));
             reject();
             return;
         }
@@ -304,14 +304,14 @@ void ImportPhysicalDialog::updatePositionList()
     m_positionListWidget->clear();
     
     for (int i = 0; i < m_positionNames.size(); i++) {
-        QString displayText = QString("Position %1: %2").arg(i).arg(m_positionNames[i]);
+        QString displayText = QString("Posición %1: %2").arg(i).arg(m_positionNames[i]);
         
         // Check if card is assigned
         for (const auto& card : m_assignedCards) {
             if (card.position == i && card.number >= 0) {
                 QString cardName = getCardName(card.number);
-                QString reversedText = card.reversed ? " (Reversed)" : " (Upright)";
-                displayText += QString("\n   → Card %1: %2%3")
+                QString reversedText = card.reversed ? " (Invertida)" : " (Derecha)";
+                displayText += QString("\n   → Carta %1: %2%3")
                                .arg(card.number, 2, 10, QChar('0'))
                                .arg(cardName)
                                .arg(reversedText);
@@ -340,8 +340,8 @@ void ImportPhysicalDialog::onAssignClicked()
 
     for (const auto& card : m_assignedCards) {
         if (card.number == cardNumber && card.position != m_currentSelectedPosition) {
-            QMessageBox::warning(this, "Duplicate Card",
-                QString("Card %1 is already assigned to Position %2.\nRemove it first or choose another card.")
+            QMessageBox::warning(this, "Carta duplicada",
+                QString("La carta %1 ya está asignada a la posición %2.\nEliminála primero o elegí otra carta.")
                 .arg(cardNumber).arg(card.position));
             return;
         }
@@ -381,8 +381,8 @@ void ImportPhysicalDialog::onSaveClicked()
             }
         }
         if (!found) {
-            QMessageBox::warning(this, "Incomplete", 
-                QString("Position %1 has no card assigned. Please assign a card to all positions before saving.")
+            QMessageBox::warning(this, "Incompleto",
+                QString("La posición %1 no tiene ninguna carta asignada. Asigná una carta a todas las posiciones antes de guardar.")
                 .arg(i));
             return;
         }
@@ -401,9 +401,9 @@ void ImportPhysicalDialog::onSaveClicked()
     }
     
     QString fileName = QFileDialog::getSaveFileName(this, 
-        "Save Tarot Reading",
+        "Guardar lectura de tarot",
         saveDir + "/imported_spread.tarot",
-        "Tarot Files (*.tarot)");
+        "Archivos de tarot (*.tarot)");
     
     if (fileName.isEmpty()) {
         return;
@@ -415,7 +415,7 @@ void ImportPhysicalDialog::onSaveClicked()
     
     QFile file(fileName);
     if (!file.open(QIODevice::WriteOnly)) {
-        QMessageBox::critical(this, "Error", "Could not save file: " + file.errorString());
+        QMessageBox::critical(this, "Error", "No se pudo guardar el archivo: " + file.errorString());
         return;
     }
     
@@ -450,10 +450,10 @@ void ImportPhysicalDialog::onSaveClicked()
         QString deckName = m_deckName;
 
         // Add entry to journal (empty notes, just the reading)
-        JournalManager::instance().addEntry(spreadTypeStr, deckName, fileName, "Imported physical spread");
+        JournalManager::instance().addEntry(spreadTypeStr, deckName, fileName, "Tirada física importada");
         // =====================================
     
-    QMessageBox::information(this, "Success", "Reading saved successfully.");
+    QMessageBox::information(this, "Éxito", "Lectura guardada correctamente.");
     accept();
 }
 
@@ -505,7 +505,7 @@ QString ImportPhysicalDialog::getCurrentTimestamp() const
 QString ImportPhysicalDialog::getCardName(int number) const
 {
     QString key = QString("%1").arg(number, 2, 10, QChar('0'));
-    return tarotNames.value(key, "Unknown Card");
+    return tarotNames.value(key, "Carta desconocida");
 }
 
 void ImportPhysicalDialog::showErrorMessage(const QString& message)

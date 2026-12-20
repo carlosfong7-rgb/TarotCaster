@@ -27,10 +27,12 @@ void MistralAPI::generateReading(const QString& prompt)
         loadActiveModel();
         if (!activeModelLoaded) {
             QMessageBox msgBox;
-            msgBox.setWindowTitle("AI Model Not Configured");
-            msgBox.setText("No active AI model or API key found.");
-            msgBox.setInformativeText("Please configure an AI model in Settings → Configure AI Models.\n\n"
-                                      "Compatible providers: Mistral, OpenAI, Groq, Ollama (local), and any OpenAI-compatible API.");
+            msgBox.setWindowTitle("Modelo de IA no configurado");
+            msgBox.setText("No se encontró un modelo de IA activo ni una clave de API.");
+            msgBox.setInformativeText("Configura un modelo de IA en Ajustes → Configurar modelos de IA.
+
+"
+                                      "Proveedores compatibles: Mistral, OpenAI, Groq, Ollama (local) y cualquier API compatible con OpenAI.");
             msgBox.setIcon(QMessageBox::Information);
             msgBox.addButton(QMessageBox::Ok);
             msgBox.exec();
@@ -76,7 +78,7 @@ void MistralAPI::handleNetworkReply(QNetworkReply* reply)
             }
         }
 
-        emit errorOccurred("Invalid response format from AI");
+        emit errorOccurred("Formato de respuesta no válido desde la IA");
     } else {
         QString errorString = reply->errorString();
         QByteArray responseData = reply->readAll();
@@ -94,7 +96,7 @@ void MistralAPI::handleNetworkReply(QNetworkReply* reply)
             }
         }
 
-        emit errorOccurred("Network error: " + detailedError);
+        emit errorOccurred("Error de red: " + detailedError);
     }
 
     reply->deleteLater();
@@ -152,7 +154,7 @@ bool MistralAPI::loadActiveModel()
     // Get the active model name
     QString activeModelName = settings.value("ActiveModel").toString();
     if (activeModelName.isEmpty()) {
-        m_lastError = "No active model selected";
+        m_lastError = "No se seleccionó ningún modelo activo";
         return false;
     }
 

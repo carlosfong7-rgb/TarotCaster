@@ -17,18 +17,18 @@
 ModelSelectorDialog::ModelSelectorDialog(QWidget *parent)
     : QDialog(parent)
 {
-    setWindowTitle(tr("AI Model Selector"));
+    setWindowTitle(tr("Selector de modelos de IA"));
     setMinimumSize(400, 300);
 
     // Create widgets
     m_listWidget = new QListWidget(this);
     m_listWidget->setSelectionMode(QAbstractItemView::SingleSelection);
 
-    QPushButton *addButton = new QPushButton(tr("Add"), this);
-    m_editButton = new QPushButton(tr("Edit"), this);
-    m_deleteButton = new QPushButton(tr("Delete"), this);
-    m_setActiveButton = new QPushButton(tr("Set Active"), this);
-    QPushButton *closeButton = new QPushButton(tr("Close"), this);
+    QPushButton *addButton = new QPushButton(tr("Añadir"), this);
+    m_editButton = new QPushButton(tr("Editar"), this);
+    m_deleteButton = new QPushButton(tr("Eliminar"), this);
+    m_setActiveButton = new QPushButton(tr("Establecer activo"), this);
+    QPushButton *closeButton = new QPushButton(tr("Cerrar"), this);
 
     // Initially disable buttons that require a selection
     m_editButton->setEnabled(false);
@@ -64,25 +64,26 @@ ModelSelectorDialog::ModelSelectorDialog(QWidget *parent)
 
     //QLabel *infoLabel = new QLabel(tr("Note: Works best with Mistral, OpenAI (ChatGPT), and Ollama (local) models."));
     //infoLabel->setToolTip("");
-    QLabel *infoLabel = new QLabel(tr("Note: Works with any OpenAI-compatible API model.Hover for details.\n"
-                                      "You MUST restart TarotCaster after configuring your first model."));
+    QLabel *infoLabel = new QLabel(tr("Nota: Funciona con cualquier modelo de API compatible con OpenAI. Pasá el cursor para ver detalles.
+"
+                                      "DEBES reiniciar TarotCaster después de configurar tu primer modelo."));
     infoLabel->setToolTip(tr(
-        "<b>✅ Fully compatible (OpenAI format):</b><br>"
+        "<b>✅ Totalmente compatible (formato OpenAI):</b><br>"
         "• Mistral<br>"
         "• Gemini (Google)<br>"
         "• OpenAI (ChatGPT, GPT-4)<br>"
-        "• Groq (fast inference, free tier)<br>"
-        "• Ollama (local models, no API key)<br>"
+        "• Groq (inferencia rápida, plan gratuito)<br>"
+        "• Ollama (modelos locales, sin clave de API)<br>"
         "• Together AI<br>"
         "• DeepSeek<br>"
         "• Perplexity API<br>"
         "• Fireworks AI<br>"
-        "• AnyLocal (OpenAI compatibility mode)<br><br>"
-        "<b>❌ NOT compatible (different formats):</b><br>"
+        "• AnyLocal (modo de compatibilidad OpenAI)<br><br>"
+        "<b>❌ NO compatible (formatos diferentes):</b><br>"
         "• Claude (Anthropic)<br>"
 
         "• Cohere<br><br>"
-        "For local models: Install Ollama, use endpoint http://localhost:11434/v1/chat/completions"
+        "Para modelos locales: instala Ollama y usa el endpoint http://localhost:11434/v1/chat/completions"
     ));
 
     mainLayout->addWidget(infoLabel);
@@ -209,8 +210,8 @@ void ModelSelectorDialog::onDeleteClicked()
     if (!current) return;
 
     QString name = current->text();
-    int ret = QMessageBox::question(this, tr("Delete Model"),
-                                    tr("Are you sure you want to delete model '%1'?").arg(name),
+    int ret = QMessageBox::question(this, tr("Eliminar modelo"),
+                                    tr("¿Estás seguro de que querés eliminar el modelo '%1'?").arg(name),
                                     QMessageBox::Yes | QMessageBox::No);
     if (ret != QMessageBox::Yes) return;
 
@@ -252,35 +253,37 @@ void ModelSelectorDialog::onItemDoubleClicked(QListWidgetItem *item)
 void ModelSelectorDialog::showEditDialog(Model *model)
 {
     QDialog dialog(this);
-    dialog.setWindowTitle(model ? tr("Edit Model") : tr("Add Model"));
+    dialog.setWindowTitle(model ? tr("Editar modelo") : tr("Añadir modelo"));
 
     QLineEdit *nameEdit = new QLineEdit(&dialog);
-    nameEdit->setText("Default");
-    nameEdit->setToolTip(tr("A unique name to identify this model configuration"));
+    nameEdit->setText("Predeterminado");
+    nameEdit->setToolTip(tr("Un nombre único para identificar esta configuración de modelo"));
     QLineEdit *providerEdit = new QLineEdit(&dialog);
     providerEdit->setText("Mistral");
-    providerEdit->setToolTip(tr("The AI provider (e.g., Mistral, OpenAI, Ollama, etc.)"));
+    providerEdit->setToolTip(tr("El proveedor de IA (por ejemplo, Mistral, OpenAI, Ollama, etc.)"));
     QLineEdit *endpointEdit = new QLineEdit(&dialog);
     endpointEdit->setText("https://api.mistral.ai/v1/chat/completions");
-    endpointEdit->setToolTip(tr("The full API URL endpoint for this provider"));
+    endpointEdit->setToolTip(tr("La URL completa del endpoint de API para este proveedor"));
     QLineEdit *apiKeyEdit = new QLineEdit(&dialog);
     apiKeyEdit->setEchoMode(QLineEdit::Password);
-    apiKeyEdit->setToolTip(tr("API key for authentication. MUST BE PROVIDED! (may not be needed for local models like Ollama)"));
+    apiKeyEdit->setToolTip(tr("Clave de API para autenticación. ¡DEBE PROPORCIONARSE! (puede no ser necesaria para modelos locales como Ollama)"));
     QLineEdit *modelNameEdit = new QLineEdit(&dialog);
 
     modelNameEdit->setText("mistral-medium");
-    modelNameEdit->setToolTip(tr("The specific model to use (e.g., mistral-medium, gpt-4, llama3)"));
+    modelNameEdit->setToolTip(tr("El modelo específico que se usará (por ejemplo, mistral-medium, gpt-4, llama3)"));
     QDoubleSpinBox *tempSpin = new QDoubleSpinBox(&dialog);
     tempSpin->setRange(0.0, 2.0);
     tempSpin->setSingleStep(0.1);
     tempSpin->setValue(0.7);
-    tempSpin->setToolTip(tr("Controls randomness: lower values are more deterministic, higher values more creative\n"
-                            "Keep 0.70 for best results"));
+    tempSpin->setToolTip(tr("Controla la aleatoriedad: los valores bajos son más deterministas y los altos más creativos
+"
+                            "Mantén 0.70 para obtener los mejores resultados"));
     QSpinBox *maxTokensSpin = new QSpinBox(&dialog);
     maxTokensSpin->setRange(1, 100000);
     maxTokensSpin->setValue(4096);
-    maxTokensSpin->setToolTip(tr("Maximum number of tokens in the response\n"
-                                 "Keep 4096 for Mistral"));
+    maxTokensSpin->setToolTip(tr("Número máximo de tokens en la respuesta
+"
+                                 "Mantén 4096 para Mistral"));
     // If editing, populate fields
     if (model) {
         nameEdit->setText(model->name);
@@ -295,13 +298,13 @@ void ModelSelectorDialog::showEditDialog(Model *model)
     QDialogButtonBox *buttonBox = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dialog);
 
     QFormLayout *form = new QFormLayout(&dialog);
-    form->addRow(tr("Friendly Name:"), nameEdit);
-    form->addRow(tr("Provider:"), providerEdit);
-    form->addRow(tr("Endpoint URL:"), endpointEdit);
-    form->addRow(tr("API Key:"), apiKeyEdit);
-    form->addRow(tr("Model Name:"), modelNameEdit);
-    form->addRow(tr("Temperature:"), tempSpin);
-    form->addRow(tr("Max Tokens:"), maxTokensSpin);
+    form->addRow(tr("Nombre descriptivo:"), nameEdit);
+    form->addRow(tr("Proveedor:"), providerEdit);
+    form->addRow(tr("URL del endpoint:"), endpointEdit);
+    form->addRow(tr("Clave de API:"), apiKeyEdit);
+    form->addRow(tr("Nombre del modelo:"), modelNameEdit);
+    form->addRow(tr("Temperatura:"), tempSpin);
+    form->addRow(tr("Tokens máximos:"), maxTokensSpin);
     form->addRow(buttonBox);
 
     connect(buttonBox, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
@@ -316,32 +319,32 @@ void ModelSelectorDialog::showEditDialog(Model *model)
 
         // Check each required field
         if (newName.isEmpty()) {
-            QMessageBox::warning(&dialog, tr("Invalid Friendly Name"), tr("Model friendly name cannot be empty."));
+            QMessageBox::warning(&dialog, tr("Nombre descriptivo no válido"), tr("El nombre descriptivo del modelo no puede estar vacío."));
             dialog.reject();
             return;
         }
 
         // Check uniqueness
         if (modelNameExists(newName, model ? model->name : QString())) {
-            QMessageBox::warning(&dialog, tr("Duplicate Friendly Name"), tr("A model with this friendly name already exists."));
+            QMessageBox::warning(&dialog, tr("Nombre descriptivo duplicado"), tr("Ya existe un modelo con este nombre descriptivo."));
             dialog.reject();
             return;
         }
 
         if (newProvider.isEmpty()) {
-            QMessageBox::warning(&dialog, tr("Invalid Provider"), tr("Provider cannot be empty."));
+            QMessageBox::warning(&dialog, tr("Proveedor no válido"), tr("El proveedor no puede estar vacío."));
             dialog.reject();
             return;
         }
 
         if (newEndpoint.isEmpty()) {
-            QMessageBox::warning(&dialog, tr("Invalid Endpoint"), tr("Endpoint URL cannot be empty."));
+            QMessageBox::warning(&dialog, tr("Endpoint no válido"), tr("La URL del endpoint no puede estar vacía."));
             dialog.reject();
             return;
         }
 
         if (newModelName.isEmpty()) {
-            QMessageBox::warning(&dialog, tr("Invalid Model Name"), tr("Model name cannot be empty."));
+            QMessageBox::warning(&dialog, tr("Nombre de modelo no válido"), tr("El nombre del modelo no puede estar vacío."));
             dialog.reject();
             return;
         }
